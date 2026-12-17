@@ -25,7 +25,7 @@ const CharacterCreation: React.FC<CharacterCreationProps> = ({ onSubmit }) => {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-4 py-3 bg-deep border-2 border-violet/40 rounded-lg text-lg text-center text-ink placeholder:text-ink/50 focus:outline-none focus:border-cyan focus:ring-4 focus:ring-cyan/40"
+            className="w-full px-4 py-3 bg-deep border-2 border-violet rounded-lg text-lg text-center text-ink placeholder:text-ink/50 focus:outline-none focus:border-cyan focus:ring-4 focus:ring-cyan/40"
             placeholder="Enter your name"
             aria-label="Enter your name"
             autoFocus

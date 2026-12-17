@@ -1,0 +1,80 @@
+# Quality gates
+
+Every build step runs this loop. A step ships only when its gates pass, or when the open items are named in the report.
+
+## The loop
+1. **Build** the step, smallest complete change.
+2. **Automated gate:** `npm run check`. Must exit 0.
+3. **Browser gate:** play the flow in the browser tool, run `scripts/ui-eval.js` at 1440, 1024, 768 and 390 wide, take a screenshot at 1440 and 390, read the console.
+4. **Review gate:** `/code-review` on the step's diff, and a design pass against the checklist below.
+5. **Fix**, then go back to step 2. Three rounds at most. After round three, ship what passes and report every open item with its reason.
+6. **Commit** only with a green automated gate. The commit message names the step.
+
+## Gate A: automated (`npm run check`)
+| Id | Metric | Pass |
+|---|---|---|
+| A1 | `tsc --noEmit` | 0 errors |
+| A2 | Dana engine self-check (`engine/dana.check.ts`) | all assertions pass |
+| A3 | Palette contrast (`scripts/contrast.mjs`) | all pairs: text 4.5:1, control edges and chart marks 3:1 |
+| A4 | `vite build` | succeeds, no warnings that name our files |
+| A5 | Bundle budget (`scripts/budget.mjs`) | JS under 260 kB gzip, CSS under 30 kB gzip |
+
+When a step adds a colour pair, add it to `scripts/contrast.mjs` in the same change. When it adds logic, add assertions to a check file in the same change.
+
+## Gate B: browser
+| Id | Metric | Pass |
+|---|---|---|
+| B1 | Console | 0 errors on a full playthrough |
+| B2 | Flow | landing to the step's last screen completes by clicking only, no dead end |
+| B3 | Horizontal overflow (`ui-eval.js`) | false at 1440, 1024, 768, 390 |
+| B4 | Controls without a name | empty list |
+| B5 | Images without alt | empty list |
+| B6 | Tap targets under 44 px | empty list at 390 (unavoidable ones named in the report) |
+| B7 | Heading order | one h1 per screen, no skipped level |
+| B8 | Text under 12 px | empty list |
+| B9 | Keyboard | Tab reaches every control, focus ring visible, Enter or Space activates, no keyboard trap |
+| B10 | Reduced motion | with the OS setting on, nothing loops and no content stays hidden |
+| B11 | Persistence | reload mid flow resumes or restarts cleanly, no crash |
+| B12 | Visual read | the 1440 and 390 screenshots show no overlap, clipping, or washed-out text |
+
+## Gate C: review
+| Id | Metric | Pass |
+|---|---|---|
+| C1 | `/code-review` | no open "important" finding |
+| C2 | Design pass (list below) | every line holds, or the exception is named |
+| C3 | No dead code, no unused file, no duplicate component | grep confirms |
+| C4 | `CLAUDE.md` known issues and `docs/demo-plan.md` status updated | yes |
+
+## Gate D: learning content (any step that adds questions or feedback)
+| Id | Metric | Pass |
+|---|---|---|
+| D1 | The ten item quality check from `.claude/agents/learning-designer.md` | all pass or named |
+| D2 | Every number in a question, hint or feedback line | recomputed by script or by hand, shown in the doc |
+| D3 | Every wrong option | maps to a misconception id |
+| D4 | The content in the game matches the doc | spot check of 3 items |
+
+## Design pass checklist
+From `ui-ux-pro-max` (accessibility and interaction rules) and `design-taste-frontend` (hover, hero entrance, one idea per screen). One exception is deliberate: the page palette is lavender, which `design-taste-frontend` bans. Khalena chose it.
+- One primary action per screen, in cyan.
+- Every clickable thing answers the pointer within 100 ms: hover lift or colour step, press scale, visible focus ring.
+- Motion 150 to 300 ms for micro interactions, 500 ms at most for a scene change. Only transform and opacity animate. Everything honors reduced motion.
+- No information by colour alone: a mark or word goes with every green or red.
+- Body text 16 px or larger, line length under 75 characters.
+- Equal left and right content edges, no sideways scroll.
+- No emoji as icons, one icon style.
+- Each screen has one idea. No wall of text: dialogue lines stay under about 25 words.
+- Loading or waiting states never block input.
+
+## Per step metrics
+| Step | Done means | Extra metrics |
+|---|---|---|
+| 1. Question card (confidence step, hints) | `QuestionCard` takes a `Question`, the tutorial uses it, Dana's `decide` drives feedback | A2 extended with a card-level test (pure logic); B9 keyboard answers the question without a mouse; confidence buttons are in tab order; hints never reveal the answer before hint 2 |
+| 2. New tutorial | placement in 3 questions, Dana reacts, skippable dialogue, citizen ID card | Tutorial completes in under 90 seconds of play (scripted click through, timed); dialogue takes 2 clicks to skip; card lists 3 skills |
+| 3. Finance scene and result card | 5 questions with charts, axis toggle, slider, result card | D1 to D4 on the 5 questions; axis toggle changes the chart in under 300 ms; slider has a keyboard alternative; result card names the weakest skill |
+| 4. Chispa and the prompt builder | chips, scoring, 4 tiers, g2, g3 | The 12 row scoring test table from `01b` passes as assertions; chip kind hidden until Send; D1 to D4 on g1 to g3 |
+| 5. Design pass | whole game reviewed against the checklist | Gate B on every screen at 4 widths; zero open C2 lines |
+| 6. Code review pass | whole codebase reviewed | C1 with no open important findings |
+| 7. Hosting | live URL | the live site passes B1, B2, B3 |
+
+## Baseline
+Recorded the first time the gates ran (2026-12-17): A1 to A5 pass after two contrast fixes the gate itself found (error text on its tint 4.15:1 raised to 5.90:1, control edges 1.69:1 raised to 4.38:1). JS 197.7 kB, CSS 5.9 kB gzip.

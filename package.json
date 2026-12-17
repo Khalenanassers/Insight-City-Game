@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:engine": "node --experimental-strip-types engine/dana.check.ts",
+    "check": "tsc --noEmit && npm run test:engine && node scripts/contrast.mjs && vite build && node scripts/budget.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

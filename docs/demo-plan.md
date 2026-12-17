@@ -38,7 +38,7 @@ About 90 seconds, after Finance Q5 and before the result card. Same Finance data
 
 Principles taught are durable (context, goal, constraints, format, verify, iterate), not tool tricks. The result card gets one extra row, "AI skill". Content: `docs/learning/01b-genai-assistant.md`.
 
-**New in the game (decided with Khalena):** there is no AI assistant in the game yet, so the demo adds one: a new NPC (name to decide) and a chat panel. Answers are scripted, no live model.
+**New in the game (decided with Khalena):** there is no AI assistant in the game yet, so the demo adds one: a new NPC named **Chispa** and a chat panel. Answers are scripted, no live model.
 
 **Prompt builder (core interaction for g1, agreed):** the player toggles chips to compose a prompt, sees the prompt text build live, presses Send, and the assistant replies with a scripted answer whose quality depends on the chips chosen.
 - Good chips: Goal, Context and data, Constraints, Format, Check ("flag what you are unsure of").
@@ -65,7 +65,7 @@ GitHub Pages, workflow already in `.github/workflows/deploy.yml`. Blocker: the r
 | `learning-designer` subagent | created |
 | Adaptive engine (`engine/dana.ts`, tested) and question types | done |
 | Question component (confidence step, hints) | not started |
-| GenAI mini-challenge content (`01b-genai-assistant.md`) | draft written, needs Khalena review (assistant name, 11 open questions) |
+| GenAI mini-challenge content (`01b-genai-assistant.md`) | draft written, assistant named Chispa, 10 open questions left for Khalena (defaults assumed) |
 | Assistant NPC, chat panel, prompt builder | not started |
 | New tutorial | not started |
 | Finance scene and result card | not started |

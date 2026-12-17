@@ -23,6 +23,7 @@
   --color-ink: #E8ECFF;
   --color-success: #34D399;
   --color-error: #FB7185;
+  --color-error-text: #FDA4AF; /* error text on the error tint, 4.5:1 (scripts/contrast.mjs) */
 
   --font-sans: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-display: 'Orbitron', 'Inter', sans-serif;

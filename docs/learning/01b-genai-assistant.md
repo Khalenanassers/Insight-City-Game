@@ -412,15 +412,12 @@ Variant use: after a miss on `verify_output`, serve the g2 version of a differen
 ---
 
 ## The new NPC: the assistant
-The assistant does not exist in the game yet. Name still to decide.
+The assistant does not exist in the game yet. **Name: Chispa** (decided by Khalena, 2026-12-17). "Chispa" is Spanish for spark. Everywhere this doc says "the assistant", the game shows Chispa.
 
 - **Role:** a simulated AI helper that Mira's bank provides. It answers the prompts the player builds. It is not a teacher: Dana teaches and reacts, the assistant only answers. It is shown as a character, so the player sees the answer is "what a tool says", not what the game says.
 - **Voice:** plain, quick, polite, always sure. It never says "I might be wrong". It hedges only when the Check chip asks it to, and then it flags unknowns, not its own errors. Short sentences. It uses the player's words and numbers back. It does not praise.
-- **One line intro (Dana introduces it, then it speaks):** Dana: "This is the bank's assistant. It only knows what you send." Assistant: "Hello Mira. Send me a prompt."
-- **Name options, Khalena decides** (not checked against existing products):
-  1. **Tally.** Short, tied to counting numbers, fits a bank. My recommendation.
-  2. **Lumen.** Light shines on what you send: it sees only what you light up.
-  3. **Pico.** Small and friendly, signals a small helper and not an expert.
+- **One line intro (Dana introduces it, then it speaks):** Dana: "This is the bank's assistant. It only knows what you send." Chispa: "Hello Mira. Send me a prompt."
+- **Name:** Chispa, chosen by Khalena. The spark idea fits the lesson: it only lights up what you send it. Not checked against existing products.
 - **What the chat panel must show:**
   - The assistant's name, avatar and a "Simulated assistant" tag.
   - Left side, always visible: the sales table (the player sees it, the assistant does not until the Context and data chip is on).
@@ -539,7 +536,7 @@ Result card and tracking:
 - Privacy line is part of g3 `feedback.correct`. No component.
 
 ## Open questions (for Khalena)
-1. **Assistant name.** Tally, Lumen or Pico. Recommendation: Tally, one reason: it fits a bank and numbers. None was checked against existing products.
+1. **Assistant name.** Decided: Chispa (2026-12-17). Not checked against existing products.
 2. **How many Sends in g1?** Recommendation: 2, and g2 uses the last one, one reason: it teaches iterate (read the What changed panel, then fix the prompt). Cost: about 10 seconds more.
 3. **Leading beats everything?** Currently one LEAD chip forces tier `leading` even with all five good chips. Recommendation: yes, one reason: it shows that one bad line bends the answer.
 4. **One partial answer for every partial set.** A player with Format on and Check off sees a loose paragraph that ignores the format. Recommendation: accept for the demo, one reason: four tiers keep the build small. Later: write one partial answer per missing chip.

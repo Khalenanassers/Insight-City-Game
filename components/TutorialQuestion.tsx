@@ -56,7 +56,7 @@ const TutorialQuestion: React.FC<TutorialQuestionProps> = ({ onAnswered }) => {
 
   const getButtonClass = (optionText: string) => {
     if (!selectedAnswer) {
-      return 'bg-deep/70 border-violet/40 hover:border-cyan hover:bg-deep';
+      return 'bg-deep/70 border-violet hover:border-cyan hover:bg-deep';
     }
     if (optionText === CORRECT_ANSWER) {
       return 'bg-success/20 border-success';
@@ -127,7 +127,7 @@ const TutorialQuestion: React.FC<TutorialQuestionProps> = ({ onAnswered }) => {
 
       {feedback && (
         <div
-          className={`mt-4 p-3 rounded-lg text-center font-semibold border animate-fade-in ${selectedAnswer === CORRECT_ANSWER ? 'bg-success/15 border-success/60 text-success' : 'bg-error/15 border-error/60 text-error'}`}
+          className={`mt-4 p-3 rounded-lg text-center font-semibold border animate-fade-in ${selectedAnswer === CORRECT_ANSWER ? 'bg-success/15 border-success/60 text-success' : 'bg-error/15 border-error/60 text-error-text'}`}
           role="status"
         >
             {feedback}
