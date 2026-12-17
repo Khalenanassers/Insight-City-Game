@@ -1,6 +1,5 @@
 
 import React, { useState, useEffect } from 'react';
-import type { GameState } from '../types';
 import DialogueBox from './DialogueBox';
 import TutorialQuestion from './TutorialQuestion';
 import { NpcIcon, PlayerIcon } from './Icons';
@@ -8,7 +7,7 @@ import { NpcIcon, PlayerIcon } from './Icons';
 interface ArrivalSceneProps {
   playerName: string;
   onComplete: () => void;
-  updateGameState: (newState: Partial<GameState>) => void;
+  onAnswer: (questionId: string, correct: boolean) => void;
 }
 
 enum TutorialStage {
@@ -19,7 +18,7 @@ enum TutorialStage {
   TRANSITION,
 }
 
-const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, updateGameState }) => {
+const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onAnswer }) => {
   const [stage, setStage] = useState(TutorialStage.ARRIVAL);
   const [dialogueIndex, setDialogueIndex] = useState(0);
 
@@ -53,10 +52,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, upd
   };
 
   const handleQuestionAnswered = (correct: boolean) => {
-    updateGameState({
-        score: correct ? 1 : 0,
-        answeredQuestions: { tutorial_q1: correct }
-    });
+    onAnswer('tutorial_q1', correct);
     // Short delay to let user read feedback
     setTimeout(() => {
         setStage(TutorialStage.POST_QUESTION);

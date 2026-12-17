@@ -14,10 +14,11 @@ const DialogueBox: React.FC<DialogueBoxProps> = ({ text, speaker, onNext }) => {
     setDisplayedText('');
     let i = 0;
     const intervalId = setInterval(() => {
-      if (i < text.length) {
-        setDisplayedText(prev => prev + text.charAt(i));
-        i++;
-      } else {
+      // Slice from the full text. Reading `i` inside a setState updater dropped letters,
+      // because React runs the updater after `i` has already been incremented.
+      i++;
+      setDisplayedText(text.slice(0, i));
+      if (i >= text.length) {
         clearInterval(intervalId);
       }
     }, 20); // Typing speed
@@ -42,7 +43,7 @@ const DialogueBox: React.FC<DialogueBoxProps> = ({ text, speaker, onNext }) => {
       role="button"
       tabIndex={0}
       aria-label="Next dialogue"
-      onKeyPress={(e) => e.key === 'Enter' && handleClick()}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleClick()}
     >
       {speaker && (
         <p className="font-bold text-secondary text-xl mb-2">{speaker}</p>

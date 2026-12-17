@@ -1,0 +1,49 @@
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
+@import "@fontsource/orbitron/latin-600.css";
+@import "@fontsource/orbitron/latin-700.css";
+@import "tailwindcss";
+
+@theme {
+  /* Legacy tokens: same values as the old CDN config, so the current look is unchanged. */
+  --color-primary: #2C3E50;
+  --color-secondary: #16A085;
+  --color-accent: #E67E22;
+  --color-light: #ECF0F1;
+  --color-dark: #34495E;
+
+  /* New palette from docs/art-direction.md. Not used yet; applied in the isometric redesign. */
+  --color-deep: #0B1030;
+  --color-navy: #141B4D;
+  --color-surface: #1E2766;
+  --color-violet: #8B5CF6;
+  --color-lavender: #C4B5FD;
+  --color-cyan: #22D3EE;
+  --color-ink: #E8ECFF;
+  --color-success: #34D399;
+  --color-error: #FB7185;
+
+  --font-sans: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Orbitron', 'Inter', sans-serif;
+
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+  --animate-slide-in-up: slideInUp 0.5s ease-out forwards;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideInUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
