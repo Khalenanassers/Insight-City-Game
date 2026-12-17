@@ -1,0 +1,188 @@
+import React, { useCallback, useState } from 'react';
+import { DISTRICTS } from '../data/districts';
+import type { District, Building } from '../data/districts';
+import IsoBlock from './iso/IsoBlock';
+import { project, pts, mix } from './iso/iso';
+import type { Pt } from './iso/iso';
+
+const PLATFORM = { w: 16, d: 11, h: 14 };
+const PLOT = { size: 4, h: 3 };
+const BASE_Z = PLATFORM.h + PLOT.h;
+
+const COLORS = {
+  platform: '#2A2478',
+  plot: '#3A3290',
+  building: '#3B3490',
+  navy: '#141B4D',
+  lavender: '#C4B5FD',
+};
+
+// Draw back to front. For boxes that do not overlap, the sum of the centre coordinates works.
+// The z term makes parts stacked on top of a building draw after it.
+const drawOrder = (b: Building) => 2 * b.x + b.w + 2 * b.y + b.d + (b.z ?? 0) * 0.05;
+
+const roadPath = (points: Pt[]) => 'M' + points.map(p => p.join(',')).join(' L');
+
+// Roads run in the gaps between plots. Dashed cyan lines move along them as "data flow".
+const ROADS: Pt[][] = [
+  [project(5.5, 0.5, PLATFORM.h), project(5.5, 10.5, PLATFORM.h)],
+  [project(10.5, 0.5, PLATFORM.h), project(10.5, 10.5, PLATFORM.h)],
+  [project(0.5, 5.5, PLATFORM.h), project(15.5, 5.5, PLATFORM.h)],
+  [
+    project(0.5, 0.5, PLATFORM.h),
+    project(15.5, 0.5, PLATFORM.h),
+    project(15.5, 10.5, PLATFORM.h),
+    project(0.5, 10.5, PLATFORM.h),
+    project(0.5, 0.5, PLATFORM.h),
+  ],
+];
+
+// Back plots first, so front plots draw over them.
+const SORTED_DISTRICTS = [...DISTRICTS].sort((a, b) => a.plot.x + a.plot.y - (b.plot.x + b.plot.y));
+
+interface DistrictGroupProps {
+  district: District;
+  onSelect: (name: string) => void;
+  onActive: (id: string | null) => void;
+}
+
+const DistrictGroup: React.FC<DistrictGroupProps> = React.memo(({ district, onSelect, onActive }) => {
+  const { plot, accent, buildings } = district;
+  const bodyAccent = mix(accent, COLORS.navy, 0.6);
+
+  const plotTop = pts([
+    project(plot.x, plot.y, BASE_Z),
+    project(plot.x + PLOT.size, plot.y, BASE_Z),
+    project(plot.x + PLOT.size, plot.y + PLOT.size, BASE_Z),
+    project(plot.x, plot.y + PLOT.size, BASE_Z),
+  ]);
+
+  const ordered = buildings
+    .map((b, i) => ({ b, i }))
+    .sort((p, q) => drawOrder(p.b) - drawOrder(q.b));
+
+  const choose = () => onSelect(district.name);
+
+  return (
+    <g
+      className="iso-district"
+      role="button"
+      tabIndex={0}
+      aria-label={`Select ${district.name}`}
+      style={{ '--accent': accent } as React.CSSProperties}
+      onClick={choose}
+      onKeyDown={e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          choose();
+        }
+      }}
+      onMouseEnter={() => onActive(district.id)}
+      onFocus={() => onActive(district.id)}
+      onMouseLeave={() => onActive(null)}
+      onBlur={() => onActive(null)}
+    >
+      <IsoBlock x={plot.x} y={plot.y} w={PLOT.size} d={PLOT.size} h={PLOT.h} z={PLATFORM.h} base={COLORS.plot} windows={false} />
+      <polygon className="iso-rim" points={plotTop} fill="transparent" stroke={accent} strokeOpacity={0.45} strokeWidth={1.5} />
+      <g className="iso-lift">
+        {ordered.map(({ b, i }) => (
+          <IsoBlock
+            key={i}
+            x={plot.x + b.x}
+            y={plot.y + b.y}
+            w={b.w}
+            d={b.d}
+            h={b.h}
+            z={BASE_Z + (b.z ?? 0)}
+            base={b.landmark || b.accent ? bodyAccent : COLORS.building}
+            glow={b.landmark ? accent : undefined}
+            seed={plot.x * 31 + plot.y * 17 + i}
+            windows={b.windows !== false}
+          />
+        ))}
+      </g>
+    </g>
+  );
+});
+DistrictGroup.displayName = 'DistrictGroup';
+
+// Labels sit just in front of each plot's near corner. They are drawn in a separate top layer,
+// so no building from a plot in front can cover them. Labels above the landmarks collided,
+// because the landmarks of neighbouring plots overlap on screen.
+const DistrictLabel: React.FC<{ district: District }> = React.memo(({ district }) => {
+  const [lx, ly] = project(district.plot.x + PLOT.size, district.plot.y + PLOT.size, BASE_Z);
+  const text = `${district.order}  ${district.shortName}`;
+  const width = text.length * 7.4 + 22;
+  return (
+    <g transform={`translate(${lx},${ly + 20})`} pointerEvents="none">
+      <rect x={-width / 2} y={-13} width={width} height={24} rx={12} fill="#0B1030" fillOpacity={0.92} stroke={district.accent} strokeWidth={1.2} />
+      <text textAnchor="middle" y={4} fontSize={12} fill="#E8ECFF" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.04em' }}>
+        {text}
+      </text>
+    </g>
+  );
+});
+DistrictLabel.displayName = 'DistrictLabel';
+
+interface IsoCityMapProps {
+  onSelect: (districtName: string) => void;
+}
+
+const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect }) => {
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const onActive = useCallback((id: string | null) => setActiveId(id), []);
+  const active = DISTRICTS.find(d => d.id === activeId) ?? null;
+
+  const platformTop = pts([
+    project(0, 0, PLATFORM.h),
+    project(PLATFORM.w, 0, PLATFORM.h),
+    project(PLATFORM.w, PLATFORM.d, PLATFORM.h),
+    project(0, PLATFORM.d, PLATFORM.h),
+  ]);
+
+  return (
+    <div className="w-full">
+      <svg
+        viewBox="-365 -120 890 590"
+        className="w-full h-auto max-h-[68vh]"
+        role="group"
+        aria-label="Isometric map of the six Insight City districts"
+      >
+        <defs>
+          <filter id="iso-soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="34" />
+          </filter>
+        </defs>
+        <ellipse cx={80} cy={300} rx={470} ry={150} fill="#8B5CF6" fillOpacity={0.16} filter="url(#iso-soft)" />
+
+        <IsoBlock x={0} y={0} w={PLATFORM.w} d={PLATFORM.d} h={PLATFORM.h} base={COLORS.platform} windows={false} />
+        <polygon points={platformTop} fill="none" stroke={COLORS.lavender} strokeOpacity={0.35} strokeWidth={1.5} />
+        {ROADS.map((road, i) => (
+          <path key={i} d={roadPath(road)} fill="none" stroke="#22D3EE" strokeOpacity={0.6} strokeWidth={1.6} className="iso-flow" />
+        ))}
+
+        {SORTED_DISTRICTS.map(d => (
+          <DistrictGroup key={d.id} district={d} onSelect={onSelect} onActive={onActive} />
+        ))}
+        {DISTRICTS.map(d => (
+          <DistrictLabel key={d.id} district={d} />
+        ))}
+      </svg>
+
+      <div className="min-h-[76px] text-center px-4" aria-live="polite">
+        {active ? (
+          <>
+            <p className="font-display text-lg" style={{ color: active.accent }}>
+              {active.order}. {active.name}
+            </p>
+            <p className="text-ink/80">{active.description}</p>
+          </>
+        ) : (
+          <p className="text-ink/70">Point at a district, or press Tab, to see what it tests. Numbers show the recommended order.</p>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default IsoCityMap;

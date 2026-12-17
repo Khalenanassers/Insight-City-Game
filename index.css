@@ -40,6 +40,23 @@
   }
 }
 
+/* Isometric district map (components/IsoCityMap.tsx) */
+.iso-district { cursor: pointer; outline: none; }
+.iso-lift { transition: transform 0.25s ease, filter 0.25s ease; }
+.iso-district:hover .iso-lift,
+.iso-district:focus-visible .iso-lift {
+  transform: translateY(-8px);
+  filter: drop-shadow(0 0 12px var(--accent));
+}
+.iso-rim { transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease; }
+.iso-district:hover .iso-rim,
+.iso-district:focus-visible .iso-rim { stroke-opacity: 1; stroke-width: 3; }
+.iso-district:focus-visible .iso-rim { stroke: var(--color-cyan); }
+@keyframes iso-flow { to { stroke-dashoffset: -28; } }
+.iso-flow { stroke-dasharray: 4 10; animation: iso-flow 2.4s linear infinite; }
+@keyframes iso-flicker { 0%, 100% { opacity: 1; } 45% { opacity: 0.25; } 55% { opacity: 0.9; } }
+.iso-win-flicker { animation: iso-flicker 5s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
