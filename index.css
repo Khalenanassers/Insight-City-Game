@@ -40,6 +40,9 @@
   }
 }
 
+/* Shared night sky behind the landing, name and district screens */
+.bg-city { background: radial-gradient(ellipse at 50% 35%, #1E2766 0%, #141B4D 45%, #0B1030 100%); }
+
 /* Isometric district map (components/IsoCityMap.tsx) */
 .iso-district { cursor: pointer; outline: none; }
 .iso-lift { transition: transform 0.25s ease, filter 0.25s ease; }

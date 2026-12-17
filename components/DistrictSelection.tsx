@@ -30,8 +30,7 @@ const DistrictCard: React.FC<{ district: District; onSelect: () => void }> = ({ 
 const DistrictSelection: React.FC<DistrictSelectionProps> = ({ onSelect }) => {
     return (
         <div
-            className="relative w-full min-h-screen flex flex-col items-center px-4 py-6 md:py-8 text-ink animate-fade-in"
-            style={{ background: 'radial-gradient(ellipse at 50% 35%, #1E2766 0%, #141B4D 45%, #0B1030 100%)' }}
+            className="bg-city relative w-full min-h-screen flex flex-col items-center px-4 py-6 md:py-8 text-ink animate-fade-in"
         >
             <div className="text-center mb-4 md:mb-2">
                 <h1 className="font-display text-3xl md:text-4xl font-bold text-lavender mb-2">

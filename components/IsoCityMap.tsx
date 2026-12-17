@@ -44,9 +44,10 @@ interface DistrictGroupProps {
   district: District;
   onSelect: (name: string) => void;
   onActive: (id: string | null) => void;
+  interactive: boolean;
 }
 
-const DistrictGroup: React.FC<DistrictGroupProps> = React.memo(({ district, onSelect, onActive }) => {
+const DistrictGroup: React.FC<DistrictGroupProps> = React.memo(({ district, onSelect, onActive, interactive }) => {
   const { plot, accent, buildings } = district;
   const bodyAccent = mix(accent, COLORS.navy, 0.6);
 
@@ -63,25 +64,29 @@ const DistrictGroup: React.FC<DistrictGroupProps> = React.memo(({ district, onSe
 
   const choose = () => onSelect(district.name);
 
+  // Decorative mode (landing page backdrop): same drawing, but not a control.
+  const controlProps = interactive
+    ? {
+        className: 'iso-district',
+        role: 'button',
+        tabIndex: 0,
+        'aria-label': `Select ${district.name}`,
+        onClick: choose,
+        onKeyDown: (e: React.KeyboardEvent) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            choose();
+          }
+        },
+        onMouseEnter: () => onActive(district.id),
+        onFocus: () => onActive(district.id),
+        onMouseLeave: () => onActive(null),
+        onBlur: () => onActive(null),
+      }
+    : {};
+
   return (
-    <g
-      className="iso-district"
-      role="button"
-      tabIndex={0}
-      aria-label={`Select ${district.name}`}
-      style={{ '--accent': accent } as React.CSSProperties}
-      onClick={choose}
-      onKeyDown={e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          choose();
-        }
-      }}
-      onMouseEnter={() => onActive(district.id)}
-      onFocus={() => onActive(district.id)}
-      onMouseLeave={() => onActive(null)}
-      onBlur={() => onActive(null)}
-    >
+    <g style={{ '--accent': accent } as React.CSSProperties} {...controlProps}>
       <IsoBlock x={plot.x} y={plot.y} w={PLOT.size} d={PLOT.size} h={PLOT.h} z={PLATFORM.h} base={COLORS.plot} windows={false} />
       <polygon className="iso-rim" points={plotTop} fill="transparent" stroke={accent} strokeOpacity={0.45} strokeWidth={1.5} />
       <g className="iso-lift">
@@ -130,10 +135,14 @@ const DistrictLabel: React.FC<{ district: District }> = React.memo(({ district }
 DistrictLabel.displayName = 'DistrictLabel';
 
 interface IsoCityMapProps {
-  onSelect: (districtName: string) => void;
+  onSelect?: (districtName: string) => void;
+  /** Backdrop only: no labels, no panel, hidden from assistive tech, not clickable. */
+  decorative?: boolean;
 }
 
-const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect }) => {
+const noop = () => {};
+
+const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect = noop, decorative = false }) => {
   const [activeId, setActiveId] = useState<string | null>(null);
   const onActive = useCallback((id: string | null) => setActiveId(id), []);
   const active = DISTRICTS.find(d => d.id === activeId) ?? null;
@@ -149,9 +158,10 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect }) => {
     <div className="w-full">
       <svg
         viewBox="-360 -100 880 540"
-        className="w-full h-auto max-h-[72vh]"
-        role="group"
-        aria-label="Isometric map of the six Insight City districts"
+        className={decorative ? 'w-full h-auto' : 'w-full h-auto max-h-[72vh]'}
+        {...(decorative
+          ? { 'aria-hidden': true }
+          : { role: 'group', 'aria-label': 'Isometric map of the six Insight City districts' })}
       >
         <defs>
           <filter id="iso-soft" x="-50%" y="-50%" width="200%" height="200%">
@@ -168,14 +178,15 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect }) => {
         ))}
 
         {SORTED_DISTRICTS.map(d => (
-          <DistrictGroup key={d.id} district={d} onSelect={onSelect} onActive={onActive} />
+          <DistrictGroup key={d.id} district={d} onSelect={onSelect} onActive={onActive} interactive={!decorative} />
         ))}
-        {DISTRICTS.map(d => (
+        {!decorative && DISTRICTS.map(d => (
           <DistrictLabel key={d.id} district={d} />
         ))}
         </g>
       </svg>
 
+      {!decorative && (
       <div className="min-h-[76px] text-center px-4" aria-live="polite">
         {active ? (
           <>
@@ -188,6 +199,7 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect }) => {
           <p className="text-ink/70">Point at a district, or press Tab, to see what it tests. Numbers show the recommended order.</p>
         )}
       </div>
+      )}
     </div>
   );
 };

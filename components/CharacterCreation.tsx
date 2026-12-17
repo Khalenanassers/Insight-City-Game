@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 
 interface CharacterCreationProps {
@@ -16,9 +15,9 @@ const CharacterCreation: React.FC<CharacterCreationProps> = ({ onSubmit }) => {
   };
 
   return (
-    <div className="w-full h-screen flex flex-col items-center justify-center p-8 bg-primary animate-fade-in">
-      <div className="bg-light p-10 rounded-xl shadow-2xl w-full max-w-md text-center animate-slide-in-up">
-        <h2 className="text-2xl font-bold text-primary mb-6">
+    <div className="bg-city w-full h-screen flex flex-col items-center justify-center p-8 animate-fade-in">
+      <div className="bg-surface/85 border border-violet/30 p-10 rounded-xl shadow-2xl w-full max-w-md text-center animate-slide-in-up">
+        <h2 className="font-display text-2xl font-bold text-lavender mb-6">
           What should we call you, traveler?
         </h2>
         <form onSubmit={handleSubmit}>
@@ -26,7 +25,7 @@ const CharacterCreation: React.FC<CharacterCreationProps> = ({ onSubmit }) => {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-4 py-3 border-2 border-primary/20 rounded-lg text-lg text-center focus:outline-none focus:ring-4 focus:ring-accent/50"
+            className="w-full px-4 py-3 bg-deep border-2 border-violet/40 rounded-lg text-lg text-center text-ink placeholder:text-ink/50 focus:outline-none focus:border-cyan focus:ring-4 focus:ring-cyan/40"
             placeholder="Enter your name"
             aria-label="Enter your name"
             autoFocus
@@ -34,7 +33,7 @@ const CharacterCreation: React.FC<CharacterCreationProps> = ({ onSubmit }) => {
           <button
             type="submit"
             disabled={!name.trim()}
-            className="mt-6 w-full bg-secondary text-white font-bold py-3 px-8 rounded-lg text-xl shadow-lg hover:bg-teal-700 focus:outline-none focus:ring-4 focus:ring-secondary/50 transform hover:scale-105 transition-all duration-300 ease-in-out disabled:bg-gray-400 disabled:cursor-not-allowed disabled:transform-none"
+            className="mt-6 w-full bg-cyan text-deep font-bold py-3 px-8 rounded-lg text-xl shadow-lg hover:bg-lavender focus:outline-none focus:ring-4 focus:ring-cyan/50 transform hover:scale-105 transition-all duration-300 ease-in-out disabled:bg-ink/25 disabled:text-ink/60 disabled:cursor-not-allowed disabled:transform-none"
           >
             Confirm
           </button>
