@@ -28,7 +28,7 @@ Mira, a loan officer, must decide between two small shops, Harbor Cafe and Dock 
 
 Finish: a result card says what the player is strong at, what they missed, and which skill to train next.
 
-Content: `docs/learning/01-financial-district.md`. It still has the older single subject data and must be rewritten around the two shop story (task for the `learning-designer` subagent).
+Content: `docs/learning/01-financial-district.md`, rewritten around the two shop story by the `learning-designer` subagent (shared dataset, 5 questions, 2 variants each for Q4 and Q5, result card). Open questions in that file are for Khalena. The invented 20% repayment rule is not checked against real lending.
 
 ## Build order
 1. Generalize the question component and add the adaptive engine (both stages need it).
@@ -43,7 +43,7 @@ GitHub Pages, workflow already in `.github/workflows/deploy.yml`. Blocker: the r
 | Item | Status |
 |---|---|
 | Visual style, map, landing, tutorial look | done |
-| Content docs, question schema | done (Finance data needs the two shop rewrite) |
+| Content docs, question schema | done (Finance two shop rewrite done, needs Khalena's review and `fin_q5d`) |
 | Dana adaptive tutor spec | written, not built |
 | `learning-designer` subagent | created |
 | Question component and adaptive engine | not started |
