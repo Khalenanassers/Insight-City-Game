@@ -1,0 +1,42 @@
+# CLAUDE.md: Insight City
+
+Web game that teaches data literacy. The player arrives in a city that runs on data, completes district challenges, and earns citizenship. Owner: Khalena.
+
+## Goal of the current work
+Improve the experience: isometric futuristic look (see `docs/art-direction.md`) and a real learning path (see `docs/learning/`).
+
+## Stack
+React 19, TypeScript, Vite 6, Recharts 3. Styling currently via Tailwind CDN (to be moved to npm).
+
+## Commands
+- `npm install` then `npm run dev` (port 3000)
+- `npm run build`
+- Status: dependencies not installed yet. Run the audit first (see rules).
+
+## Structure
+- `App.tsx`: owns `GameState`, switches scenes on `GameScene`.
+- `types.ts`: `GameScene` enum and `GameState`.
+- `components/`: one file per scene or UI piece. `DistrictSelection.tsx` holds the six district definitions.
+- `docs/art-direction.md`: palette, isometric rules, motion, accessibility.
+- `docs/learning/`: what the player learns at each stage. Source of truth for content.
+
+## Rules for working here
+1. Audit before install. Run the skill-safety-auditor on any new package and show the verdict. Install only after Khalena says yes.
+2. No CDN scripts or fonts. Everything ships through npm or `public/`.
+3. Content comes from `docs/learning/`. Do not invent questions that skip a stage's learning objectives.
+4. Every new scene needs: keyboard access, `prefers-reduced-motion` handling, contrast check against the palette.
+5. Reference images are moodboard only. Do not ship stock or third party art. All city art is drawn in code.
+6. Test the flow in the browser (Playwright MCP) before calling a change done.
+
+## Known issues
+- Fixed and browser tested: dialogue typewriter dropped letters (`DialogueBox.tsx`). CDN scripts removed, Tailwind v4 and fonts now come from npm (`index.css`).
+- `InsightCity.tsx` background is a corrupt base64 image (`net::ERR_INVALID_URL`). The district map shows low contrast light text on grey. Replaced by the isometric map, so do not patch it.
+- Fixed: state merge (`recordAnswer` merges answers, score is derived) and save loading (resumes only from the district map). Not yet tested in the browser. No "reset progress" button exists.
+- `TutorialQuestion.tsx` is hardcoded to one question and colors the correct bar green before the player answers (leaks the answer).
+- `handleDistrictSelect` only logs. No district scene exists yet.
+- `index.html` links `/index.css`, which does not exist.
+- `index.html` loads Tailwind, Recharts and React from CDNs while npm also installs them. Pick npm only.
+- Dev server binds `0.0.0.0` (LAN visible).
+
+## Next step
+Install and build once approved, then fix state bugs, then build the isometric district map.
