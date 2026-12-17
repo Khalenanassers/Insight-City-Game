@@ -30,6 +30,9 @@ Open question: unlock in order (guided) or keep all open (free)? Free is nicer, 
 
 Questions follow `question-schema.md`. Stage 1 is the model: copy its format for the next stages.
 
+## Learning agent
+Dana adapts to the player: placement in the tutorial, a confidence step before each answer, a hint ladder, feedback tied to the exact misconception, and a result card. Spec: `learning-agent.md`.
+
 ## Stage file template
 Each stage file has:
 1. **Player takeaway**: one sentence, what they can do after.

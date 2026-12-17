@@ -20,6 +20,12 @@ React 19, TypeScript, Vite 6, Recharts 3. Styling currently via Tailwind CDN (to
 - `docs/art-direction.md`: palette, isometric rules, motion, accessibility.
 - `docs/learning/`: what the player learns at each stage. Source of truth for content.
 
+## Hosting
+GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`. `vite.config.ts` sets `base` to `/Insight-City-Game/` only when `GITHUB_ACTIONS` is set, so local dev is unchanged. Pages on a private repo needs a paid GitHub plan. Otherwise make the repo public, or use Cloudflare Pages or Netlify.
+
+## Learning agent
+Dana is a rule-based adaptive tutor. Spec in `docs/learning/learning-agent.md`. No network or API key.
+
 ## Rules for working here
 1. Audit before install. Run the skill-safety-auditor on any new package and show the verdict. Install only after Khalena says yes.
 2. No CDN scripts or fonts. Everything ships through npm or `public/`.

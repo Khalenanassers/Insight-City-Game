@@ -16,13 +16,15 @@ interface Question {
   options: {
     id: 'A' | 'B' | 'C' | 'D';
     text: string;
-    misconception?: string;  // which wrong belief this distractor catches
+    misconception?: string;  // id of the wrong belief this distractor catches, e.g. "M2"
   }[];
   correct: 'A' | 'B' | 'C' | 'D';
   feedback: {
     correct: string;     // one or two sentences, says why it is right
     byOption: Record<string, string>;  // for each wrong option, what to rethink
   };
+  hints: [string, string];   // nudge, then narrow. Used by Dana, see learning-agent.md
+  variantOf?: string;        // id of the question this is a variant of (same skill, different data)
 }
 ```
 

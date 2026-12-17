@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig(() => {
     return {
+      // GitHub Pages serves a project site from /Insight-City-Game/. Local dev stays at "/".
+      base: process.env.GITHUB_ACTIONS ? '/Insight-City-Game/' : '/',
       server: {
         port: 3000,
       },
