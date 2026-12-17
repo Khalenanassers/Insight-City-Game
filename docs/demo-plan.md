@@ -65,7 +65,7 @@ GitHub Pages, workflow already in `.github/workflows/deploy.yml`. Blocker: the r
 | `learning-designer` subagent | created |
 | Adaptive engine (`engine/dana.ts`, tested) and question types | done |
 | Question component (confidence step, hints) | not started |
-| GenAI mini-challenge content | being written by learning-designer |
+| GenAI mini-challenge content (`01b-genai-assistant.md`) | draft written, needs Khalena review (assistant name, 11 open questions) |
 | Assistant NPC, chat panel, prompt builder | not started |
 | New tutorial | not started |
 | Finance scene and result card | not started |
