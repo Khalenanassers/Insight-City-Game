@@ -23,8 +23,14 @@ React 19, TypeScript, Vite 6, Recharts 3. Styling currently via Tailwind CDN (to
 ## Hosting
 GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`. `vite.config.ts` sets `base` to `/Insight-City-Game/` only when `GITHUB_ACTIONS` is set, so local dev is unchanged. Pages on a private repo needs a paid GitHub plan. Otherwise make the repo public, or use Cloudflare Pages or Netlify.
 
-## Learning agent
-Dana is a rule-based adaptive tutor. Spec in `docs/learning/learning-agent.md`. No network or API key.
+## Dana, the in-game adaptive tutor
+Rule-based, no network or API key. Spec in `docs/learning/dana-adaptive-tutor.md`.
+
+## Subagents
+- `learning-designer` (`.claude/agents/learning-designer.md`): owns the learning content. Use it to write or review question banks, misconceptions, hints and feedback, and to research data literacy pedagogy. It reads the docs, the code and Khalena's vault, and writes only to `docs/learning/`. It does not edit code.
+
+## Demo
+Scope and build order in `docs/demo-plan.md`.
 
 ## Rules for working here
 1. Audit before install. Run the skill-safety-auditor on any new package and show the verdict. Install only after Khalena says yes.

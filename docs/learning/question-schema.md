@@ -23,7 +23,7 @@ interface Question {
     correct: string;     // one or two sentences, says why it is right
     byOption: Record<string, string>;  // for each wrong option, what to rethink
   };
-  hints: [string, string];   // nudge, then narrow. Used by Dana, see learning-agent.md
+  hints: [string, string];   // nudge, then narrow. Used by Dana, see dana-adaptive-tutor.md
   variantOf?: string;        // id of the question this is a variant of (same skill, different data)
 }
 ```

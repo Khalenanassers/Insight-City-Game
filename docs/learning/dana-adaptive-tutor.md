@@ -1,6 +1,8 @@
-# Learning agent: Dana
+# Dana: the in-game adaptive tutor
 
 Status: spec, not built. Replaces the scripted Dana in `ArrivalScene.tsx`.
+
+Not to be confused with the `learning-designer` subagent, which is a development helper that writes this content. Dana is part of the game and runs in the player's browser.
 
 ## What it is
 Dana is a rule-based adaptive tutor. After every answer she updates what she knows about the player, then decides what happens next: a hint, an explanation of the specific wrong belief, an easier variant, or moving on.

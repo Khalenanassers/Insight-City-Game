@@ -30,8 +30,11 @@ Open question: unlock in order (guided) or keep all open (free)? Free is nicer, 
 
 Questions follow `question-schema.md`. Stage 1 is the model: copy its format for the next stages.
 
-## Learning agent
-Dana adapts to the player: placement in the tutorial, a confidence step before each answer, a hint ladder, feedback tied to the exact misconception, and a result card. Spec: `learning-agent.md`.
+## Dana, the adaptive tutor
+Dana adapts to the player: placement in the tutorial, a confidence step before each answer, a hint ladder, feedback tied to the exact misconception, and a result card. Spec: `dana-adaptive-tutor.md`.
+
+## Who maintains this folder
+The `learning-designer` subagent (`.claude/agents/learning-designer.md`) writes and reviews content here. Khalena decides what ships.
 
 ## Stage file template
 Each stage file has:
