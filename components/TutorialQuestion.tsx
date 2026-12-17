@@ -79,9 +79,9 @@ const TutorialQuestion: React.FC<TutorialQuestionProps> = ({ onAnswered }) => {
 
   return (
     <div className="bg-surface/95 border border-violet/30 p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-2xl mx-auto animate-fade-in text-ink">
-      <h3 className="font-display text-xl md:text-2xl font-bold text-lavender mb-4">
+      <h2 className="font-display text-xl md:text-2xl font-bold text-lavender mb-4">
         Which location is closest to you right now?
-      </h3>
+      </h2>
 
       <div className="w-full h-64 mb-6" role="img" aria-label={chartSummary}>
          <ResponsiveContainer width="100%" height="100%">

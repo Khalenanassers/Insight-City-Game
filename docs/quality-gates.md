@@ -78,3 +78,11 @@ From `ui-ux-pro-max` (accessibility and interaction rules) and `design-taste-fro
 
 ## Baseline
 Recorded the first time the gates ran (2026-12-17): A1 to A5 pass after two contrast fixes the gate itself found (error text on its tint 4.15:1 raised to 5.90:1, control edges 1.69:1 raised to 4.38:1). JS 197.7 kB, CSS 5.9 kB gzip.
+
+## Round log
+| Date | Step | Round | Found | Fixed |
+|---|---|---|---|---|
+| 2026-12-17 | Baseline | 1 | A3: 2 contrast failures. C1 review: dialogue skip reverted the text (timer kept running). B7: no h1 on 5 screens. | Token `error-text`, solid control borders. Timer ref, reduced motion shows full text. h1 on name, arrival, question screens. |
+| 2026-12-17 | Baseline | 2 | none: A1 to A5 pass, B3 to B8 pass at 1024 and 390, h1 on all 6 screens | |
+
+Not yet measured: 768 wide (tablet), keyboard tab order (B9), reduced-motion run through the whole flow (B10), reload mid tutorial (B11).

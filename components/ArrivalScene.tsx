@@ -69,6 +69,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
 
   return (
     <div className="bg-city relative w-full h-screen flex flex-col items-center justify-center overflow-hidden animate-fade-in p-4">
+      <h1 className="sr-only">Arrival in Insight City</h1>
       {/* Scene Visuals: night sky, floating data, and a violet station platform with a glowing edge */}
       <DataBits dim />
       <div className="absolute w-full h-1/2 bottom-0 bg-gradient-to-b from-surface to-navy" style={{clipPath: 'polygon(0 20%, 100% 0, 100% 100%, 0% 100%)'}}></div>

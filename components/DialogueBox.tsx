@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 interface DialogueBoxProps {
   text: string;
@@ -10,26 +10,32 @@ interface DialogueBoxProps {
 const DialogueBox: React.FC<DialogueBoxProps> = ({ text, speaker, onNext }) => {
   const [displayedText, setDisplayedText] = useState('');
   
+  const timer = useRef<number>(undefined);
+
   useEffect(() => {
+    // Reduced motion: no typewriter, show the whole line at once.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayedText(text);
+      return;
+    }
     setDisplayedText('');
     let i = 0;
-    const intervalId = setInterval(() => {
+    timer.current = window.setInterval(() => {
       // Slice from the full text. Reading `i` inside a setState updater dropped letters,
       // because React runs the updater after `i` has already been incremented.
       i++;
       setDisplayedText(text.slice(0, i));
-      if (i >= text.length) {
-        clearInterval(intervalId);
-      }
+      if (i >= text.length) window.clearInterval(timer.current);
     }, 20); // Typing speed
-    
-    return () => clearInterval(intervalId);
+
+    return () => window.clearInterval(timer.current);
   }, [text]);
 
   const isTyping = displayedText.length < text.length;
 
   const handleClick = () => {
     if (isTyping) {
+        window.clearInterval(timer.current); // stop the timer, or its next tick would shorten the text again
         setDisplayedText(text); // Finish typing
     } else {
         onNext();

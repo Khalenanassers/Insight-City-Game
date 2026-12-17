@@ -17,9 +17,9 @@ const CharacterCreation: React.FC<CharacterCreationProps> = ({ onSubmit }) => {
   return (
     <div className="bg-city w-full h-screen flex flex-col items-center justify-center p-8 animate-fade-in">
       <div className="bg-surface/85 border border-violet/30 p-10 rounded-xl shadow-2xl w-full max-w-md text-center animate-slide-in-up">
-        <h2 className="font-display text-2xl font-bold text-lavender mb-6">
+        <h1 className="font-display text-2xl font-bold text-lavender mb-6">
           What should we call you, traveler?
-        </h2>
+        </h1>
         <form onSubmit={handleSubmit}>
           <input
             type="text"
