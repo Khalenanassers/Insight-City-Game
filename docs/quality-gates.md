@@ -86,3 +86,5 @@ Recorded the first time the gates ran (2026-12-17): A1 to A5 pass after two cont
 | 2026-12-17 | Baseline | 2 | none: A1 to A5 pass, B3 to B8 pass at 1024 and 390, h1 on all 6 screens | |
 
 Not yet measured: 768 wide (tablet), keyboard tab order (B9), reduced-motion run through the whole flow (B10), reload mid tutorial (B11).
+| 2026-12-17 | Step 1 question card | 1 | B12: card taller than a 390x844 phone, top clipped. | Own scroll layer for the question stage; heading now at top, card scrolls. |
+| 2026-12-17 | Step 1 question card | 2 | none: A1 to A5 pass (JS 200 kB), full 3 question playthrough at 390 wide: confidence gate locks answers, hints 0 to 2, marks and feedback show, answers saved, no overflow, no small targets, 1 h1 | |

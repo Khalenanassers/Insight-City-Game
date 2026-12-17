@@ -9,6 +9,12 @@ export interface QuestionOption {
   misconception?: string; // id of the wrong belief this distractor catches, e.g. "M2"
 }
 
+export interface BarChartData {
+  type: 'bar';
+  unit: string; // e.g. "km"
+  data: { name: string; value: number }[];
+}
+
 export interface Question {
   id: string;
   stage: number;
@@ -25,5 +31,5 @@ export interface Question {
   };
   hints: [string, string]; // nudge, then narrow
   variantOf?: string;
-  chart?: unknown; // chart data, shape depends on the chart type
+  chart?: BarChartData; // more chart types are added as stages need them
 }

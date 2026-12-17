@@ -2,8 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import DialogueBox from './DialogueBox';
 import DataBits from './DataBits';
-import TutorialQuestion from './TutorialQuestion';
+import QuestionCard from './QuestionCard';
+import type { QuestionResult } from './QuestionCard';
 import { NpcIcon, PlayerIcon } from './Icons';
+import { TUTORIAL_QUESTIONS } from '../content/tutorial';
+import { newModel, placement } from '../engine/dana';
+import type { PlayerModel, Profile } from '../engine/dana';
+import type { Confidence } from '../content/types';
 
 interface ArrivalSceneProps {
   playerName: string;
@@ -22,16 +27,25 @@ enum TutorialStage {
 const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onAnswer }) => {
   const [stage, setStage] = useState(TutorialStage.ARRIVAL);
   const [dialogueIndex, setDialogueIndex] = useState(0);
+  const [qIndex, setQIndex] = useState(0);
+  const [model, setModel] = useState<PlayerModel>(newModel);
+  const [results, setResults] = useState<{ correct: boolean; confidence: Confidence }[]>([]);
+  const [profile, setProfile] = useState<Profile>('steady');
 
   const danaDialogue = [
     `Welcome to Insight City, ${playerName}! I'm Dana. You look a bit lost.`,
     "Don't worry - everyone feels that way at first.",
     "Here, everything communicates through data. Let me show you the basics.",
-    "Your first challenge: Get to City Hall for your citizenship assessment. This sign should help.",
+    "Your first challenge: find your way around. This sign board should help.",
   ];
   
+  const profileLine: Record<Profile, string> = {
+    new: "You took your time, and that is the right way to start. I will go step by step with you.",
+    steady: "Good work. You read the board well.",
+    strong: "Sharp. You read that board like a local.",
+  };
   const postQuestionDialogue = [
-    "Great! You're ready to explore. The city has six districts, each with its own challenges. Complete them all to earn your citizenship level.",
+    `${profileLine[profile]} The city has six districts, each with its own challenges. Complete them all to earn your citizenship level.`,
   ];
 
   const handleNext = () => {
@@ -52,17 +66,23 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
     }
   };
 
-  const handleQuestionAnswered = (correct: boolean) => {
-    onAnswer('tutorial_q1', correct);
-    // Short delay to let user read feedback
-    setTimeout(() => {
-        setStage(TutorialStage.POST_QUESTION);
-    }, 1500);
-  }
+  // Runs the three placement questions in order. Dana's model carries over between them.
+  const handleQuestionDone = (r: QuestionResult) => {
+    onAnswer(r.questionId, r.decision.correct);
+    setModel(r.model);
+    const next = [...results, { correct: r.decision.correct, confidence: r.event.confidence }];
+    setResults(next);
+    if (qIndex < TUTORIAL_QUESTIONS.length - 1) {
+      setQIndex(qIndex + 1);
+    } else {
+      setProfile(placement(next));
+      setStage(TutorialStage.POST_QUESTION);
+    }
+  };
 
   const renderContent = () => {
     if (stage === TutorialStage.QUESTION) {
-        return <TutorialQuestion onAnswered={handleQuestionAnswered} />;
+        return <QuestionCard key={TUTORIAL_QUESTIONS[qIndex].id} question={TUTORIAL_QUESTIONS[qIndex]} model={model} onDone={handleQuestionDone} />;
     }
     return null; // The dialogue box will handle other stages
   }
@@ -89,9 +109,12 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
                 </div>}
             </div>
             }
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full px-4">
-               {renderContent()}
-            </div>
+            {stage === TutorialStage.QUESTION && (
+              // Own scroll layer: the card with hints and feedback is taller than a phone screen.
+              <div className="absolute inset-0 overflow-y-auto px-4 py-4 flex">
+                <div className="m-auto w-full">{renderContent()}</div>
+              </div>
+            )}
         </div>
         
         <div className="w-full flex-shrink-0 mb-4 animate-slide-in-up">

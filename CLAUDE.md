@@ -45,7 +45,7 @@ Scope and build order in `docs/demo-plan.md`.
 - Done: district map is isometric (`IsoCityMap.tsx`). Landing and name screens use the new palette; the landing page draws the same city as a dim backdrop (`IsoCityMap decorative`). The corrupt `InsightCity.tsx` is deleted.
 - Done: tutorial scenes (`ArrivalScene`, `DialogueBox`, `TutorialQuestion`) use the new palette. Bars stay one color until the player answers (answer leak fixed), and answers carry a ✓ or ✗ mark, not color alone.
 - Fixed: state merge (`recordAnswer` merges answers, score is derived) and save loading (resumes only from the district map). Not yet tested in the browser. No "reset progress" button exists.
-- `TutorialQuestion.tsx` is still hardcoded to one question. Make it take a `Question` object (see `docs/learning/question-schema.md`) before adding tutorial Q2 and Q3.
+- Done: `QuestionCard.tsx` takes a `Question` (confidence step, 2 hints, Dana's `decide` drives feedback). `ArrivalScene` runs the 3 tutorial questions from `content/tutorial.ts` and sets the profile via `placement`. The Dana model and profile are not saved yet (step 2). Quality gates: `docs/quality-gates.md`, `npm run check`.
 - `handleDistrictSelect` only logs. No district scene exists yet.
 - `index.html` links `/index.css`, which does not exist.
 - `index.html` loads Tailwind, Recharts and React from CDNs while npm also installs them. Pick npm only.
