@@ -91,3 +91,13 @@ export const decide = (model: PlayerModel, event: AnswerEvent, q: Question): { m
     decision: { action, line, correct, fragile },
   };
 };
+
+export type SkillLevel = 'solid' | 'shaky' | 'new';
+
+/** One row of the citizen ID card. Solid = right with no hint and sure. Shaky = wrong, or right but unsure or after a hint. */
+export const skillSummary = (model: PlayerModel, skills: string[]): { skill: string; level: SkillLevel }[] =>
+  skills.map(skill => {
+    const s = model.skills[skill];
+    if (!s) return { skill, level: 'new' as const };
+    return { skill, level: s.lastCorrect && !s.fragile ? ('solid' as const) : ('shaky' as const) };
+  });

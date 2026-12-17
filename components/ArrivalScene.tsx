@@ -5,14 +5,15 @@ import DataBits from './DataBits';
 import QuestionCard from './QuestionCard';
 import type { QuestionResult } from './QuestionCard';
 import { NpcIcon, PlayerIcon } from './Icons';
-import { TUTORIAL_QUESTIONS } from '../content/tutorial';
-import { newModel, placement } from '../engine/dana';
+import CitizenCard from './CitizenCard';
+import { TUTORIAL_QUESTIONS, TUTORIAL_SKILLS } from '../content/tutorial';
+import { newModel, placement, skillSummary } from '../engine/dana';
 import type { PlayerModel, Profile } from '../engine/dana';
 import type { Confidence } from '../content/types';
 
 interface ArrivalSceneProps {
   playerName: string;
-  onComplete: () => void;
+  onComplete: (model: PlayerModel, profile: Profile) => void;
   onAnswer: (questionId: string, correct: boolean) => void;
 }
 
@@ -32,13 +33,11 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
   const [results, setResults] = useState<{ correct: boolean; confidence: Confidence }[]>([]);
   const [profile, setProfile] = useState<Profile>('steady');
 
+  // Two clicks to reach the first question. "Skip intro" does it in one.
   const danaDialogue = [
-    `Welcome to Insight City, ${playerName}! I'm Dana. You look a bit lost.`,
-    "Don't worry - everyone feels that way at first.",
-    "Here, everything communicates through data. Let me show you the basics.",
-    "Your first challenge: find your way around. This sign board should help.",
+    `Welcome to Insight City, ${playerName}! I'm Dana. Everything here runs on data. Let me show you the basics: read this sign board.`,
   ];
-  
+
   const profileLine: Record<Profile, string> = {
     new: "You took your time, and that is the right way to start. I will go step by step with you.",
     steady: "Good work. You read the board well.",
@@ -47,6 +46,8 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
   const postQuestionDialogue = [
     `${profileLine[profile]} The city has six districts, each with its own challenges. Complete them all to earn your citizenship level.`,
   ];
+
+  const skipIntro = () => setStage(TutorialStage.QUESTION);
 
   const handleNext = () => {
     switch (stage) {
@@ -91,7 +92,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
     <div className="bg-city relative w-full h-screen flex flex-col items-center justify-center overflow-hidden animate-fade-in p-4">
       <h1 className="sr-only">Arrival in Insight City</h1>
       {/* Scene Visuals: night sky, floating data, and a violet station platform with a glowing edge */}
-      <DataBits dim />
+      <DataBits dim={stage !== TutorialStage.TRANSITION} />
       <div className="absolute w-full h-1/2 bottom-0 bg-gradient-to-b from-surface to-navy" style={{clipPath: 'polygon(0 20%, 100% 0, 100% 100%, 0% 100%)'}}></div>
       <div className="absolute w-full h-1/2 bottom-0 pointer-events-none" style={{clipPath: 'polygon(0 20%, 100% 0, 100% 100%, 0% 100%)', boxShadow: 'inset 0 3px 0 0 rgba(34, 211, 238, 0.5)'}}></div>
       <div className="z-10 text-center flex flex-col h-full w-full max-w-4xl mx-auto">
@@ -117,6 +118,24 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
             )}
         </div>
         
+        {stage === TutorialStage.TRANSITION && (
+          <div className="px-4 mb-4">
+            <CitizenCard
+              name={playerName}
+              profile={profile}
+              skills={skillSummary(model, TUTORIAL_SKILLS.map(t => t.skill)).map((r, i) => ({ label: TUTORIAL_SKILLS[i].label, level: r.level }))}
+            />
+          </div>
+        )}
+        {(stage === TutorialStage.ARRIVAL || stage === TutorialStage.DANA_INTRO) && (
+          <button
+            type="button"
+            onClick={skipIntro}
+            className="self-end mb-2 min-h-11 px-4 rounded-lg border border-cyan/60 text-cyan font-semibold hover:bg-cyan/10 focus:outline-none focus:ring-4 focus:ring-cyan/50"
+          >
+            Skip intro
+          </button>
+        )}
         <div className="w-full flex-shrink-0 mb-4 animate-slide-in-up">
         {stage === TutorialStage.ARRIVAL &&
             <DialogueBox
@@ -140,7 +159,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
         }
         {stage === TutorialStage.TRANSITION &&
              <button
-                onClick={onComplete}
+                onClick={() => onComplete(model, profile)}
                 className="w-full max-w-md mx-auto bg-cyan text-deep font-bold py-4 px-8 rounded-lg text-xl shadow-lg hover:bg-lavender focus:outline-none focus:ring-4 focus:ring-cyan/50 transform hover:scale-105 transition-all duration-300 ease-in-out"
             >
                 Enter Insight City

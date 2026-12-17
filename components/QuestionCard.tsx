@@ -43,6 +43,7 @@ const shuffle = <T,>(items: T[]): T[] => {
 const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) => {
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [hints, setHints] = useState<0 | 1 | 2>(0);
+  const [probe, setProbe] = useState<string | null>(null); // bar the player tapped to read its value
   const [picked, setPicked] = useState<OptionId | null>(null);
   const [outcome, setOutcome] = useState<{ decision: Decision; model: PlayerModel; event: AnswerEvent } | null>(null);
 
@@ -124,7 +125,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
                 labelStyle={{ color: '#C4B5FD' }}
                 formatter={(value) => [`${value} ${chart.unit}`, 'Distance']}
               />
-              <Bar dataKey="value" barSize={30} radius={[0, 4, 4, 0]}>
+              <Bar dataKey="value" barSize={30} radius={[0, 4, 4, 0]} cursor="pointer" onClick={(d) => { const n = (d as unknown as { name?: string }).name; if (n) setProbe(n); }}>
                 {chart.data.map((d, i) => (
                   <Cell key={i} fill={barColor(d.name)} />
                 ))}
@@ -132,6 +133,14 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
             </BarChart>
           </ResponsiveContainer>
         </div>
+      )}
+
+      {chart && (
+        <p aria-live="polite" className="mb-3 text-sm text-ink/80 min-h-5">
+          {probe
+            ? <>You tapped <span className="font-semibold text-cyan">{probe}</span>: {chart.data.find(d => d.name === probe)?.value} {chart.unit}</>
+            : 'Tap a bar to read its exact value.'}
+        </p>
       )}
 
       {/* Hints: two steps, never after answering. Using one makes the answer count as "fragile". */}

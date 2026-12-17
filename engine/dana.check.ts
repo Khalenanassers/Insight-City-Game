@@ -1,6 +1,6 @@
 // Self-check for Dana. Run: node --experimental-strip-types engine/dana.check.ts
 import assert from 'node:assert/strict';
-import { decide, newModel, placement } from './dana.ts';
+import { decide, newModel, placement, skillSummary } from './dana.ts';
 import type { Question } from '../content/types.ts';
 
 const q: Question = {
@@ -59,3 +59,15 @@ assert.ok(second.decision.line.startsWith('This is the second time'));
 assert.equal(second.model.misconceptions.M1, 2);
 
 console.log('dana: all checks passed');
+
+// Skill summary for the ID card
+{
+  const m0 = newModel();
+  assert.deepEqual(skillSummary(m0, ['read_bar']), [{ skill: 'read_bar', level: 'new' }]);
+  const sure = decide(m0, { optionId: 'D', confidence: 'sure', hintsUsed: 0 }, q).model;
+  assert.equal(skillSummary(sure, ['read_bar'])[0].level, 'solid');
+  const unsure = decide(m0, { optionId: 'D', confidence: 'think', hintsUsed: 0 }, q).model;
+  assert.equal(skillSummary(unsure, ['read_bar'])[0].level, 'shaky');
+  const wrong = decide(m0, { optionId: 'C', confidence: 'sure', hintsUsed: 0 }, q).model;
+  assert.equal(skillSummary(wrong, ['read_bar'])[0].level, 'shaky');
+}

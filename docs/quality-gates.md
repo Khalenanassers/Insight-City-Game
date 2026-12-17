@@ -88,3 +88,5 @@ Recorded the first time the gates ran (2026-12-17): A1 to A5 pass after two cont
 Not yet measured: 768 wide (tablet), keyboard tab order (B9), reduced-motion run through the whole flow (B10), reload mid tutorial (B11).
 | 2026-12-17 | Step 1 question card | 1 | B12: card taller than a 390x844 phone, top clipped. | Own scroll layer for the question stage; heading now at top, card scrolls. |
 | 2026-12-17 | Step 1 question card | 2 | none: A1 to A5 pass (JS 200 kB), full 3 question playthrough at 390 wide: confidence gate locks answers, hints 0 to 2, marks and feedback show, answers saved, no overflow, no small targets, 1 h1 | |
+| 2026-12-17 | Step 2 tutorial | 1 | Type error on bar click handler (A1). | Cast the Recharts event. |
+| 2026-12-17 | Step 2 tutorial | 2 | none: A1 to A5 pass (JS 200.7 kB). At 390 wide: 2 clicks to first question, Skip intro works, tap-a-bar reads value, ID card shows 3 skills with word plus mark, model and level saved, reload resumes on the map, no overflow. | |

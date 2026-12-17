@@ -67,6 +67,6 @@ GitHub Pages, workflow already in `.github/workflows/deploy.yml`. Blocker: the r
 | Question component (confidence step, hints) | not started |
 | GenAI mini-challenge content (`01b-genai-assistant.md`) | draft written, assistant named Chispa, 10 open questions left for Khalena (defaults assumed) |
 | Assistant NPC, chat panel, prompt builder | not started |
-| New tutorial | not started |
+| New tutorial | done (placement, Dana reactions, skippable intro, ID card), browser tested at 390 wide |
 | Finance scene and result card | not started |
 | Hosting | config ready, decision pending |

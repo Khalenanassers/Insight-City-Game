@@ -6,6 +6,7 @@ import LandingPage from './components/LandingPage';
 import CharacterCreation from './components/CharacterCreation';
 import ArrivalScene from './components/ArrivalScene';
 import DistrictSelection from './components/DistrictSelection';
+import type { PlayerModel, Profile } from './engine/dana';
 
 const STORAGE_KEY = 'insightCityGameState';
 
@@ -37,6 +38,8 @@ const loadSavedState = (): GameState => {
       playerName: saved.playerName,
       answeredQuestions: saved.answeredQuestions,
       score: countCorrect(saved.answeredQuestions),
+      danaModel: saved.danaModel,
+      profile: saved.profile,
       currentScene: GameScene.DISTRICT_SELECTION,
     };
   } catch (error) {
@@ -83,8 +86,8 @@ const App: React.FC = () => {
     updateGameState({ playerName: name, currentScene: GameScene.ARRIVAL });
   };
   
-  const handleTutorialComplete = () => {
-    updateGameState({ currentScene: GameScene.DISTRICT_SELECTION });
+  const handleTutorialComplete = (danaModel: PlayerModel, profile: Profile) => {
+    updateGameState({ currentScene: GameScene.DISTRICT_SELECTION, danaModel: { ...danaModel, profile }, profile });
   };
 
   const handleDistrictSelect = (districtName: string) => {

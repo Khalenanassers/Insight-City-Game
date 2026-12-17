@@ -96,3 +96,10 @@ export const TUTORIAL_QUESTIONS: Question[] = [
     hints: ['Read the question again before you look at the bars.', 'Farthest means the biggest distance. Find the longest bar.'],
   },
 ];
+
+// Names shown on the citizen ID card.
+export const TUTORIAL_SKILLS: { skill: string; label: string }[] = [
+  { skill: 'read_bar', label: 'Read a chart' },
+  { skill: 'read_value_and_unit', label: 'Use values and units' },
+  { skill: 'question_decides_answer', label: 'Let the question decide' },
+];

@@ -22,6 +22,7 @@
   --color-cyan: #22D3EE;
   --color-ink: #E8ECFF;
   --color-success: #34D399;
+  --color-warn: #FBBF24; /* "practice more" on the ID card, 8:1 on surface */
   --color-error: #FB7185;
   --color-error-text: #FDA4AF; /* error text on the error tint, 4.5:1 (scripts/contrast.mjs) */
 
