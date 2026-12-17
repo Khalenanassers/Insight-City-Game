@@ -114,11 +114,16 @@ const DistrictLabel: React.FC<{ district: District }> = React.memo(({ district }
   const text = `${district.order}  ${district.shortName}`;
   const width = text.length * 7.4 + 22;
   return (
-    <g transform={`translate(${lx},${ly + 20})`} pointerEvents="none">
-      <rect x={-width / 2} y={-13} width={width} height={24} rx={12} fill="#0B1030" fillOpacity={0.92} stroke={district.accent} strokeWidth={1.2} />
-      <text textAnchor="middle" y={4} fontSize={12} fill="#E8ECFF" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.04em' }}>
-        {text}
-      </text>
+    <g pointerEvents="none">
+      {/* Leader line from the plot's near corner down to the label, so each label clearly belongs to its plot. */}
+      <line x1={lx} y1={ly} x2={lx} y2={ly + 16} stroke={district.accent} strokeWidth={1.5} strokeOpacity={0.9} />
+      <circle cx={lx} cy={ly} r={3} fill={district.accent} />
+      <g transform={`translate(${lx},${ly + 28})`}>
+        <rect x={-width / 2} y={-13} width={width} height={24} rx={12} fill="#0B1030" fillOpacity={0.92} stroke={district.accent} strokeWidth={1.2} />
+        <text textAnchor="middle" y={4} fontSize={12} fill="#E8ECFF" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.04em' }}>
+          {text}
+        </text>
+      </g>
     </g>
   );
 });
@@ -143,8 +148,8 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect }) => {
   return (
     <div className="w-full">
       <svg
-        viewBox="-365 -120 890 590"
-        className="w-full h-auto max-h-[68vh]"
+        viewBox="-360 -100 880 540"
+        className="w-full h-auto max-h-[72vh]"
         role="group"
         aria-label="Isometric map of the six Insight City districts"
       >
@@ -155,6 +160,7 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect }) => {
         </defs>
         <ellipse cx={80} cy={300} rx={470} ry={150} fill="#8B5CF6" fillOpacity={0.16} filter="url(#iso-soft)" />
 
+        <g className="iso-float">
         <IsoBlock x={0} y={0} w={PLATFORM.w} d={PLATFORM.d} h={PLATFORM.h} base={COLORS.platform} windows={false} />
         <polygon points={platformTop} fill="none" stroke={COLORS.lavender} strokeOpacity={0.35} strokeWidth={1.5} />
         {ROADS.map((road, i) => (
@@ -167,6 +173,7 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect }) => {
         {DISTRICTS.map(d => (
           <DistrictLabel key={d.id} district={d} />
         ))}
+        </g>
       </svg>
 
       <div className="min-h-[76px] text-center px-4" aria-live="polite">
