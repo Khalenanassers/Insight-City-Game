@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import DialogueBox from './DialogueBox';
+import DataBits from './DataBits';
 import TutorialQuestion from './TutorialQuestion';
 import { NpcIcon, PlayerIcon } from './Icons';
 
@@ -67,22 +68,23 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
   }
 
   return (
-    <div className="relative w-full h-screen flex flex-col items-center justify-center bg-gray-200 overflow-hidden animate-fade-in p-4">
-      {/* Scene Visuals */}
-      <div className="absolute inset-0 bg-primary opacity-90"></div>
-      <div className="absolute w-full h-1/2 bg-gray-300 bottom-0" style={{clipPath: 'polygon(0 20%, 100% 0, 100% 100%, 0% 100%)'}}></div>
+    <div className="bg-city relative w-full h-screen flex flex-col items-center justify-center overflow-hidden animate-fade-in p-4">
+      {/* Scene Visuals: night sky, floating data, and a violet station platform with a glowing edge */}
+      <DataBits dim />
+      <div className="absolute w-full h-1/2 bottom-0 bg-gradient-to-b from-surface to-navy" style={{clipPath: 'polygon(0 20%, 100% 0, 100% 100%, 0% 100%)'}}></div>
+      <div className="absolute w-full h-1/2 bottom-0 pointer-events-none" style={{clipPath: 'polygon(0 20%, 100% 0, 100% 100%, 0% 100%)', boxShadow: 'inset 0 3px 0 0 rgba(34, 211, 238, 0.5)'}}></div>
       <div className="z-10 text-center flex flex-col h-full w-full max-w-4xl mx-auto">
         <div className="flex-grow flex items-center justify-center">
             {stage !== TutorialStage.QUESTION && 
             <div className="flex items-end space-x-8 md:space-x-20">
                 <div className="animate-slide-in-up" style={{animationDelay: '0.2s'}}>
-                    <PlayerIcon className="w-24 h-24 md:w-32 md:h-32 text-light" />
-                    <p className="text-light font-bold mt-2">{playerName}</p>
+                    <PlayerIcon className="w-24 h-24 md:w-32 md:h-32 text-lavender" />
+                    <p className="font-display text-ink font-bold mt-2">{playerName}</p>
                 </div>
                 {stage >= TutorialStage.DANA_INTRO &&
                 <div className="animate-slide-in-up" style={{animationDelay: '0.4s'}}>
-                    <NpcIcon className="w-24 h-24 md:w-32 md:h-32 text-secondary" />
-                    <p className="text-light font-bold mt-2">Dana</p>
+                    <NpcIcon className="w-24 h-24 md:w-32 md:h-32 text-cyan" />
+                    <p className="font-display text-ink font-bold mt-2">Dana</p>
                 </div>}
             </div>
             }
@@ -115,7 +117,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
         {stage === TutorialStage.TRANSITION &&
              <button
                 onClick={onComplete}
-                className="w-full max-w-md mx-auto bg-accent text-white font-bold py-4 px-8 rounded-lg text-xl shadow-lg hover:bg-orange-600 focus:outline-none focus:ring-4 focus:ring-accent/50 transform hover:scale-105 transition-all duration-300 ease-in-out"
+                className="w-full max-w-md mx-auto bg-cyan text-deep font-bold py-4 px-8 rounded-lg text-xl shadow-lg hover:bg-lavender focus:outline-none focus:ring-4 focus:ring-cyan/50 transform hover:scale-105 transition-all duration-300 ease-in-out"
             >
                 Enter Insight City
             </button>

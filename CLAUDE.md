@@ -31,9 +31,9 @@ React 19, TypeScript, Vite 6, Recharts 3. Styling currently via Tailwind CDN (to
 ## Known issues
 - Fixed and browser tested: dialogue typewriter dropped letters (`DialogueBox.tsx`). CDN scripts removed, Tailwind v4 and fonts now come from npm (`index.css`).
 - Done: district map is isometric (`IsoCityMap.tsx`). Landing and name screens use the new palette; the landing page draws the same city as a dim backdrop (`IsoCityMap decorative`). The corrupt `InsightCity.tsx` is deleted.
-- Still old palette: tutorial scenes (`ArrivalScene`, `DialogueBox`, `TutorialQuestion`).
+- Done: tutorial scenes (`ArrivalScene`, `DialogueBox`, `TutorialQuestion`) use the new palette. Bars stay one color until the player answers (answer leak fixed), and answers carry a ✓ or ✗ mark, not color alone.
 - Fixed: state merge (`recordAnswer` merges answers, score is derived) and save loading (resumes only from the district map). Not yet tested in the browser. No "reset progress" button exists.
-- `TutorialQuestion.tsx` is hardcoded to one question and colors the correct bar green before the player answers (leaks the answer).
+- `TutorialQuestion.tsx` is still hardcoded to one question. Make it take a `Question` object (see `docs/learning/question-schema.md`) before adding tutorial Q2 and Q3.
 - `handleDistrictSelect` only logs. No district scene exists yet.
 - `index.html` links `/index.css`, which does not exist.
 - `index.html` loads Tailwind, Recharts and React from CDNs while npm also installs them. Pick npm only.

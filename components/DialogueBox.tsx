@@ -38,7 +38,7 @@ const DialogueBox: React.FC<DialogueBoxProps> = ({ text, speaker, onNext }) => {
 
   return (
     <div
-      className="bg-light p-5 rounded-lg shadow-2xl border-t-4 border-accent w-full cursor-pointer"
+      className="bg-surface/95 text-ink p-5 rounded-lg shadow-2xl border border-violet/30 border-t-4 border-t-cyan w-full cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50"
       onClick={handleClick}
       role="button"
       tabIndex={0}
@@ -46,11 +46,11 @@ const DialogueBox: React.FC<DialogueBoxProps> = ({ text, speaker, onNext }) => {
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleClick()}
     >
       {speaker && (
-        <p className="font-bold text-secondary text-xl mb-2">{speaker}</p>
+        <p className="font-display font-bold text-cyan text-xl mb-2">{speaker}</p>
       )}
-      <p className="text-lg text-dark leading-relaxed">{displayedText}</p>
+      <p className="text-lg text-ink leading-relaxed">{displayedText}</p>
       {!isTyping && (
-         <div className="text-right text-sm text-gray-500 mt-2 animate-pulse">
+         <div className="text-right text-sm text-ink/70 mt-2 animate-pulse">
             Click to continue...
         </div>
       )}

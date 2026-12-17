@@ -18,7 +18,12 @@ const BITS = Array.from({ length: 24 }, (_, i) => ({
   color: COLORS[Math.floor(rand(i * 11 + 6) * COLORS.length)],
 }));
 
-const DataBits: React.FC = () => (
+interface DataBitsProps {
+  /** Quieter version for scenes with characters or questions on top. */
+  dim?: boolean;
+}
+
+const DataBits: React.FC<DataBitsProps> = ({ dim = false }) => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
     {BITS.map((b, i) => (
       <span
@@ -29,7 +34,7 @@ const DataBits: React.FC = () => (
           left: b.left,
           fontSize: `${b.size}rem`,
           color: b.color,
-          opacity: 0.45,
+          opacity: dim ? 0.2 : 0.45,
           animationDelay: `${b.delay.toFixed(1)}s`,
         }}
       >
