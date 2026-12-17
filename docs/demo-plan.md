@@ -30,6 +30,23 @@ Finish: a result card says what the player is strong at, what they missed, and w
 
 Content: `docs/learning/01-financial-district.md`, rewritten around the two shop story by the `learning-designer` subagent (shared dataset, 5 questions, 2 variants each for Q4 and Q5, result card). Open questions in that file are for Khalena. The invented 20% repayment rule is not checked against real lending.
 
+## GenAI mini-challenge: Mira's AI assistant (added 2026-12-17)
+About 90 seconds, after Finance Q5 and before the result card. Same Finance data, scripted assistant answers (no live AI, no API key). Three skills:
+- **G1 prompt well:** pick the best prompt (goal, data, constraints, format, "flag what you are unsure of") over vague, role play only, contradictory or leading prompts.
+- **G2 verify the output:** find the false claim in an AI summary by checking it against the chart.
+- **G3 plan a project with AI:** the best first message states goal, users and constraints, and asks the AI for questions and assumptions before a plan.
+
+Principles taught are durable (context, goal, constraints, format, verify, iterate), not tool tricks. The result card gets one extra row, "AI skill". Content: `docs/learning/01b-genai-assistant.md`.
+
+**New in the game (decided with Khalena):** there is no AI assistant in the game yet, so the demo adds one: a new NPC (name to decide) and a chat panel. Answers are scripted, no live model.
+
+**Prompt builder (core interaction for g1, agreed):** the player toggles chips to compose a prompt, sees the prompt text build live, presses Send, and the assistant replies with a scripted answer whose quality depends on the chips chosen.
+- Good chips: Goal, Context and data, Constraints, Format, Check ("flag what you are unsure of").
+- Decoy chips: role play ("you are the world's best analyst"), leading ("prove the cafe is best"), filler.
+- Answer tiers: no chips (generic), partial (useful but vague), good (specific), leading (confirms the bias).
+- **g2 feeds from g1:** the answer the player just earned contains exactly one false claim, checkable against the chart. A good prompt improves the answer but the AI can still be wrong, so the player must verify.
+- g3 (plan a project with AI) stays a short multiple choice.
+
 ## Build order
 1. Generalize the question component and add the adaptive engine (both stages need it).
 2. The new tutorial.
@@ -46,7 +63,10 @@ GitHub Pages, workflow already in `.github/workflows/deploy.yml`. Blocker: the r
 | Content docs, question schema | done (Finance two shop rewrite done, needs Khalena's review and `fin_q5d`) |
 | Dana adaptive tutor spec | written, not built |
 | `learning-designer` subagent | created |
-| Question component and adaptive engine | not started |
+| Adaptive engine (`engine/dana.ts`, tested) and question types | done |
+| Question component (confidence step, hints) | not started |
+| GenAI mini-challenge content | being written by learning-designer |
+| Assistant NPC, chat panel, prompt builder | not started |
 | New tutorial | not started |
 | Finance scene and result card | not started |
 | Hosting | config ready, decision pending |
