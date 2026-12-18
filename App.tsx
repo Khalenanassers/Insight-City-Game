@@ -74,6 +74,7 @@ const BACK: Partial<Record<GameScene, { to: GameScene; label: string; confirm?: 
 
 const App: React.FC = () => {
   const [gameState, setGameState] = useState<GameState>(loadSavedState);
+  const [still, setStill] = useState(false); // Pause motion
 
   const updateGameState = useCallback((newState: Partial<GameState>) => {
     setGameState(prev => {
@@ -148,8 +149,16 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-light">
+    <div className="min-h-screen bg-light" data-still={still ? '' : undefined}>
       {renderScene()}
+      <button
+        type="button"
+        onClick={() => setStill(v => !v)}
+        aria-pressed={still}
+        className="fixed top-3 right-3 z-50 min-h-11 px-4 rounded-lg bg-deep/80 backdrop-blur border border-cyan/60 text-cyan font-semibold hover:bg-cyan/10 focus:outline-none focus:ring-4 focus:ring-cyan/50"
+      >
+        {still ? 'Play motion' : 'Pause motion'}
+      </button>
       {back && (
         <button
           type="button"
