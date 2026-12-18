@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import DialogueBox from './DialogueBox';
 import ArrivalBackdrop from './ArrivalBackdrop';
+import AuroraBackdrop from './AuroraBackdrop';
 import QuestionCard from './QuestionCard';
 import type { QuestionResult } from './QuestionCard';
 import CitizenCard from './CitizenCard';
@@ -91,17 +92,20 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
     <div className="bg-city relative w-full h-screen flex flex-col items-center justify-center overflow-hidden animate-fade-in p-4">
       <h1 className="sr-only">Arrival in Insight City</h1>
       {/* Scene Visuals: night sky, floating data, and a violet station platform with a glowing edge */}
-      <ArrivalBackdrop
-        playerName={playerName}
-        showDana={stage >= TutorialStage.DANA_INTRO}
-        dim={stage === TutorialStage.QUESTION}
-        lit={stage === TutorialStage.TRANSITION}
-      />
+      {stage === TutorialStage.QUESTION ? (
+        <AuroraBackdrop />
+      ) : (
+        <ArrivalBackdrop
+          playerName={playerName}
+          showDana={stage >= TutorialStage.DANA_INTRO}
+          lit={stage === TutorialStage.TRANSITION}
+        />
+      )}
       <div className="z-10 text-center flex flex-col h-full w-full max-w-4xl mx-auto">
         <div className="flex-grow flex items-center justify-center">
             {stage === TutorialStage.QUESTION && (
               // Own scroll layer: the card with hints and feedback is taller than a phone screen.
-              <div className="absolute inset-0 overflow-y-auto px-4 py-4 flex">
+              <div className="absolute inset-0 overflow-y-auto px-4 pt-16 pb-4 flex">
                 <div className="m-auto w-full">{renderContent()}</div>
               </div>
             )}
@@ -125,7 +129,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
             Skip intro
           </button>
         )}
-        <div className="w-full flex-shrink-0 mb-4 animate-slide-in-up">
+        <div className={`w-full flex-shrink-0 mb-4 ${stage === TutorialStage.ARRIVAL ? 'arrival-dialogue' : 'animate-slide-in-up'}`}>
         {stage === TutorialStage.ARRIVAL &&
             <DialogueBox
                 text="You step off the train and look around. Everything is... numbers. Charts. Dashboards. A friendly local notices your confusion and approaches."

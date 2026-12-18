@@ -30,6 +30,7 @@ export interface District {
   icon: React.FC<React.SVGProps<SVGSVGElement>>;
   accent: string;      // hex, see docs/art-direction.md
   plot: { x: number; y: number }; // plot corner on the platform, in tiles
+  labelOnTop?: boolean; // name sits above the landmark tower, not at the plot corner (the corner is mid city)
   buildings: Building[];
 }
 
@@ -43,6 +44,7 @@ export const DISTRICTS: District[] = [
     icon: FinancialIcon,
     accent: '#60A5FA',
     plot: { x: 1, y: 1 },
+    labelOnTop: true,
     buildings: [
       { x: 1, y: 1, w: 2, d: 2, h: 120, landmark: true },
       { x: 0, y: 0.2, w: 0.8, d: 0.8, h: 70 },

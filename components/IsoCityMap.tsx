@@ -116,15 +116,22 @@ DistrictGroup.displayName = 'DistrictGroup';
 // so no building from a plot in front can cover them. Labels above the landmarks collided,
 // because the landmarks of neighbouring plots overlap on screen.
 const DistrictLabel: React.FC<{ district: District; done: boolean }> = React.memo(({ district, done }) => {
-  const [lx, ly] = project(district.plot.x + PLOT.size, district.plot.y + PLOT.size, BASE_Z);
+  // Normal labels hang below the plot's near corner. The Financial one sits above its tall tower instead,
+  // because its corner is in the middle of the city, over other districts' buildings.
+  const tower = district.labelOnTop ? district.buildings.find(b => b.landmark) : undefined;
+  const [lx, ly] = tower
+    ? project(tower.x + tower.w / 2, tower.y + tower.d / 2, BASE_Z + tower.h)
+    : project(district.plot.x + PLOT.size, district.plot.y + PLOT.size, BASE_Z);
+  const lead = tower ? -40 : 16; // the tower top is a wide diamond, so the pill clears its back edge
+  const drop = tower ? -52 : 28;
   const text = `${done ? '✓ ' : ''}${district.order}  ${district.shortName}`; // a mark with the colour, so progress is not colour alone
   const width = text.length * 8.6 + 24;
   return (
     <g pointerEvents="none">
       {/* Leader line from the plot's near corner down to the label, so each label clearly belongs to its plot. */}
-      <line x1={lx} y1={ly} x2={lx} y2={ly + 16} stroke={district.accent} strokeWidth={1.5} strokeOpacity={0.9} />
+      <line x1={lx} y1={ly} x2={lx} y2={ly + lead} stroke={district.accent} strokeWidth={1.5} strokeOpacity={0.9} />
       <circle cx={lx} cy={ly} r={3} fill={district.accent} />
-      <g transform={`translate(${lx},${ly + 28})`}>
+      <g transform={`translate(${lx},${ly + drop})`}>
         <rect x={-width / 2} y={-14} width={width} height={28} rx={14} fill="#0B1030" fillOpacity={0.92} stroke={district.accent} strokeWidth={1.2} />
         <text textAnchor="middle" y={5} fontSize={14} fill="#E8ECFF" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.04em' }}>
           {text}
@@ -160,7 +167,7 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect = noop, decorative = f
   return (
     <div className="w-full">
       <svg
-        viewBox="-360 -100 880 540"
+        viewBox="-360 -140 880 580"
         className={decorative ? 'w-full h-auto' : 'w-full h-auto max-h-[72vh]'}
         {...(decorative
           ? { 'aria-hidden': true }

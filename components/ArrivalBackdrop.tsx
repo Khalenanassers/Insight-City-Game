@@ -7,7 +7,6 @@ import { project, pts } from './iso/iso';
 interface ArrivalBackdropProps {
   playerName: string;
   showDana: boolean; // Dana appears once she speaks
-  dim: boolean; // a question card is on top
   lit: boolean; // the tutorial is done, the city lights up
 }
 
@@ -16,8 +15,8 @@ const edge = pts([project(6, 3, 10), project(0, 3, 10)]);
 const edgeR = pts([project(6, 0, 10), project(6, 3, 10)]);
 const rails = pts([project(-5, -0.6, 0), project(6.5, -0.6, 0), project(6.5, -0.45, 0), project(-5, -0.45, 0)]);
 
-const ArrivalBackdrop: React.FC<ArrivalBackdropProps> = ({ playerName, showDana, dim, lit }) => (
-  <CityBackdrop dim={dim} lit={lit}>
+const ArrivalBackdrop: React.FC<ArrivalBackdropProps> = ({ playerName, showDana, lit }) => (
+  <CityBackdrop lit={lit}>
     <g transform={`translate(${OX} ${OY})`}>
       <polygon points={rails} fill="#4B3F9E" />
       <g className="train-slide">
@@ -30,7 +29,11 @@ const ArrivalBackdrop: React.FC<ArrivalBackdropProps> = ({ playerName, showDana,
     </g>
 
     {/* Both characters leave the stage when the ID card shows. */}
-    {!lit && <Figure x={462} y={372} color="#C4B5FD" name={playerName} />}
+    {!lit && (
+      <g className="step-off">
+        <Figure x={462} y={372} color="#C4B5FD" name={playerName} />
+      </g>
+    )}
 
     {showDana && !lit && (
       <g transform="translate(548 372)" className="arrival-rise">

@@ -1,5 +1,5 @@
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { GameScene } from './types';
 import type { GameState } from './types';
 import LandingPage from './components/LandingPage';
@@ -60,6 +60,18 @@ const saveState = (state: GameState) => {
   }
 };
 
+// Where the Back button leads from each scene. The landing page has none.
+const BACK: Partial<Record<GameScene, { to: GameScene; label: string; confirm?: string }>> = {
+  [GameScene.CHARACTER_CREATION]: { to: GameScene.LANDING, label: 'Back' },
+  [GameScene.ARRIVAL]: { to: GameScene.CHARACTER_CREATION, label: 'Back' },
+  [GameScene.DISTRICT_SELECTION]: { to: GameScene.LANDING, label: 'Exit' },
+  [GameScene.FINANCIAL_DISTRICT]: {
+    to: GameScene.DISTRICT_SELECTION,
+    label: 'Back to the city',
+    confirm: 'Leave the Financial District? Your answers in this run will not be saved.',
+  },
+};
+
 const App: React.FC = () => {
   const [gameState, setGameState] = useState<GameState>(loadSavedState);
 
@@ -104,10 +116,24 @@ const App: React.FC = () => {
     updateGameState({ currentScene: GameScene.DISTRICT_SELECTION, finance, danaModel });
   };
 
+  const back = BACK[gameState.currentScene];
+  const goBack = useCallback(() => {
+    if (!back) return;
+    if (back.confirm && !window.confirm(back.confirm)) return;
+    updateGameState({ currentScene: back.to });
+  }, [back, updateGameState]);
+
+  // Escape does the same as the Back button.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') goBack(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [goBack]);
+
   const renderScene = () => {
     switch (gameState.currentScene) {
       case GameScene.LANDING:
-        return <LandingPage onBegin={handleBeginJourney} />;
+        return <LandingPage onBegin={handleBeginJourney} returningName={gameState.danaModel ? gameState.playerName : null} onContinue={() => updateGameState({ currentScene: GameScene.DISTRICT_SELECTION })} />;
       case GameScene.CHARACTER_CREATION:
         return <CharacterCreation onSubmit={handleNameSubmit} />;
       case GameScene.ARRIVAL:
@@ -121,7 +147,20 @@ const App: React.FC = () => {
     }
   };
 
-  return <div className="min-h-screen bg-light">{renderScene()}</div>;
+  return (
+    <div className="min-h-screen bg-light">
+      {renderScene()}
+      {back && (
+        <button
+          type="button"
+          onClick={goBack}
+          className="fixed top-3 left-3 z-50 min-h-11 px-4 rounded-lg bg-deep/80 backdrop-blur border border-cyan/60 text-cyan font-semibold hover:bg-cyan/10 focus:outline-none focus:ring-4 focus:ring-cyan/50"
+        >
+          <span aria-hidden="true">&larr; </span>{back.label}
+        </button>
+      )}
+    </div>
+  );
 };
 
 export default App;

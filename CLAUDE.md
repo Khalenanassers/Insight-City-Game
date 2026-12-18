@@ -38,10 +38,12 @@ Skills live in Khalena's Claude install, not in this repo. This list is the agre
 | `claude-code-setup:claude-automation-recommender` | Reviewing this setup. |
 | `caveman`, `ponytail` | Khalena's session modes: terse chat, smallest complete change. Code, commits and docs stay normal. |
 | `learning-designer` subagent (`.claude/agents/`) | Writing or reviewing questions, misconceptions, hints and feedback. Writes only to `docs/learning/`. |
+| `60fps-animation`, `accessible-animation`, `svg-animation`, `micro-interaction`, `glassmorphism` | Motion work (installed 2026-12-18 from iart-ai/web-animation-skills, audited clear). Ignore their CDN, GSAP and Lottie advice: rule 2 bans CDN and the bundle is near budget. |
+| `motionsites-web-builder` | Reference only for landing hero ideas (audited clear). Its media and fonts come from remote CDNs, so never copy those URLs. |
 | Browser pane (`preview_start`, `resize_window`, `javascript_exec`) | Testing the real flow at 390, 768 and 1280 wide. |
 | `graphify` | Knowledge graph of the code (graphify-out/, local, gitignored). Query it before grepping: `graphify query`, `path`, `explain`. Kept fresh by hooks in `.claude/settings.local.json` and git hooks (`graphify hook install`). Docs are not in the graph yet (AST only). |
 
-Not used: the `threejs-*` skills (the map is SVG, not WebGL).
+Not used: the `threejs-*` skills (the map is SVG, not WebGL), `gsap-web`, `lottie-animation`, `ascii-animation` (extra dependencies or CDN).
 
 ## Rules for working here
 1. Audit before install. Run `skill-safety-auditor` on any new package or skill and show the verdict. Install only after Khalena says yes. `.claude/settings.json` asks before `npm install`.
