@@ -18,8 +18,8 @@ const Sign: React.FC<{ x: number; y: number; z: number; text: string; color: str
   );
 };
 
-const FinanceBackdrop: React.FC<{ dim: boolean; chispa?: boolean }> = ({ dim, chispa = false }) => (
-  <CityBackdrop dim={dim}>
+const FinanceBackdrop: React.FC<{ chispa?: boolean }> = ({ chispa = false }) => (
+  <CityBackdrop>
     {/* Lifted 60 units so the longer intro caption never covers the plaza or Mira on a phone. */}
     <g transform={`translate(${OX} ${OY - 60})`}>
       <IsoBlock x={0} y={0} w={6} d={3} h={10} base="#323C94" windows={false} />

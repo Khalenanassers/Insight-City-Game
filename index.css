@@ -87,8 +87,30 @@
 @keyframes arrival-rise { from { opacity: 0; } to { opacity: 1; } }
 .arrival-rise { animation: arrival-rise 0.6s ease-out 0.4s both; }
 
+/* The player steps off the train after it stops, then the first line appears */
+@keyframes step-off {
+  from { opacity: 0; transform: translate(54px, -66px) scale(0.85); }
+  15% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+.step-off { animation: step-off 2.4s ease-out 2.6s both; }
+@keyframes dialogue-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.arrival-dialogue { animation: dialogue-in 0.5s ease-out 5.4s both; }
+
+/* Motion ground for question screens (components/AuroraBackdrop.tsx): transform only, so it runs on the GPU */
+.aurora { position: absolute; inset: 0; overflow: hidden; background: #070A1F; contain: strict; }
+.aurora i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; will-change: transform;
+  background: radial-gradient(closest-side, var(--c), transparent); opacity: 0.55; }
+.aurora i:nth-child(1) { --c: #8B5CF6; left: -20vmax; top: -25vmax; animation: au-a 30s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { --c: #C026D3; right: -25vmax; top: 10vh; opacity: 0.38; animation: au-b 38s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { --c: #22D3EE; left: 15vw; bottom: -35vmax; opacity: 0.22; animation: au-c 44s ease-in-out infinite alternate; }
+@keyframes au-a { to { transform: translate3d(30vmax, 18vmax, 0) scale(1.25); } }
+@keyframes au-b { to { transform: translate3d(-28vmax, -12vmax, 0) scale(0.85); } }
+@keyframes au-c { to { transform: translate3d(20vmax, -22vmax, 0) scale(1.15); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

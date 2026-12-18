@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import DialogueBox from './DialogueBox';
 import FinanceBackdrop from './FinanceBackdrop';
+import AuroraBackdrop from './AuroraBackdrop';
 import QuestionCard from './QuestionCard';
 import type { QuestionResult } from './QuestionCard';
 import FinanceResult from './FinanceResult';
@@ -55,8 +56,8 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
     return (
       <div className="bg-city relative w-full h-screen overflow-hidden animate-fade-in">
         <h1 className="sr-only">Practice prompting with Chispa</h1>
-        <FinanceBackdrop dim chispa />
-        <div className="absolute inset-0 z-10 overflow-y-auto px-4 py-4 flex">
+        <AuroraBackdrop />
+        <div className="absolute inset-0 z-10 overflow-y-auto px-4 pt-16 pb-4 flex">
           <div className="m-auto w-full min-w-0">
             <PromptBuilder
               key="g1b"
@@ -86,7 +87,7 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
   return (
     <div className="bg-city relative w-full h-screen overflow-hidden animate-fade-in">
       <h1 className="sr-only">Financial District</h1>
-      <FinanceBackdrop dim={!intro} />
+      {intro ? <FinanceBackdrop /> : <AuroraBackdrop />}
       {intro && (
         <div className="relative z-10 flex flex-col h-full max-w-4xl mx-auto p-4">
           <div className="flex-grow" />
@@ -97,7 +98,7 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
       )}
       {!intro && (
         // Own scroll layer: charts, tables and the loan panel are taller than a phone screen.
-        <div className="absolute inset-0 z-10 overflow-y-auto px-4 py-4 flex">
+        <div className="absolute inset-0 z-10 overflow-y-auto px-4 pt-16 pb-4 flex">
           <div className="m-auto w-full">
             {question ? (
               <QuestionCard key={question.id} question={question} model={model} onDone={handleDone} />

@@ -38,7 +38,7 @@ const DistrictSelection: React.FC<DistrictSelectionProps> = ({ onSelect, complet
 
     return (
         <div
-            className="bg-city relative w-full min-h-screen flex flex-col items-center px-4 py-6 md:py-8 text-ink animate-fade-in"
+            className="bg-city relative w-full min-h-screen flex flex-col items-center px-4 pt-16 pb-6 md:pb-8 text-ink animate-fade-in"
         >
             <div className="text-center mb-4 md:mb-2">
                 <h1 className="font-display text-3xl md:text-4xl font-bold text-lavender mb-2">

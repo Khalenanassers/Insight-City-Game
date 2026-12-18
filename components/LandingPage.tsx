@@ -4,10 +4,12 @@ import MonitorWall from './MonitorWall';
 
 interface LandingPageProps {
   onBegin: () => void;
+  returningName?: string | null; // a player who finished the tutorial can go straight back to the city
+  onContinue?: () => void;
 }
 
 // The page opens on too much information. Pressing Begin calms the wall and lights the city, then the game starts.
-const LandingPage: React.FC<LandingPageProps> = ({ onBegin }) => {
+const LandingPage: React.FC<LandingPageProps> = ({ onBegin, returningName, onContinue }) => {
   const [calm, setCalm] = useState(false);
 
   const begin = () => {
@@ -46,6 +48,14 @@ const LandingPage: React.FC<LandingPageProps> = ({ onBegin }) => {
         >
           Begin Journey
         </button>
+        {returningName && onContinue && (
+          <button
+            onClick={onContinue}
+            className="mt-3 ml-0 md:ml-3 min-h-11 px-6 rounded-lg border border-cyan/60 text-cyan font-semibold hover:bg-cyan/10 focus:outline-none focus:ring-4 focus:ring-cyan/50"
+          >
+            Continue as {returningName}
+          </button>
+        )}
         <p className="mt-3 text-sm text-ink/70">About 7 minutes. No sign up.</p>
       </div>
     </div>
