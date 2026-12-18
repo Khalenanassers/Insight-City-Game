@@ -15,7 +15,7 @@ const DistrictCard: React.FC<{ district: District; onSelect: () => void; done?: 
         <button
             onClick={onSelect}
             className="w-full flex items-center gap-4 bg-surface/80 border border-violet/30 p-4 rounded-lg text-ink text-left transition-colors duration-200 hover:border-cyan focus:outline-none focus:ring-4 focus:ring-cyan/50"
-            aria-label={`Select ${district.name}`}
+            aria-label={`Select ${district.name}${done ? ', done' : ''}`}
         >
             <Icon className="w-12 h-12 flex-shrink-0" style={{ color: district.accent }} />
             <span>
@@ -51,7 +51,7 @@ const DistrictSelection: React.FC<DistrictSelectionProps> = ({ onSelect, complet
 
             <div ref={pan} className="w-full max-w-6xl overflow-x-auto md:overflow-visible">
                 <div className="min-w-[720px] md:min-w-0">
-                    <IsoCityMap onSelect={onSelect} />
+                    <IsoCityMap onSelect={onSelect} completed={completed} />
                 </div>
             </div>
 

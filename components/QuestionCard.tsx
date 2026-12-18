@@ -111,7 +111,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
   return (
     <div className="bg-surface/95 border border-violet/30 p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-2xl mx-auto animate-fade-in text-ink text-left">
       <h2 className="font-display text-xl md:text-2xl font-bold text-lavender mb-1">{question.prompt}</h2>
-      <p className="text-sm text-ink/70 mb-4">{question.story}</p>
+      <p className="text-base text-ink/85 mb-4 max-w-prose">{question.story}</p>
 
       {question.quote && (
         <div className="mb-4 p-3 rounded-lg bg-deep/70 border border-cyan/50">
@@ -164,7 +164,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
 
       {/* Hints: two steps, never after answering. Using one makes the answer count as "fragile". */}
       {hints > 0 && (
-        <ul className="mb-3 space-y-1 text-sm bg-deep/60 border border-cyan/40 rounded-lg p-3" aria-label="Hints">
+        <ul className="mb-3 space-y-1 text-base bg-deep/60 border border-cyan/40 rounded-lg p-3" aria-label="Hints">
           {question.hints.slice(0, hints).map((h, i) => (
             <li key={i}><span className="text-cyan font-bold">Hint {i + 1}:</span> {h}</li>
           ))}

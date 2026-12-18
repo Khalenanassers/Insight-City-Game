@@ -1,18 +1,6 @@
 
 import React from 'react';
 
-export const PlayerIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-  </svg>
-);
-
-export const NpcIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-    <path d="M12,2C6.48,2,2,6.48,2,12s4.48,10,10,10s10-4.48,10-10S17.52,2,12,2z M12,4c1.93,0,3.5,1.57,3.5,3.5S13.93,11,12,11 s-3.5-1.57-3.5-3.5S10.07,4,12,4z M12,20.5c-2.49,0-4.7-1.02-6.3-2.7L12,15l6.3,2.8C16.7,19.48,14.49,20.5,12,20.5z" />
-  </svg>
-);
-
 // District Icons
 export const FinancialIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
   <svg viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
