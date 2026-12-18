@@ -75,7 +75,7 @@
 @keyframes wall-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 .wall-blink { animation: wall-blink 1.4s ease-in-out infinite; }
 @keyframes wall-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-.wall-draw { stroke-dasharray: 100; animation: wall-draw 3.5s ease-in-out infinite alternate; }
+.wall-draw { stroke-dasharray: 100; animation: wall-draw 3.5s ease-in-out both; } /* draws once: a looping dash offset repaints every frame */
 @keyframes wall-bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.55); } }
 .wall-bar { transform-origin: bottom; animation: wall-bar 2.6s ease-in-out infinite; }
 
@@ -107,6 +107,14 @@
 @keyframes au-a { to { transform: translate3d(30vmax, 18vmax, 0) scale(1.25); } }
 @keyframes au-b { to { transform: translate3d(-28vmax, -12vmax, 0) scale(0.85); } }
 @keyframes au-c { to { transform: translate3d(20vmax, -22vmax, 0) scale(1.15); } }
+
+/* Pause motion button (App.tsx): auto moving content over 5 s needs a way to stop it (WCAG 2.2.2) */
+[data-still] *, [data-still] *::before, [data-still] *::after { animation-play-state: paused !important; }
+
+/* Reduced motion, tiered. Looping decoration stops on its first frame. Fades, colour changes and focus rings stay. */
+@media (prefers-reduced-motion: reduce) {
+  .wall-marquee, .wall-flicker, .wall-blink, .wall-bar, .holo-pulse, .iso-float, .iso-flow, .iso-win-flicker, .aurora i { animation: none !important; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
