@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import CityBackdrop from './CityBackdrop';
 
 interface CharacterCreationProps {
   onSubmit: (name: string) => void;
@@ -15,8 +16,9 @@ const CharacterCreation: React.FC<CharacterCreationProps> = ({ onSubmit }) => {
   };
 
   return (
-    <div className="bg-city w-full h-screen flex flex-col items-center justify-center p-8 animate-fade-in">
-      <div className="bg-surface/85 border border-violet/30 p-10 rounded-xl shadow-2xl w-full max-w-md text-center animate-slide-in-up">
+    <div className="bg-city relative w-full h-screen flex flex-col items-center justify-center p-8 overflow-hidden animate-fade-in">
+      <CityBackdrop />
+      <div className="relative bg-surface/90 border border-violet/30 p-10 rounded-xl shadow-2xl w-full max-w-md text-center animate-slide-in-up">
         <h1 className="font-display text-2xl font-bold text-lavender mb-6">
           What should we call you, traveler?
         </h1>

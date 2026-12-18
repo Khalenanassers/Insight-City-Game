@@ -1,38 +1,52 @@
-import React from 'react';
+import React, { useState } from 'react';
 import IsoCityMap from './IsoCityMap';
-import DataBits from './DataBits';
+import MonitorWall from './MonitorWall';
 
 interface LandingPageProps {
   onBegin: () => void;
 }
 
+// The page opens on too much information. Pressing Begin calms the wall and lights the city, then the game starts.
 const LandingPage: React.FC<LandingPageProps> = ({ onBegin }) => {
-  return (
-    <div className="bg-city relative w-full h-screen flex flex-col items-center justify-start pt-[8vh] px-6 text-center overflow-hidden animate-fade-in">
-      <DataBits />
+  const [calm, setCalm] = useState(false);
 
-      {/* The isometric city, drawn dimly behind the title. Same drawing as the district map. */}
-      <div className="absolute bottom-0 left-1/2 w-[94%] max-w-5xl -translate-x-1/2 translate-y-[16%] opacity-60 pointer-events-none">
+  const begin = () => {
+    if (calm) return;
+    setCalm(true);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.setTimeout(onBegin, reduced ? 0 : 700);
+  };
+
+  return (
+    <div className="bg-city relative w-full h-screen flex flex-col items-center justify-start pt-[27vh] md:pt-[10vh] px-4 text-center overflow-hidden animate-fade-in">
+      <MonitorWall calm={calm} />
+
+      {/* The isometric city, the same drawing as the district map. It lights up when you begin. */}
+      <div
+        className="absolute bottom-0 left-1/2 w-[110%] md:w-[94%] max-w-5xl -translate-x-1/2 translate-y-[10%] pointer-events-none"
+        style={{ opacity: calm ? 1 : 0.85, filter: calm ? 'brightness(1.35) saturate(1.2)' : 'none', transition: 'opacity 0.7s ease, filter 0.7s ease' }}
+      >
         <IsoCityMap decorative />
       </div>
 
-      <div className="relative z-10 bg-navy/75 backdrop-blur-sm border border-violet/30 p-8 md:p-10 rounded-xl shadow-2xl max-w-2xl">
-        <h1 className="font-display text-4xl md:text-6xl font-bold text-lavender mb-2">
+      <div className="relative z-10 bg-deep/60 backdrop-blur-md border border-cyan/30 p-5 md:p-8 rounded-xl shadow-2xl max-w-2xl" style={{ transition: 'opacity 0.5s ease', opacity: calm ? 0 : 1 }}>
+        <h1 className="font-display text-3xl md:text-6xl font-bold text-lavender mb-2">
           Welcome to Insight City
         </h1>
-        <h2 className="text-xl md:text-2xl font-light text-cyan mb-6">
-          A Data Literacy Journey
+        <h2 className="text-xl md:text-2xl font-light text-cyan mb-5">
+          A Data &amp; AI Literacy Journey
         </h2>
-        <p className="text-lg text-ink/85 mb-8 max-w-prose mx-auto">
-          You've just arrived in a city where everything runs on data. Can you
-          find your way and become a true citizen of Insight City?
+        <p className="text-base md:text-lg text-ink/90 mb-5 md:mb-7 max-w-prose mx-auto">
+          Every screen shows a different number. Every headline disagrees. AI answers anything and always
+          sounds sure. Learn to read the data, question the chart, and check the answer.
         </p>
         <button
-          onClick={onBegin}
+          onClick={begin}
           className="bg-cyan text-deep font-bold py-3 px-8 rounded-lg text-xl shadow-lg hover:bg-lavender focus:outline-none focus:ring-4 focus:ring-cyan/50 transform hover:scale-105 transition-all duration-300 ease-in-out"
         >
           Begin Journey
         </button>
+        <p className="mt-3 text-sm text-ink/70">About 7 minutes. No sign up.</p>
       </div>
     </div>
   );

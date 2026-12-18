@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import DialogueBox from './DialogueBox';
-import DataBits from './DataBits';
+import FinanceBackdrop from './FinanceBackdrop';
 import QuestionCard from './QuestionCard';
 import type { QuestionResult } from './QuestionCard';
 import FinanceResult from './FinanceResult';
-import { NpcIcon } from './Icons';
 import { FINANCE_BY_ID, MIRA_INTRO } from '../content/finance';
 import { nextQuestionId } from '../engine/finance';
 import type { FinanceRecord } from '../engine/finance';
@@ -47,15 +46,10 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
   return (
     <div className="bg-city relative w-full h-screen overflow-hidden animate-fade-in">
       <h1 className="sr-only">Financial District</h1>
-      {intro && <DataBits dim />}
+      <FinanceBackdrop dim={!intro} />
       {intro && (
         <div className="relative z-10 flex flex-col h-full max-w-4xl mx-auto p-4">
-          <div className="flex-grow flex items-center justify-center">
-            <div className="text-center">
-              <NpcIcon className="w-24 h-24 md:w-32 md:h-32 text-cyan mx-auto" />
-              <p className="font-display text-ink font-bold mt-2">Mira</p>
-            </div>
-          </div>
+          <div className="flex-grow" />
           <div className="mb-4">
             <DialogueBox speaker="Mira" text={MIRA_INTRO} onNext={() => setIntro(false)} />
           </div>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { DISTRICTS } from '../data/districts';
 import type { District } from '../data/districts';
 import IsoCityMap from './IsoCityMap';
@@ -29,6 +29,13 @@ const DistrictCard: React.FC<{ district: District; onSelect: () => void; done?: 
 };
 
 const DistrictSelection: React.FC<DistrictSelectionProps> = ({ onSelect, completed = [] }) => {
+    // On a phone the map is wider than the screen. Start centred, the player can pan sideways.
+    const pan = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const el = pan.current;
+        if (el) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+    }, []);
+
     return (
         <div
             className="bg-city relative w-full min-h-screen flex flex-col items-center px-4 py-6 md:py-8 text-ink animate-fade-in"
@@ -42,11 +49,14 @@ const DistrictSelection: React.FC<DistrictSelectionProps> = ({ onSelect, complet
                 </p>
             </div>
 
-            <div className="hidden md:block w-full max-w-6xl">
-                <IsoCityMap onSelect={onSelect} />
+            <div ref={pan} className="w-full max-w-6xl overflow-x-auto md:overflow-visible">
+                <div className="min-w-[720px] md:min-w-0">
+                    <IsoCityMap onSelect={onSelect} />
+                </div>
             </div>
 
-            <div className="md:hidden grid grid-cols-1 gap-3 w-full max-w-xl mt-2">
+            <p className="md:hidden text-sm text-ink/70 mt-1 mb-2">Drag the map sideways, or pick from the list.</p>
+            <div className="md:hidden grid grid-cols-1 gap-3 w-full max-w-xl">
                 {DISTRICTS.map(district => (
                     <DistrictCard key={district.id} district={district} done={completed.includes(district.name)} onSelect={() => onSelect(district.name)} />
                 ))}

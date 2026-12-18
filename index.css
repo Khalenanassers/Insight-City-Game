@@ -64,6 +64,18 @@
 @keyframes iso-flicker { 0%, 100% { opacity: 1; } 45% { opacity: 0.25; } 55% { opacity: 0.9; } }
 .iso-win-flicker { animation: iso-flicker 5s ease-in-out infinite; }
 
+/* Landing monitor wall */
+@keyframes wall-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.wall-marquee { display: inline-block; animation: wall-marquee 40s linear infinite; }
+@keyframes wall-flicker { 0%, 100% { opacity: 1; } 8% { opacity: 0.3; } 12% { opacity: 1; } 55% { opacity: 0.75; } }
+.wall-flicker { animation: wall-flicker 4.5s steps(1, end) infinite; }
+@keyframes wall-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+.wall-blink { animation: wall-blink 1.4s ease-in-out infinite; }
+@keyframes wall-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.wall-draw { stroke-dasharray: 100; animation: wall-draw 3.5s ease-in-out infinite alternate; }
+@keyframes wall-bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.55); } }
+.wall-bar { transform-origin: bottom; animation: wall-bar 2.6s ease-in-out infinite; }
+
 /* Arrival scene */
 @keyframes train-in { from { transform: translateX(-760px); } to { transform: none; } }
 .train-slide { animation: train-in 2.6s cubic-bezier(0.16, 0.84, 0.3, 1) both; }

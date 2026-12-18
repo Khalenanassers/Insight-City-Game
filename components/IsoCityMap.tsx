@@ -117,15 +117,15 @@ DistrictGroup.displayName = 'DistrictGroup';
 const DistrictLabel: React.FC<{ district: District }> = React.memo(({ district }) => {
   const [lx, ly] = project(district.plot.x + PLOT.size, district.plot.y + PLOT.size, BASE_Z);
   const text = `${district.order}  ${district.shortName}`;
-  const width = text.length * 7.4 + 22;
+  const width = text.length * 8.6 + 24;
   return (
     <g pointerEvents="none">
       {/* Leader line from the plot's near corner down to the label, so each label clearly belongs to its plot. */}
       <line x1={lx} y1={ly} x2={lx} y2={ly + 16} stroke={district.accent} strokeWidth={1.5} strokeOpacity={0.9} />
       <circle cx={lx} cy={ly} r={3} fill={district.accent} />
       <g transform={`translate(${lx},${ly + 28})`}>
-        <rect x={-width / 2} y={-13} width={width} height={24} rx={12} fill="#0B1030" fillOpacity={0.92} stroke={district.accent} strokeWidth={1.2} />
-        <text textAnchor="middle" y={4} fontSize={12} fill="#E8ECFF" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.04em' }}>
+        <rect x={-width / 2} y={-14} width={width} height={28} rx={14} fill="#0B1030" fillOpacity={0.92} stroke={district.accent} strokeWidth={1.2} />
+        <text textAnchor="middle" y={5} fontSize={14} fill="#E8ECFF" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.04em' }}>
           {text}
         </text>
       </g>
@@ -187,7 +187,7 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect = noop, decorative = f
       </svg>
 
       {!decorative && (
-      <div className="min-h-[76px] text-center px-4" aria-live="polite">
+      <div className="min-h-[76px] text-center px-4 max-w-sm mx-auto" aria-live="polite">
         {active ? (
           <>
             <p className="font-display text-lg" style={{ color: active.accent }}>
@@ -196,7 +196,7 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect = noop, decorative = f
             <p className="text-ink/80">{active.description}</p>
           </>
         ) : (
-          <p className="text-ink/70">Point at a district, or press Tab, to see what it tests. Numbers show the recommended order.</p>
+          <p className="text-ink/70">Tap or point at a district to see what it tests. Numbers show the recommended order.</p>
         )}
       </div>
       )}
