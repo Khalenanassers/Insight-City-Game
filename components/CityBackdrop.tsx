@@ -1,6 +1,8 @@
 import React from 'react';
 import IsoBlock from './iso/IsoBlock';
 import { project, rand } from './iso/iso';
+import Person from './iso/Person';
+import Street, { FloorGrid } from './iso/Street';
 
 // The city skyline behind every story scene, drawn in code: stars, a flat far skyline, a grid of
 // lit isometric towers and holo labels pinned to some of them. Pure SVG, no images.
@@ -49,12 +51,10 @@ const FAR = Array.from({ length: 26 }, (_, i) => ({
   x: i * 40 - 20, w: 28 + rand(i * 3 + 1) * 24, h: 50 + rand(i * 7 + 2) * 110, lit: rand(i * 11 + 3) > 0.5,
 }));
 
-/** A simple standing figure. Feet at (0, 0). */
+/** The player or an NPC: an outlined person with a name under the feet. Feet at (0, 0). */
 export const Figure: React.FC<{ x: number; y: number; color: string; name: string; nameColor?: string }> = ({ x, y, color, name, nameColor = '#E8ECFF' }) => (
   <g transform={`translate(${x} ${y})`} className="arrival-rise">
-    <ellipse cx="0" cy="2" rx="20" ry="7" fill="#0B1030" opacity={0.5} />
-    <rect x="-11" y="-38" width="22" height="38" rx="11" fill={color} />
-    <circle cx="0" cy="-48" r="10" fill="#E8ECFF" />
+    <Person shirt={color} pants="#3A3F9E" scale={1.05} />
     <text x="0" y="28" textAnchor="middle" fill={nameColor} fontSize={16} fontWeight={700} className="font-display">{name}</text>
   </g>
 );
@@ -62,10 +62,11 @@ export const Figure: React.FC<{ x: number; y: number; color: string; name: strin
 interface CityBackdropProps {
   dim?: boolean; // a card is on top
   lit?: boolean; // the city lights up
+  tilt?: boolean; // the view settles downward once, as if the camera looked up at the towers
   children?: React.ReactNode;
 }
 
-const CityBackdrop: React.FC<CityBackdropProps> = ({ dim = false, lit = false, children }) => (
+const CityBackdrop: React.FC<CityBackdropProps> = ({ dim = false, lit = false, tilt = false, children }) => (
   <svg
     className="absolute inset-0 w-full h-full"
     viewBox="0 0 1000 600"
@@ -84,6 +85,15 @@ const CityBackdrop: React.FC<CityBackdropProps> = ({ dim = false, lit = false, c
         <stop offset="0" stopColor="#22D3EE" stopOpacity="0.5" />
         <stop offset="1" stopColor="#22D3EE" stopOpacity="0" />
       </linearGradient>
+      <linearGradient id="ab-ground" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#1B2360" />
+        <stop offset="1" stopColor="#0B1030" />
+      </linearGradient>
+      <pattern id="ab-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r="0.8" fill="#C4B5FD" fillOpacity="0.5" />
+        <circle cx="5" cy="5" r="0.6" fill="#22D3EE" fillOpacity="0.45" />
+      </pattern>
+      <clipPath id="ab-ground-clip"><rect x="0" y="330" width="1000" height="270" /></clipPath>
       <radialGradient id="ab-glow" cx="0.5" cy="0.5" r="0.5">
         <stop offset="0" stopColor="#22D3EE" stopOpacity="0.9" />
         <stop offset="1" stopColor="#22D3EE" stopOpacity="0" />
@@ -93,6 +103,7 @@ const CityBackdrop: React.FC<CityBackdropProps> = ({ dim = false, lit = false, c
     <rect width="1000" height="600" fill="url(#ab-sky)" />
     {STARS.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#E8ECFF" opacity={s.o} />)}
 
+    <g className={tilt ? 'cam-tilt' : undefined}>
     <g fill="#1B2360">
       {FAR.map((b, i) => (
         <g key={i}>
@@ -106,7 +117,7 @@ const CityBackdrop: React.FC<CityBackdropProps> = ({ dim = false, lit = false, c
     </g>
 
     <g transform={`translate(${OX} ${OY})`}>
-      {BUILDINGS.map((b, i) => <IsoBlock key={i} {...b} />)}
+      {BUILDINGS.map((b, i) => <IsoBlock key={i} {...b} roof />)}
     </g>
 
     {PINNED.map((b, i) => {
@@ -121,9 +132,19 @@ const CityBackdrop: React.FC<CityBackdropProps> = ({ dim = false, lit = false, c
         </g>
       );
     })}
+    </g>
 
-    <rect x="0" y="330" width="1000" height="270" fill="#141B4D" />
+    {/* Street level: gradient floor, dot texture, an isometric tile grid, the far skyline mirrored in the wet ground. */}
+    <rect x="0" y="330" width="1000" height="270" fill="url(#ab-ground)" />
+    <rect x="0" y="330" width="1000" height="270" fill="url(#ab-dots)" opacity={0.55} />
+    <g clipPath="url(#ab-ground-clip)">
+      <FloorGrid ox={OX} oy={OY} />
+      <g transform="translate(0 660) scale(1 -1)" opacity={0.06} fill="#A5B4FC">
+        {FAR.map((b, i) => <rect key={i} x={b.x} y={310 - b.h} width={b.w} height={b.h + 30} />)}
+      </g>
+    </g>
     <line x1="0" y1="330" x2="1000" y2="330" stroke="#22D3EE" strokeOpacity={0.35} />
+    <Street />
 
     {children}
   </svg>

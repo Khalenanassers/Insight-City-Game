@@ -13,6 +13,7 @@ export interface IsoBlockProps {
   glow?: string;   // window and rim colour, for accent buildings
   seed?: number;   // makes the window pattern differ per block
   windows?: boolean;
+  roof?: boolean;  // rooftop detail by seed: an antenna, a water tank or a fan box
 }
 
 const WINDOW_LIT_CHANCE = 0.62;
@@ -22,7 +23,7 @@ const FLICKER_CHANCE = 0.08;
  * One isometric box with four tones: lightest top, mid left face, dark right face, glowing windows.
  * Pure SVG, no images.
  */
-const IsoBlock: React.FC<IsoBlockProps> = ({ x, y, w, d, h, z = 0, base, glow, seed = 1, windows = true }) => {
+const IsoBlock: React.FC<IsoBlockProps> = ({ x, y, w, d, h, z = 0, base, glow, seed = 1, windows = true, roof = false }) => {
   const top = mix(base, '#ffffff', 0.3);
   const left = base;
   const right = mix(base, '#0B1030', 0.45);
@@ -67,12 +68,44 @@ const IsoBlock: React.FC<IsoBlockProps> = ({ x, y, w, d, h, z = 0, base, glow, s
     });
   }
 
+  // Rooftop details sit on the top face centre. Painter's order already puts nearer towers in front.
+  let rooftop: React.ReactNode = null;
+  if (roof && h >= 50) {
+    const [rx, ry] = project(x + w / 2, y + d / 2, z + h);
+    const ink = '#0B1030';
+    const kind = seed % 4;
+    if (kind === 0) {
+      rooftop = (
+        <g>
+          <line x1={rx} y1={ry} x2={rx} y2={ry - 20} stroke={ink} strokeWidth={2.4} />
+          <circle cx={rx} cy={ry - 21} r={2.6} fill="#FB7185" className="holo-pulse" />
+        </g>
+      );
+    } else if (kind === 1) {
+      rooftop = (
+        <g stroke={ink} strokeWidth={1.2} strokeLinejoin="round">
+          <rect x={rx - 6} y={ry - 13} width={12} height={13} fill={mix(base, '#ffffff', 0.45)} />
+          <ellipse cx={rx} cy={ry - 13} rx={6} ry={2.6} fill={mix(base, '#ffffff', 0.6)} />
+        </g>
+      );
+    } else if (kind === 2) {
+      rooftop = (
+        <g stroke={ink} strokeWidth={1.2} strokeLinejoin="round">
+          <rect x={rx - 9} y={ry - 9} width={18} height={9} rx={1.5} fill={mix(base, '#0B1030', 0.3)} />
+          <circle cx={rx - 4} cy={ry - 4.5} r={3} fill="#22D3EE" fillOpacity={0.8} />
+          <circle cx={rx + 4} cy={ry - 4.5} r={3} fill="#22D3EE" fillOpacity={0.8} />
+        </g>
+      );
+    }
+  }
+
   return (
     <g>
       <polygon points={rightFace} fill={right} stroke={edge} strokeWidth={0.6} />
       <polygon points={leftFace} fill={left} stroke={edge} strokeWidth={0.6} />
       <polygon points={topFace} fill={top} stroke={glow ?? edge} strokeWidth={glow ? 1.4 : 0.6} strokeOpacity={glow ? 0.9 : 1} />
       {lights}
+      {rooftop}
     </g>
   );
 };

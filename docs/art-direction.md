@@ -55,3 +55,6 @@ Charts sit on `surface` panels. Use cyan for the focus series, lavender for cont
 - No stock or AI generated art in the build.
 - No more than two glowing colors on screen at once.
 - No decorative animation on the question screen.
+
+## Detail pass (2026-12-18)
+Reference for figures and city detail: `docs/reference/README.md` (Tobias Wandres, moodboard only). We take its outlined, flat colour people with a clear pose, small story props (drone, palms, lamps, benches, rooftop fans and tanks), tiled floors and a dot texture. We keep our palette. Figures live in `components/iso/Person.tsx`, street props in `components/iso/Street.tsx`.
