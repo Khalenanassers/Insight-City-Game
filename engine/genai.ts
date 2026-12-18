@@ -15,8 +15,8 @@ export const scoreTier = (on: ChipId[]): Tier => {
 };
 
 /** The live prompt: one line per chip that is on, plus the fixed base line, in the spec's order. */
-export const assemblePrompt = (chips: PromptChip[], on: ChipId[]): string[] =>
-  [...chips.filter(c => on.includes(c.id)).map(c => ({ order: c.order, text: c.line })), BASE_LINE]
+export const assemblePrompt = (chips: PromptChip[], on: ChipId[], base = BASE_LINE): string[] =>
+  [...chips.filter(c => on.includes(c.id)).map(c => ({ order: c.order, text: c.line })), base]
     .sort((a, b) => a.order - b.order)
     .map(l => l.text);
 
@@ -48,15 +48,15 @@ export interface Send { on: ChipId[]; tier: Tier }
  * One record per Send, so the shared skill rules apply: good on the first Send with no hint and not a guess is Strong,
  * good only on the second Send is Fragile, never good is Missed, and "sure" with a failed first Send is Watch.
  */
-export const promptRecords = (chips: PromptChip[], sends: Send[], confidence: Confidence, hintsUsed: 0 | 1 | 2): FinanceRecord[] =>
+export const promptRecords = (chips: PromptChip[], sends: Send[], confidence: Confidence, hintsUsed: 0 | 1 | 2, questionId: 'g1' | 'g1b' = 'g1'): FinanceRecord[] =>
   sends.map((s, i) => ({
-    questionId: 'g1',
+    questionId,
     skill: 'prompt_well',
     correct: s.tier === 'good',
     confidence,
     hintsUsed,
     misconception: s.tier === 'good' ? undefined : beliefOf(chips, s.on),
-    variant: i > 0,
+    variant: questionId !== 'g1' || i > 0,
   }));
 
 /** Which version of the check question to serve: the one matching the answer the player earned. */

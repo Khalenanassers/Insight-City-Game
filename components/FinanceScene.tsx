@@ -5,6 +5,9 @@ import QuestionCard from './QuestionCard';
 import type { QuestionResult } from './QuestionCard';
 import FinanceResult from './FinanceResult';
 import ChispaScene from './ChispaScene';
+import PromptBuilder from './PromptBuilder';
+import { G1B } from '../content/genai';
+import { promptRecords } from '../engine/genai';
 import { FINANCE_BY_ID, MIRA_INTRO } from '../content/finance';
 import { nextQuestionId } from '../engine/finance';
 import type { FinanceRecord } from '../engine/finance';
@@ -22,6 +25,7 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
   const [questionId, setQuestionId] = useState<string | null>('fin_q1');
   const [model, setModel] = useState(startModel);
   const [records, setRecords] = useState<FinanceRecord[]>([]);
+  const [practice, setPractice] = useState(false); // g1b, from the result card
   const [ai, setAi] = useState<'todo' | 'now' | 'done'>('todo'); // Chispa's mini challenge runs after the last Finance question
 
   const handleDone = (r: QuestionResult) => {
@@ -46,6 +50,28 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
   };
 
   const question = questionId ? FINANCE_BY_ID[questionId] : null;
+
+  if (practice) {
+    return (
+      <div className="bg-city relative w-full h-screen overflow-hidden animate-fade-in">
+        <h1 className="sr-only">Practice prompting with Chispa</h1>
+        <FinanceBackdrop dim chispa />
+        <div className="absolute inset-0 z-10 overflow-y-auto px-4 py-4 flex">
+          <div className="m-auto w-full min-w-0">
+            <PromptBuilder
+              key="g1b"
+              config={G1B}
+              onDone={r => {
+                onAnswer('g1b', r.sends[r.sends.length - 1].tier === 'good');
+                setRecords(prev => [...prev, ...promptRecords(G1B.chips, r.sends, r.confidence, r.hintsUsed, 'g1b')]);
+                setPractice(false);
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (ai === 'now') {
     return (
@@ -76,7 +102,7 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
             {question ? (
               <QuestionCard key={question.id} question={question} model={model} onDone={handleDone} />
             ) : (
-              <FinanceResult records={records} onDone={() => onComplete(records, model)} />
+              <FinanceResult records={records} onDone={() => onComplete(records, model)} onPractice={() => setPractice(true)} />
             )}
           </div>
         </div>

@@ -5,7 +5,7 @@ import PromptBuilder from './PromptBuilder';
 import type { BuilderResult } from './PromptBuilder';
 import QuestionCard from './QuestionCard';
 import type { QuestionResult } from './QuestionCard';
-import { CHIPS, CHISPA_INTRO, G2_QUESTIONS, G3_QUESTION } from '../content/genai';
+import { CHIPS, CHISPA_INTRO, G1, G2_QUESTIONS, G3_QUESTION } from '../content/genai';
 import type { Question } from '../content/types';
 import { g2IdFor, promptRecords } from '../engine/genai';
 import type { FinanceRecord } from '../engine/finance';
@@ -59,7 +59,7 @@ const ChispaScene: React.FC<ChispaSceneProps> = ({ model: startModel, onAnswer, 
   return (
     <div className="bg-city relative w-full h-screen overflow-hidden animate-fade-in">
       <h1 className="sr-only">Mira's assistant, Chispa</h1>
-      <FinanceBackdrop dim={!talking} />
+      <FinanceBackdrop dim={!talking} chispa />
       {talking ? (
         <div className="relative z-10 flex flex-col h-full max-w-4xl mx-auto p-4">
           <div className="flex-grow" />
@@ -72,7 +72,7 @@ const ChispaScene: React.FC<ChispaSceneProps> = ({ model: startModel, onAnswer, 
       ) : (
         <div className="absolute inset-0 z-10 overflow-y-auto px-4 py-4 flex">
           <div className="m-auto w-full min-w-0">
-            {phase === 'g1' && <PromptBuilder onDone={handleG1} />}
+            {phase === 'g1' && <PromptBuilder config={G1} onDone={handleG1} />}
             {phase === 'g2' && <QuestionCard key={g2.id} question={g2} model={model} onDone={handleQuestion(g2, 'g3')} />}
             {phase === 'g3' && <QuestionCard key="g3" question={G3_QUESTION} model={model} onDone={handleQuestion(G3_QUESTION, null)} />}
           </div>

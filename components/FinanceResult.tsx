@@ -7,6 +7,7 @@ import type { FinanceRecord, SkillResult, SkillState } from '../engine/finance';
 interface FinanceResultProps {
   records: FinanceRecord[];
   onDone: () => void;
+  onPractice?: () => void; // the risks variant of the prompt task
 }
 
 // Word and mark together, so state is never colour alone.
@@ -41,12 +42,13 @@ const Row: React.FC<RowProps> = ({ r, text, label, watchText, extra }) => {
   );
 };
 
-const FinanceResult: React.FC<FinanceResultProps> = ({ records, onDone }) => {
+const FinanceResult: React.FC<FinanceResultProps> = ({ records, onDone, onPractice }) => {
   const results = skillStates(records, FINANCE_SKILLS.map(s => s.skill));
   const aiResults = skillStates(records, AI_SKILLS.map(s => s.skill));
   const next = trainNext([...results, ...aiResults]); // one Train next for the whole card
   const label = (skill: string) => [...FINANCE_SKILLS, ...AI_SKILLS].find(s => s.skill === skill)?.label ?? skill;
   const allStrong = results.every(r => r.state === 'strong');
+  const canPractice = !!onPractice && aiResults.find(r => r.skill === 'prompt_well')?.state !== 'strong' && !records.some(r => r.questionId === 'g1b');
   const aiAllStrong = aiResults.every(r => r.state === 'strong');
   // Finance beliefs are noun phrases ("sure about ..."), AI beliefs are clauses ("sure that ...").
   const watchText = (id: string) => MISCONCEPTION_TEXT[id] ? `about ${MISCONCEPTION_TEXT[id]}` : GM_TEXT[id] ? `that ${GM_TEXT[id]}` : 'about a wrong idea';
@@ -91,6 +93,16 @@ const FinanceResult: React.FC<FinanceResultProps> = ({ records, onDone }) => {
       {sureWrong >= 2 && <p className="mb-3 text-sm">You often felt sure and were wrong. Pause and check the numbers before you answer.</p>}
       {allStrong && <p className="mb-3 font-semibold text-success">Mira would back your call.</p>}
       {next && <p className="mb-4 font-semibold text-cyan">Train next: {label(next)}</p>}
+
+      {canPractice && (
+        <button
+          type="button"
+          onClick={onPractice}
+          className="w-full min-h-11 mb-3 border-2 border-cyan text-cyan font-bold py-3 px-6 rounded-lg text-lg hover:bg-cyan/10 focus:outline-none focus:ring-4 focus:ring-cyan/50"
+        >
+          Practice prompting with Chispa
+        </button>
+      )}
 
       <button
         type="button"
