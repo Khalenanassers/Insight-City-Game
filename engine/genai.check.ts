@@ -1,6 +1,6 @@
 // Self-check for the prompt builder and Chispa's content. Run: node --experimental-strip-types engine/genai.check.ts
 import assert from 'node:assert/strict';
-import { ANSWERS, CHIPS, G2_QUESTIONS, G3_QUESTION } from '../content/genai.ts';
+import { ANSWERS, CHIPS, G1B, G2_QUESTIONS, G3_QUESTION } from '../content/genai.ts';
 import type { ChipId, Tier } from '../content/genai.ts';
 import { assemblePrompt, beliefOf, g2IdFor, promptRecords, scoreTier, whatChanged } from './genai.ts';
 import { skillStates } from './finance.ts';
@@ -80,5 +80,24 @@ assert.equal(Math.max(...bakery), bakery[3]); // April is the bakery peak
 // g3: one right option, replies for all four.
 assert.equal(G3_QUESTION.options.filter(o => !o.misconception).length, 1);
 for (const o of G3_QUESTION.options) assert.ok(G3_QUESTION.replies?.[o.id], `g3 reply ${o.id}`);
+
+// g1b: same scoring and chips, its own lines and answers; records are tagged g1b and count as a variant.
+assert.equal(G1B.chips.length, CHIPS.length);
+const b = assemblePrompt(G1B.chips, ['GOAL', 'DATA'], G1B.base);
+assert.equal(b[0], 'I must size a loan for each shop and want to check the risks.');
+assert.equal(b[1], 'List the risks of lending to each shop.');
+for (const t of ['none', 'partial', 'good', 'leading'] as Tier[]) assert.ok(G1B.answers[t].length > 20, `g1b answer ${t}`);
+const gb = promptRecords(G1B.chips, [good], 'think', 0, 'g1b');
+assert.equal(gb[0].questionId, 'g1b');
+assert.equal(gb[0].variant, true);
+// g1 missed, then g1b good: Fragile (a variant right answer never counts as Strong)
+const both = [...promptRecords(CHIPS, [none], 'think', 0), ...gb];
+assert.equal(skillStates(both, ['prompt_well'])[0].state, 'fragile');
+// numbers in the g1b good answer
+assert.equal((40 + 42 + 41) / 3, 41);
+assert.equal(Math.round(((55 + 58 + 56) / 3) * 10) / 10, 56.3);
+assert.equal(Math.round(56.3 - 41), 15);
+assert.equal(Math.round(((8 + 9 + 8) / 3) * 10) / 10, 8.3);
+assert.equal((12 - 8) / 8, 0.5);
 
 console.log('genai: all checks passed');

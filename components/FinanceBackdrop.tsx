@@ -18,7 +18,7 @@ const Sign: React.FC<{ x: number; y: number; z: number; text: string; color: str
   );
 };
 
-const FinanceBackdrop: React.FC<{ dim: boolean }> = ({ dim }) => (
+const FinanceBackdrop: React.FC<{ dim: boolean; chispa?: boolean }> = ({ dim, chispa = false }) => (
   <CityBackdrop dim={dim}>
     {/* Lifted 60 units so the longer intro caption never covers the plaza or Mira on a phone. */}
     <g transform={`translate(${OX} ${OY - 60})`}>
@@ -33,6 +33,18 @@ const FinanceBackdrop: React.FC<{ dim: boolean }> = ({ dim }) => (
       <Sign x={4.95} y={1.05} z={50} text="Dock Bakery" color="#FB923C" />
     </g>
     <Figure x={500} y={332} color="#60A5FA" name="Mira" nameColor="#60A5FA" />
+    {/* Chispa, the bank's simulated assistant: a spark hovering above the plaza, clear of the shops and of Mira's label. */}
+    {chispa && (
+      <g transform="translate(540 196)" className="arrival-rise">
+        <g className="iso-float">
+          <circle cx="0" cy="0" r="30" fill="url(#ab-glow)" />
+          <path d="M0 -22 L5 -5 L22 0 L5 5 L0 22 L-5 5 L-22 0 L-5 -5 Z" fill="#22D3EE" />
+          <circle cx="0" cy="0" r="4" fill="#E8ECFF" />
+        </g>
+        <rect x="-34" y="-58" width="68" height="22" rx="11" fill="#0B1030" fillOpacity={0.9} stroke="#22D3EE" strokeOpacity={0.8} />
+        <text x="0" y="-42" textAnchor="middle" fill="#22D3EE" fontSize={14} fontWeight={700} className="font-display">Chispa</text>
+      </g>
+    )}
   </CityBackdrop>
 );
 

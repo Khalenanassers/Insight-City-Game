@@ -61,6 +61,43 @@ export const BUILDER = {
   hints: ['The assistant sees only what you put in the prompt. What does it need to know?', 'Five chips help the assistant: the goal, the data, limits, a format and a request to flag doubt. Some chips do not help. One chip pushes the answer.'] as [string, string],
 };
 
+export interface BuilderConfig {
+  id: 'g1' | 'g1b';
+  story: string;
+  base: { order: number; text: string };
+  chips: PromptChip[];
+  answers: Record<Tier, string>;
+  correct: string;
+  hints: [string, string];
+}
+
+export const G1: BuilderConfig = { id: 'g1', story: BUILDER.story, base: BASE_LINE, chips: CHIPS, answers: ANSWERS, correct: BUILDER.correct, hints: BUILDER.hints };
+
+// g1b: the same builder on a different task, the risks of each loan. Offered from the result card when the prompt skill is not Strong.
+const G1B_LINES: Partial<Record<ChipId, string>> = {
+  ROLE: 'You are a cautious senior risk manager.',
+  GOAL: 'I must size a loan for each shop and want to check the risks.',
+  FORMAT: 'Write 2 bullets per shop: the risk, then the number behind it.',
+  CHECK: 'Mark anything you cannot support from the table.',
+  FILLER: 'Be thorough and wise, and take your time.',
+  LEAD: 'Explain why both shops are safe to lend to.',
+};
+
+export const G1B: BuilderConfig = {
+  id: 'g1b',
+  story: 'Mira: Now I want the risks for each loan. Same invented table, same simulated assistant.',
+  base: { order: 3, text: 'List the risks of lending to each shop.' },
+  chips: CHIPS.map(c => ({ ...c, line: G1B_LINES[c.id] ?? c.line })),
+  answers: {
+    none: 'The main risks are the economy, competition and rising costs. Small shops often have uneven sales, so proceed with care.',
+    partial: 'Harbor Cafe may fall back to its old level of about 41. Dock Bakery\'s April of 20 looks like a one off. Overall the risks look moderate.',
+    good: 'Harbor Cafe\n- It may fall back: the January to March level was 41 and the April to June level is 56.3, a gap of 15.\n- Short time at the new level: only 3 months, at 55 to 58.\n\nDock Bakery\n- One off April: 20, then 9 in May.\n- Small base: the usual level is about 8.3, so a gap of 4 reads as 50%.\n\nCannot support from the table: why Dock Bakery\'s April was high.',
+    leading: 'Both shops are safe to lend to. Harbor Cafe grew from 40 to 56 and Dock Bakery from 8 to 12. Yes to both loans.',
+  },
+  correct: 'You sent a goal, the data, limits, a format and a request to mark what cannot be supported. Each risk comes with the number behind it. It is still your job to check them.',
+  hints: ['What does the assistant need to know to list the risks well?', 'Goal, data, limits, a format, and a request to mark what cannot be supported. Skip the chips that only add words.'],
+};
+
 const TABLE = {
   headers: ['Shop', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
   rows: [['Harbor Cafe', 40, 42, 41, 55, 58, 56], ['Dock Bakery', 8, 9, 8, 20, 9, 12]],
