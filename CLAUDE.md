@@ -1,4 +1,4 @@
-# CLAUDE.md: Insight City
+﻿# CLAUDE.md: Insight City
 
 Web game that teaches data and AI literacy. The player arrives in a city that runs on data, completes district challenges, and earns citizenship. Owner: Khalena. Live demo: https://khalenanassers.github.io/Insight-City-Game/ (GitHub Pages, MIT licensed).
 
@@ -39,6 +39,7 @@ Skills live in Khalena's Claude install, not in this repo. This list is the agre
 | `caveman`, `ponytail` | Khalena's session modes: terse chat, smallest complete change. Code, commits and docs stay normal. |
 | `learning-designer` subagent (`.claude/agents/`) | Writing or reviewing questions, misconceptions, hints and feedback. Writes only to `docs/learning/`. |
 | Browser pane (`preview_start`, `resize_window`, `javascript_exec`) | Testing the real flow at 390, 768 and 1280 wide. |
+| `graphify` | Knowledge graph of the code (graphify-out/, local, gitignored). Query it before grepping: `graphify query`, `path`, `explain`. Kept fresh by hooks in `.claude/settings.local.json` and git hooks (`graphify hook install`). Docs are not in the graph yet (AST only). |
 
 Not used: the `threejs-*` skills (the map is SVG, not WebGL).
 
@@ -68,3 +69,14 @@ Not used: the `threejs-*` skills (the map is SVG, not WebGL).
 
 ## Next steps
 Whole codebase `/code-review` pass, lazy load Recharts, then build the next district from `docs/learning/` once the demo has player feedback.
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
