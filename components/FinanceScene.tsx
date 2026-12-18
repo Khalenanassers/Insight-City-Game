@@ -4,6 +4,7 @@ import FinanceBackdrop from './FinanceBackdrop';
 import QuestionCard from './QuestionCard';
 import type { QuestionResult } from './QuestionCard';
 import FinanceResult from './FinanceResult';
+import ChispaScene from './ChispaScene';
 import { FINANCE_BY_ID, MIRA_INTRO } from '../content/finance';
 import { nextQuestionId } from '../engine/finance';
 import type { FinanceRecord } from '../engine/finance';
@@ -21,6 +22,7 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
   const [questionId, setQuestionId] = useState<string | null>('fin_q1');
   const [model, setModel] = useState(startModel);
   const [records, setRecords] = useState<FinanceRecord[]>([]);
+  const [ai, setAi] = useState<'todo' | 'now' | 'done'>('todo'); // Chispa's mini challenge runs after the last Finance question
 
   const handleDone = (r: QuestionResult) => {
     const q = FINANCE_BY_ID[r.questionId];
@@ -38,10 +40,22 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
     onAnswer(q.id, r.decision.correct);
     setModel(r.model);
     setRecords(prev => [...prev, record]);
-    setQuestionId(nextQuestionId(q.id, r.decision.correct));
+    const next = nextQuestionId(q.id, r.decision.correct);
+    setQuestionId(next);
+    if (next === null && ai === 'todo') setAi('now');
   };
 
   const question = questionId ? FINANCE_BY_ID[questionId] : null;
+
+  if (ai === 'now') {
+    return (
+      <ChispaScene
+        model={model}
+        onAnswer={onAnswer}
+        onFinish={(aiRecords, m) => { setRecords(prev => [...prev, ...aiRecords]); setModel(m); setAi('done'); }}
+      />
+    );
+  }
 
   return (
     <div className="bg-city relative w-full h-screen overflow-hidden animate-fade-in">

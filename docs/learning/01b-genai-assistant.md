@@ -1,6 +1,6 @@
 # Stage 1b: Mira's AI assistant (GenAI mini challenge)
 
-Status: draft for Khalena's review. Not built. Placed after Finance Q5 and before the Finance result card. About 90 seconds. Plan: `docs/demo-plan.md` (section "GenAI mini challenge", which still describes g1 as multiple choice and the chips as optional: update it after review). Format: `question-schema.md`. Tutor logic: `dana-adaptive-tutor.md`. Data and misconception style: `01-financial-district.md` (not changed by this file).
+Status: built in the demo (2026-12-18), except g1b, the other g2 versions after a miss, and the typed reply animation. Placed after Finance Q5 and before the Finance result card. About 90 seconds. Plan: `docs/demo-plan.md` (section "GenAI mini challenge", which still describes g1 as multiple choice and the chips as optional: update it after review). Format: `question-schema.md`. Tutor logic: `dana-adaptive-tutor.md`. Data and misconception style: `01-financial-district.md` (not changed by this file).
 
 Update 2026-12-17 (Khalena, via the coordinator): the prompt builder is the core of g1, not optional. The assistant is a new NPC that does not exist in the game yet. g2 now checks the answer the player earned in g1. g3 stays multiple choice.
 

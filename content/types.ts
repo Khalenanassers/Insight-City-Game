@@ -62,4 +62,6 @@ export interface Question {
   chart?: ChartData;
   table?: { headers: string[]; rows: (string | number)[][] }; // small table next to the chart
   loan?: Record<string, LoanShop>; // loan questions: shows the slider and consequence panel
+  quote?: { speaker: string; text: string }; // an AI answer pinned above the options
+  replies?: Partial<Record<OptionId, string>>; // the simulated assistant's reply to each option, shown after answering
 }

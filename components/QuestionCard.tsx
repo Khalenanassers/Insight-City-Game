@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import ChartView, { BAR, BAR_DIM, ERROR, SUCCESS, chartSummary } from './ChartView';
 import LoanPanel from './LoanPanel';
+import ChispaIcon from './ChispaIcon';
 import type { Confidence, OptionId, Question } from '../content/types';
 import { decide } from '../engine/dana';
 import type { AnswerEvent, Decision, PlayerModel } from '../engine/dana';
@@ -112,6 +113,13 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
       <h2 className="font-display text-xl md:text-2xl font-bold text-lavender mb-1">{question.prompt}</h2>
       <p className="text-sm text-ink/70 mb-4">{question.story}</p>
 
+      {question.quote && (
+        <div className="mb-4 p-3 rounded-lg bg-deep/70 border border-cyan/50">
+          <p className="flex items-center gap-2 mb-2 font-display text-cyan"><ChispaIcon size={28} /> {question.quote.speaker} <span className="text-xs font-sans text-ink/70">Simulated assistant</span></p>
+          <p className="whitespace-pre-line">{question.quote.text}</p>
+        </div>
+      )}
+
       {chart && (
         <div className="w-full h-60 mb-3" role="img" aria-label={chartSummary(chart, fullAxis)}>
           <ChartView chart={chart} fullAxis={fullAxis} barColor={barColor} onBarClick={canProbe ? setProbe : undefined} />
@@ -130,9 +138,10 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
       )}
 
       {question.table && (
-        <table className="mb-3 w-full text-sm border-collapse">
+        <div className="mb-3 overflow-x-auto">
+        <table className={`w-full text-sm border-collapse ${question.table.headers.length > 3 ? 'table-fixed' : ''}`}>
           <thead>
-            <tr>{question.table.headers.map((h, i) => <th key={i} scope="col" className="text-left font-semibold text-lavender border-b border-violet/50 py-1 pr-2">{h}</th>)}</tr>
+            <tr>{question.table.headers.map((h, i) => <th key={i} scope="col" className={`text-left font-semibold text-lavender border-b border-violet/50 py-1 pr-1 ${i === 0 && question.table!.headers.length > 3 ? 'w-[30%]' : ''}`}>{h}</th>)}</tr>
           </thead>
           <tbody>
             {question.table.rows.map((r, i) => (
@@ -142,6 +151,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
             ))}
           </tbody>
         </table>
+        </div>
       )}
 
       {canProbe && chart && (
@@ -233,6 +243,13 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
           <p>{decision.line}</p>
           {decision.fragile && <p className="mt-1 text-sm font-normal text-ink/80">Right, but not a sure one. Dana will check this skill again later.</p>}
           {sureWrong && <p className="mt-1 text-sm font-normal text-ink/80">You were sure, so this is the idea to watch.</p>}
+        </div>
+      )}
+
+      {picked && question.replies?.[picked] && (
+        <div className="mt-3 p-3 rounded-lg bg-deep/70 border border-cyan/50 animate-fade-in">
+          <p className="flex items-center gap-2 mb-2 font-display text-cyan"><ChispaIcon size={28} /> Chispa replies <span className="text-xs font-sans text-ink/70">Simulated assistant</span></p>
+          <p>{question.replies[picked]}</p>
         </div>
       )}
 
