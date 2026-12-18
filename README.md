@@ -1,21 +1,14 @@
 # Insight City
 
-A web game that teaches data literacy. You arrive in a city that runs on data, answer small challenges in its districts, and earn citizenship.
+A web game that teaches data & AI literacy. You arrive in a city that runs on data, answer small challenges in its districts, and earn citizenship.
 
 **Play the demo:** https://khalenanassers.github.io/Insight-City-Game/
 
 ## The goal
 
-Most people meet charts and numbers every day and are never taught to question them. Insight City teaches the habits that matter, by playing and not by lecture:
+Most people meet charts and numbers every day and are never taught to question them, it moment were tools have the spotlight, critical thinking becomes fundamental. Insight City teaches the habits that matter, by playing and not by lecture:
 
-- Read a chart before trusting it.
-- Compare change in percent, not in raw units.
-- Tell a one off spike from a real trend.
-- Notice a cut axis that makes a small change look huge.
-- Size a decision to how sure the data really is.
-- Use generative AI with care: give it context and a format, then check what it says.
-
-It is built for adults who work with numbers but never studied statistics. A session is about 6 to 8 minutes.
+It is built for adults who work with numbers but never studied statistics, data or AI related topics. 
 
 ## What is in the demo
 
