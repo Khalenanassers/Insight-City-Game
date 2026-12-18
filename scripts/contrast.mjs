@@ -10,7 +10,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
 
 const C = Object.fromEntries(Object.entries({
   deep: '#0B1030', navy: '#141B4D', surface: '#1E2766', violet: '#8B5CF6', lavender: '#C4B5FD', cyan: '#22D3EE',
-  ink: '#E8ECFF', success: '#34D399', error: '#FB7185', errorText: '#FDA4AF',
+  ink: '#E8ECFF', success: '#34D399', error: '#FB7185', errorText: '#FDA4AF', warn: '#FBBF24',
   financial: '#60A5FA', healthcare: '#FB7185', urban: '#FBBF24', logistics: '#FB923C', social: '#C084FC', environment: '#4ADE80',
 }).map(([k, v]) => [k, hex(v)]));
 
@@ -34,6 +34,8 @@ const pairs = [
   ['success on success tint (feedback)', C.success, successTint, 4.5],
   ['error text on error tint (feedback)', C.errorText, errorTint, 4.5],
   ['error mark on error option bg', C.error, over(C.error, 0.2, C.deep), 3],
+  ['warn on surface (Practice more, line 2)', C.warn, C.surface, 4.5],
+  ['cyan line on surface (3:1)', C.cyan, C.surface, 3],
   ['violet bar on surface (chart, 3:1)', C.violet, C.surface, 3],
   ['violet border on deep (input edge, 3:1)', C.violet, C.deep, 3],
   ...['financial', 'healthcare', 'urban', 'logistics', 'social', 'environment']

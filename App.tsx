@@ -6,7 +6,10 @@ import LandingPage from './components/LandingPage';
 import CharacterCreation from './components/CharacterCreation';
 import ArrivalScene from './components/ArrivalScene';
 import DistrictSelection from './components/DistrictSelection';
+import FinanceScene from './components/FinanceScene';
 import type { PlayerModel, Profile } from './engine/dana';
+import { newModel } from './engine/dana';
+import type { FinanceRecord } from './engine/finance';
 
 const STORAGE_KEY = 'insightCityGameState';
 
@@ -40,6 +43,7 @@ const loadSavedState = (): GameState => {
       score: countCorrect(saved.answeredQuestions),
       danaModel: saved.danaModel,
       profile: saved.profile,
+      finance: Array.isArray(saved.finance) ? saved.finance : undefined,
       currentScene: GameScene.DISTRICT_SELECTION,
     };
   } catch (error) {
@@ -91,12 +95,14 @@ const App: React.FC = () => {
   };
 
   const handleDistrictSelect = (districtName: string) => {
-    // This is where you would transition to the selected district's scene.
-    // For now, we'll just log it.
-    console.log(`Player selected the ${districtName} district.`);
-    // Example of transitioning to a new scene:
-    // updateGameState({ currentScene: GameScene.FINANCIAL_DISTRICT });
-  }
+    // Only the Financial District exists in the demo. The others wait for player feedback.
+    if (districtName === 'Financial District') updateGameState({ currentScene: GameScene.FINANCIAL_DISTRICT });
+    else console.log(`Player selected the ${districtName} district. Not built yet.`);
+  };
+
+  const handleFinanceComplete = (finance: FinanceRecord[], danaModel: PlayerModel) => {
+    updateGameState({ currentScene: GameScene.DISTRICT_SELECTION, finance, danaModel });
+  };
 
   const renderScene = () => {
     switch (gameState.currentScene) {
@@ -107,7 +113,9 @@ const App: React.FC = () => {
       case GameScene.ARRIVAL:
         return <ArrivalScene playerName={gameState.playerName || 'Traveler'} onComplete={handleTutorialComplete} onAnswer={recordAnswer} />;
       case GameScene.DISTRICT_SELECTION:
-        return <DistrictSelection onSelect={handleDistrictSelect} />;
+        return <DistrictSelection onSelect={handleDistrictSelect} completed={gameState.finance ? ['Financial District'] : []} />;
+      case GameScene.FINANCIAL_DISTRICT:
+        return <FinanceScene model={gameState.danaModel ?? newModel()} onAnswer={recordAnswer} onComplete={handleFinanceComplete} />;
       default:
         return <LandingPage onBegin={handleBeginJourney} />;
     }

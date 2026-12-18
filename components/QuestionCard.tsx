@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import ChartView, { BAR, BAR_DIM, ERROR, SUCCESS, chartSummary } from './ChartView';
+import LoanPanel from './LoanPanel';
 import type { Confidence, OptionId, Question } from '../content/types';
 import { decide } from '../engine/dana';
 import type { AnswerEvent, Decision, PlayerModel } from '../engine/dana';
@@ -16,12 +17,6 @@ interface QuestionCardProps {
   model: PlayerModel;
   onDone: (result: QuestionResult) => void;
 }
-
-// Palette from docs/art-direction.md
-const BAR = '#8B5CF6';
-const BAR_DIM = '#4B3F9E';
-const SUCCESS = '#34D399';
-const ERROR = '#FB7185';
 
 const CONFIDENCE: { id: Confidence; label: string }[] = [
   { id: 'guess', label: 'Just guessing' },
@@ -45,6 +40,8 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
   const [hints, setHints] = useState<0 | 1 | 2>(0);
   const [probe, setProbe] = useState<string | null>(null); // bar the player tapped to read its value
   const [picked, setPicked] = useState<OptionId | null>(null);
+  const [selected, setSelected] = useState<OptionId | null>(null); // loan questions: chosen, not yet confirmed
+  const [fullAxis, setFullAxis] = useState(false); // truncated-axis charts: redraw from 0 after answering
   const [outcome, setOutcome] = useState<{ decision: Decision; model: PlayerModel; event: AnswerEvent } | null>(null);
 
   // Option order is shuffled once per question. Letters follow the shown order, ids stay the data's.
@@ -52,6 +49,15 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
 
   const answered = picked !== null;
   const canAnswer = confidence !== null && !answered;
+
+  const isLoan = !!question.loan;
+
+  // Loan questions: clicking an option previews it, "Confirm decision" grades it. Others grade on click.
+  const handlePick = (optionId: OptionId) => {
+    if (!canAnswer) return;
+    if (isLoan) setSelected(optionId);
+    else handleAnswer(optionId);
+  };
 
   const handleAnswer = (optionId: OptionId) => {
     if (!canAnswer || !confidence) return;
@@ -68,6 +74,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
   // Bars stay one neutral colour until the player answers, so the chart does not give the answer away.
   const barColor = (name: string) => {
     if (!answered) return BAR;
+    if (!correctText) return BAR;
     if (name === correctText) return SUCCESS;
     if (name === pickedText) return ERROR;
     return BAR_DIM;
@@ -75,6 +82,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
 
   const optionClass = (id: OptionId) => {
     if (!answered) {
+      if (id === selected) return 'bg-deep border-cyan';
       return confidence
         ? 'bg-deep/70 border-violet hover:border-cyan hover:bg-deep'
         : 'bg-deep/40 border-violet opacity-60';
@@ -93,9 +101,8 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
   };
 
   const chart = question.chart;
-  const chartSummary = chart
-    ? `Bar chart of values in ${chart.unit}: ${chart.data.map(d => `${d.name} ${d.value}`).join(', ')}.`
-    : undefined;
+  const canProbe = chart?.type === 'bar' && chart.yStart === undefined;
+  const selectedMeta = selected ? question.options.find(o => o.id === selected)?.meta : undefined;
 
   const decision = outcome?.decision;
   const sureWrong = decision && !decision.correct && outcome?.event.confidence === 'sure';
@@ -106,39 +113,41 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
       <p className="text-sm text-ink/70 mb-4">{question.story}</p>
 
       {chart && (
-        <div className="w-full h-60 mb-4" role="img" aria-label={chartSummary}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chart.data} layout="vertical" margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
-              <XAxis type="number" hide />
-              <YAxis
-                type="category"
-                dataKey="name"
-                width={100}
-                tick={{ fill: '#E8ECFF', fontSize: 14 }}
-                axisLine={{ stroke: '#8B5CF6', strokeOpacity: 0.5 }}
-                tickLine={false}
-              />
-              <Tooltip
-                cursor={{ fill: 'rgba(139, 92, 246, 0.15)' }}
-                contentStyle={{ backgroundColor: '#0B1030', color: '#E8ECFF', border: '1px solid #8B5CF6', borderRadius: '8px' }}
-                itemStyle={{ color: '#E8ECFF' }}
-                labelStyle={{ color: '#C4B5FD' }}
-                formatter={(value) => [`${value} ${chart.unit}`, 'Distance']}
-              />
-              <Bar dataKey="value" barSize={30} radius={[0, 4, 4, 0]} cursor="pointer" onClick={(d) => { const n = (d as unknown as { name?: string }).name; if (n) setProbe(n); }}>
-                {chart.data.map((d, i) => (
-                  <Cell key={i} fill={barColor(d.name)} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+        <div className="w-full h-60 mb-3" role="img" aria-label={chartSummary(chart, fullAxis)}>
+          <ChartView chart={chart} fullAxis={fullAxis} barColor={barColor} onBarClick={canProbe ? setProbe : undefined} />
         </div>
       )}
 
-      {chart && (
+      {answered && chart?.type === 'bar' && chart.yStart !== undefined && (
+        <button
+          type="button"
+          aria-pressed={fullAxis}
+          onClick={() => setFullAxis(v => !v)}
+          className="mb-3 min-h-11 px-4 rounded-lg border border-cyan/60 text-cyan font-semibold hover:bg-cyan/10 focus:outline-none focus:ring-4 focus:ring-cyan/50"
+        >
+          {fullAxis ? `Show the axis as printed (starts at ${chart.yStart})` : 'Show full axis (starts at 0)'}
+        </button>
+      )}
+
+      {question.table && (
+        <table className="mb-3 w-full text-sm border-collapse">
+          <thead>
+            <tr>{question.table.headers.map((h, i) => <th key={i} scope="col" className="text-left font-semibold text-lavender border-b border-violet/50 py-1 pr-2">{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {question.table.rows.map((r, i) => (
+              <tr key={i}>{r.map((c, j) => j === 0
+                ? <th key={j} scope="row" className="text-left font-normal py-1 pr-2 border-b border-violet/20">{c}</th>
+                : <td key={j} className="py-1 pr-2 border-b border-violet/20">{c}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      {canProbe && chart && (
         <p aria-live="polite" className="mb-3 text-sm text-ink/80 min-h-5">
           {probe
-            ? <>You tapped <span className="font-semibold text-cyan">{probe}</span>: {chart.data.find(d => d.name === probe)?.value} {chart.unit}</>
+            ? <>You tapped <span className="font-semibold text-cyan">{probe}</span>: {chart.type === 'bar' ? chart.data.find(d => d.name === probe)?.value : ''} {chart.unit}</>
             : 'Tap a bar to read its exact value.'}
         </p>
       )}
@@ -179,7 +188,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
           <button
             key={option.id}
             type="button"
-            onClick={() => handleAnswer(option.id)}
+            onClick={() => handlePick(option.id)}
             disabled={!canAnswer}
             aria-disabled={!canAnswer}
             className={`w-full min-h-11 p-4 rounded-lg border-2 text-ink font-semibold text-left transition-colors duration-300 disabled:cursor-not-allowed focus:outline-none focus:ring-4 focus:ring-cyan/50 ${optionClass(option.id)}`}
@@ -189,6 +198,20 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
           </button>
         ))}
       </div>
+
+      {isLoan && !answered && selectedMeta && (
+        <div className="mt-4">
+          <LoanPanel key={selected} shop={selectedMeta.shop === 'none' ? null : question.loan![selectedMeta.shop]} amount={selectedMeta.amount} />
+          <button
+            type="button"
+            disabled={!confidence}
+            onClick={() => selected && handleAnswer(selected)}
+            className="w-full min-h-11 bg-cyan text-deep font-bold py-3 px-6 rounded-lg text-lg hover:bg-lavender disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-4 focus:ring-cyan/50"
+          >
+            Confirm decision
+          </button>
+        </div>
+      )}
 
       {!answered && hints < 2 && (
         <button

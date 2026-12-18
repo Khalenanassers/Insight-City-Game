@@ -16,10 +16,10 @@ for (const q of TUTORIAL_QUESTIONS) {
     }
   }
   // Chart values the text claims: the correct option text must be a chart label or a stated number.
-  if (q.chart) assert.ok(q.chart.data.length >= 2, `${q.id}: chart too small`);
+  if (q.chart?.type === 'bar') assert.ok(q.chart.data.length >= 2, `${q.id}: chart too small`);
 }
 // Arithmetic the questions rely on (tutorial_q2: Market minus Park).
-const d = Object.fromEntries(TUTORIAL_QUESTIONS[0].chart!.data.map(x => [x.name, x.value]));
+const d = Object.fromEntries((TUTORIAL_QUESTIONS[0].chart as { data: { name: string; value: number }[] }).data.map(x => [x.name, x.value]));
 assert.equal(Math.round((d['Market'] - d['Park']) * 10) / 10, 3.0);
 assert.equal(Math.min(...Object.values(d)), d['Park']);
 assert.equal(Math.max(...Object.values(d)), d['Market']);

@@ -6,6 +6,7 @@ import type { BarChartData, Question } from './types';
 const SIGN_BOARD: BarChartData = {
   type: 'bar',
   unit: 'km',
+  valueLabel: 'Distance',
   data: [
     { name: 'North Station', value: 2.5 },
     { name: 'City Hall', value: 1.2 },

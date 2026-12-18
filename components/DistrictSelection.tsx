@@ -5,10 +5,11 @@ import IsoCityMap from './IsoCityMap';
 
 interface DistrictSelectionProps {
     onSelect: (districtName: string) => void;
+    completed?: string[]; // district names the player has finished
 }
 
 // Phone layout: a list of cards. The isometric map takes over from the md breakpoint up.
-const DistrictCard: React.FC<{ district: District; onSelect: () => void }> = ({ district, onSelect }) => {
+const DistrictCard: React.FC<{ district: District; onSelect: () => void; done?: boolean }> = ({ district, onSelect, done }) => {
     const Icon = district.icon;
     return (
         <button
@@ -19,7 +20,7 @@ const DistrictCard: React.FC<{ district: District; onSelect: () => void }> = ({ 
             <Icon className="w-12 h-12 flex-shrink-0" style={{ color: district.accent }} />
             <span>
                 <span className="block font-display text-base" style={{ color: district.accent }}>
-                    {district.order}. {district.name}
+                    {district.order}. {district.name}{done && <span className="ml-2 text-success text-sm">✓ Done</span>}
                 </span>
                 <span className="block text-sm text-ink/80">{district.description}</span>
             </span>
@@ -27,7 +28,7 @@ const DistrictCard: React.FC<{ district: District; onSelect: () => void }> = ({ 
     );
 };
 
-const DistrictSelection: React.FC<DistrictSelectionProps> = ({ onSelect }) => {
+const DistrictSelection: React.FC<DistrictSelectionProps> = ({ onSelect, completed = [] }) => {
     return (
         <div
             className="bg-city relative w-full min-h-screen flex flex-col items-center px-4 py-6 md:py-8 text-ink animate-fade-in"
@@ -47,7 +48,7 @@ const DistrictSelection: React.FC<DistrictSelectionProps> = ({ onSelect }) => {
 
             <div className="md:hidden grid grid-cols-1 gap-3 w-full max-w-xl mt-2">
                 {DISTRICTS.map(district => (
-                    <DistrictCard key={district.id} district={district} onSelect={() => onSelect(district.name)} />
+                    <DistrictCard key={district.id} district={district} done={completed.includes(district.name)} onSelect={() => onSelect(district.name)} />
                 ))}
             </div>
         </div>
