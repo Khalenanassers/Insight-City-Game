@@ -64,6 +64,14 @@
 @keyframes iso-flicker { 0%, 100% { opacity: 1; } 45% { opacity: 0.25; } 55% { opacity: 0.9; } }
 .iso-win-flicker { animation: iso-flicker 5s ease-in-out infinite; }
 
+/* Arrival scene */
+@keyframes train-in { from { transform: translateX(-760px); } to { transform: none; } }
+.train-slide { animation: train-in 2.6s cubic-bezier(0.16, 0.84, 0.3, 1) both; }
+@keyframes holo-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.holo-pulse { animation: holo-pulse 3.2s ease-in-out infinite; }
+@keyframes arrival-rise { from { opacity: 0; } to { opacity: 1; } }
+.arrival-rise { animation: arrival-rise 0.6s ease-out 0.4s both; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
