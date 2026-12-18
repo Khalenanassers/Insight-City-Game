@@ -28,3 +28,8 @@ graphify-out/
 
 # Claude local settings (machine paths, graphify hooks)
 .claude/settings.local.json
+
+# Third party reference art stays on this machine (public repo)
+docs/reference/*.webp
+docs/reference/*.png
+docs/reference/*.jpg
