@@ -82,4 +82,4 @@ Keyboard friendly controls, visible focus, no information by color alone, `prefe
 
 ## Contributing and license
 
-This is a personal project and no license has been chosen yet, so all rights are reserved for now. Feedback and ideas are welcome as issues.
+Released under the [MIT License](LICENSE). Feedback and ideas are welcome as issues.
