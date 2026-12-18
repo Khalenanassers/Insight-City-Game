@@ -1,7 +1,8 @@
 import React from 'react';
 import { FINANCE_BY_ID, FINANCE_SKILLS, MISCONCEPTION_TEXT, SKILL_TEXT } from '../content/finance';
+import { AI_SKILLS, AI_SKILL_TEXT, ALL_STRONG_AI, GM_TEXT, VERIFY_EXTRA } from '../content/genai';
 import { loanConsequence, passed, skillStates, sureWrongCount, trainNext } from '../engine/finance';
-import type { FinanceRecord, SkillState } from '../engine/finance';
+import type { FinanceRecord, SkillResult, SkillState } from '../engine/finance';
 
 interface FinanceResultProps {
   records: FinanceRecord[];
@@ -16,11 +17,39 @@ const BADGE: Record<SkillState, { mark: string; text: string; cls: string }> = {
   none: { mark: '○', text: 'Not tried', cls: 'text-ink/70' },
 };
 
+interface RowProps {
+  r: SkillResult;
+  text: { strong: string; fragile: string; missed: string };
+  label: string;
+  watchText: (id: string) => string;
+  extra?: string;
+}
+
+const Row: React.FC<RowProps> = ({ r, text, label, watchText, extra }) => {
+  const b = BADGE[r.state];
+  const line = r.state === 'none' ? null : text[r.state];
+  return (
+    <li>
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-semibold">{label}</span>
+        <span className={`font-semibold whitespace-nowrap ${b.cls}`}><span aria-hidden="true">{b.mark} </span>{b.text}</span>
+      </div>
+      {line && <p className="text-sm text-ink/80">{line}</p>}
+      {r.watch && <p className="text-sm text-warn font-semibold">! Watch: you were sure {watchText(r.watch)}. That is the one to double check.</p>}
+      {extra && <p className="text-sm text-ink/80">{extra}</p>}
+    </li>
+  );
+};
+
 const FinanceResult: React.FC<FinanceResultProps> = ({ records, onDone }) => {
   const results = skillStates(records, FINANCE_SKILLS.map(s => s.skill));
-  const next = trainNext(results);
-  const label = (skill: string) => FINANCE_SKILLS.find(s => s.skill === skill)?.label ?? skill;
+  const aiResults = skillStates(records, AI_SKILLS.map(s => s.skill));
+  const next = trainNext([...results, ...aiResults]); // one Train next for the whole card
+  const label = (skill: string) => [...FINANCE_SKILLS, ...AI_SKILLS].find(s => s.skill === skill)?.label ?? skill;
   const allStrong = results.every(r => r.state === 'strong');
+  const aiAllStrong = aiResults.every(r => r.state === 'strong');
+  // Finance beliefs are noun phrases ("sure about ..."), AI beliefs are clauses ("sure that ...").
+  const watchText = (id: string) => MISCONCEPTION_TEXT[id] ? `about ${MISCONCEPTION_TEXT[id]}` : GM_TEXT[id] ? `that ${GM_TEXT[id]}` : 'about a wrong idea';
   const sureWrong = sureWrongCount(records);
 
   // The last loan decision the player confirmed, with what it costs.
@@ -46,25 +75,18 @@ const FinanceResult: React.FC<FinanceResultProps> = ({ records, onDone }) => {
       {loanLine && <p className="mb-4 p-3 rounded-lg bg-deep/60 border border-cyan/40 font-semibold">{loanLine}</p>}
 
       <ul className="space-y-3 mb-4">
-        {results.map(r => {
-          const b = BADGE[r.state];
-          const text = r.state === 'none' ? null : SKILL_TEXT[r.skill][r.state === 'strong' ? 'strong' : r.state === 'fragile' ? 'fragile' : 'missed'];
-          return (
-            <li key={r.skill}>
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-semibold">{label(r.skill)}</span>
-                <span className={`font-semibold whitespace-nowrap ${b.cls}`}><span aria-hidden="true">{b.mark} </span>{b.text}</span>
-              </div>
-              {text && <p className="text-sm text-ink/80">{text}</p>}
-              {r.watch && (
-                <p className="text-sm text-warn font-semibold">
-                  ! Watch: you were sure about {MISCONCEPTION_TEXT[r.watch] ?? 'a wrong idea'}. That is the one to double check.
-                </p>
-              )}
-            </li>
-          );
-        })}
+        {results.map(r => <Row key={r.skill} r={r} text={SKILL_TEXT[r.skill]} label={label(r.skill)} watchText={watchText} />)}
       </ul>
+
+      {aiResults.some(r => r.state !== 'none') && (
+        <>
+          <h3 className="font-display text-lg font-bold text-lavender mb-2">AI skill</h3>
+          <ul className="space-y-3 mb-4">
+            {aiResults.map(r => <Row key={r.skill} r={r} text={AI_SKILL_TEXT[r.skill]} label={label(r.skill)} watchText={watchText} extra={r.skill === 'verify_output' && (r.watch || r.state === 'missed') ? VERIFY_EXTRA : undefined} />)}
+          </ul>
+          {aiAllStrong && <p className="mb-3 font-semibold text-success">{ALL_STRONG_AI}</p>}
+        </>
+      )}
 
       {sureWrong >= 2 && <p className="mb-3 text-sm">You often felt sure and were wrong. Pause and check the numbers before you answer.</p>}
       {allStrong && <p className="mb-3 font-semibold text-success">Mira would back your call.</p>}

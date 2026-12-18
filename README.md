@@ -4,6 +4,14 @@ A web game that teaches data & AI literacy. You arrive in a city that runs on da
 
 **Play the demo:** https://khalenanassers.github.io/Insight-City-Game/
 
+## The problem
+
+Data and AI now sit inside almost every job, and most people were never taught to question either. The gap is not about access to tools. Organizations have rolled out dashboards and AI assistants to everyone. What they lack is depth: people who can read a chart before trusting it, ask what a number leaves out, and check an AI answer before it goes into a decision.
+
+Most corporate training chases reach. A one hour course for every employee ticks a box and changes little. A person who sat through it can still be fooled by a cut axis, a lucky spike, or a confident AI answer with one wrong number in it.
+
+What closes the gap is critical thinking, practised on realistic cases and corrected right away. That is what Insight City is built for. Each challenge makes the player commit to an answer and say how sure they are. The game then shows what exposes the mistake, so the player learns to check, not only to know.
+
 ## The goal
 
 Most people meet charts and numbers every day and are never taught to question them, it moment were tools have the spotlight, critical thinking becomes fundamental. Insight City teaches the habits that matter, by playing and not by lecture:
