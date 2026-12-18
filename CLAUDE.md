@@ -1,57 +1,70 @@
 # CLAUDE.md: Insight City
 
-Web game that teaches data literacy. The player arrives in a city that runs on data, completes district challenges, and earns citizenship. Owner: Khalena.
+Web game that teaches data and AI literacy. The player arrives in a city that runs on data, completes district challenges, and earns citizenship. Owner: Khalena. Live demo: https://khalenanassers.github.io/Insight-City-Game/ (GitHub Pages, MIT licensed).
 
-## Goal of the current work
-Improve the experience: isometric futuristic look (see `docs/art-direction.md`) and a real learning path (see `docs/learning/`).
-
-## Stack
-React 19, TypeScript, Vite 6, Recharts 3. Styling currently via Tailwind CDN (to be moved to npm).
+## Where things stand
+Demo flow: landing (monitor wall) > name > arrival > 3 question placement tutorial > city map > Financial District (Mira) > Chispa AI challenge > result card. Only the Financial District is built. The other five districts wait for player feedback. Plan and status: `docs/demo-plan.md`.
 
 ## Commands
-- `npm install` then `npm run dev` (port 3000)
-- `npm run build`
-- Status: dependencies not installed yet. Run the audit first (see rules).
+- `npm install`, then `npm run dev` (port 3000, local only), `npm run build`.
+- `npm run check` is the quality gate: typecheck, engine self-checks, palette contrast, build, bundle budget (JS under 260 kB gzip, CSS under 30 kB). Run it before every commit. Details: `docs/quality-gates.md`.
+- Self-checks run on plain Node: `node --experimental-strip-types <file>.check.ts`. Engine and content files use erasable TypeScript only and `.ts` import extensions.
+
+## Stack
+React 19, TypeScript, Vite 6, Recharts 3, Tailwind v4 (`@tailwindcss/vite`, theme in `index.css`), fonts self-hosted through `@fontsource`. No CDN. The city map and all scenes are SVG and CSS drawn in code, no three.js.
 
 ## Structure
-- `App.tsx`: owns `GameState`, switches scenes on `GameScene`.
-- `types.ts`: `GameScene` enum and `GameState`.
-- `components/`: one file per scene or UI piece. `DistrictSelection.tsx` holds the six district definitions.
-- `docs/art-direction.md`: palette, isometric rules, motion, accessibility.
-- `docs/learning/`: what the player learns at each stage. Source of truth for content.
+- `App.tsx`, `types.ts`: `GameState`, scene switch on `GameScene`, save and resume in localStorage (resumes only from the city map).
+- `components/`: one file per scene or piece. Scenes: `LandingPage` (+`MonitorWall`), `CharacterCreation`, `ArrivalScene`, `DistrictSelection`, `FinanceScene`, `ChispaScene`. Cards: `QuestionCard`, `PromptBuilder`, `FinanceResult`, `CitizenCard`. Art: `CityBackdrop` (shared skyline), `ArrivalBackdrop`, `FinanceBackdrop`, `IsoCityMap`, `iso/` helpers.
+- `content/`: questions and text (`tutorial.ts`, `finance.ts`, `genai.ts`), format in `types.ts`.
+- `engine/`: pure logic, no network. `dana.ts` (adaptive tutor), `finance.ts` (loan rule, routing, skill states), `genai.ts` (prompt builder scoring). Each has a `.check.ts`.
+- `docs/`: `art-direction.md`, `demo-plan.md`, `quality-gates.md`, `learning/` (what each stage teaches, the source of truth for content).
+- `scripts/`: `contrast.mjs`, `budget.mjs`, `ui-eval.js` (browser audit snippet).
+- `.claude/`: project settings and the `learning-designer` subagent.
 
-## Hosting
-GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`. `vite.config.ts` sets `base` to `/Insight-City-Game/` only when `GITHUB_ACTIONS` is set, so local dev is unchanged. Pages on a private repo needs a paid GitHub plan. Otherwise make the repo public, or use Cloudflare Pages or Netlify.
+## The two NPCs
+- **Dana**, the tutor: rule-based, adapts to a confidence matrix, hint ladder and misconception counts. Spec: `docs/learning/dana-adaptive-tutor.md`.
+- **Chispa**, the bank's simulated AI assistant: every reply is fixed text, no live model. Prompt builder, check the answer, plan a project. Spec: `docs/learning/01b-genai-assistant.md`.
 
-## Dana, the in-game adaptive tutor
-Rule-based, no network or API key. Spec in `docs/learning/dana-adaptive-tutor.md`.
+## Skills and tools in use (locked)
+Skills live in Khalena's Claude install, not in this repo. This list is the agreed set. Use these; anything else needs an audit and a yes first (rule 1).
 
-## Subagents
-- `learning-designer` (`.claude/agents/learning-designer.md`): owns the learning content. Use it to write or review question banks, misconceptions, hints and feedback, and to research data literacy pedagogy. It reads the docs, the code and Khalena's vault, and writes only to `docs/learning/`. It does not edit code.
+| Skill or tool | Use it for |
+|---|---|
+| `ui-ux-pro-max` | Accessibility, touch, layout and animation rules when building or reviewing UI. |
+| `design-taste-frontend` | Its hover, motion and one idea per screen rules in the design pass. Not its palette ban: the lavender palette is a deliberate exception. |
+| `code-review:code-review` | Review of a step's diff or the whole codebase, at medium effort unless asked. |
+| `skill-safety-auditor` | Before installing any skill, plugin, MCP server or package. |
+| `claude-code-setup:claude-automation-recommender` | Reviewing this setup. |
+| `caveman`, `ponytail` | Khalena's session modes: terse chat, smallest complete change. Code, commits and docs stay normal. |
+| `learning-designer` subagent (`.claude/agents/`) | Writing or reviewing questions, misconceptions, hints and feedback. Writes only to `docs/learning/`. |
+| Browser pane (`preview_start`, `resize_window`, `javascript_exec`) | Testing the real flow at 390, 768 and 1280 wide. |
 
-## Demo
-Scope and build order in `docs/demo-plan.md`.
+Not used: the `threejs-*` skills (the map is SVG, not WebGL).
 
 ## Rules for working here
-1. Audit before install. Run the skill-safety-auditor on any new package and show the verdict. Install only after Khalena says yes.
+1. Audit before install. Run `skill-safety-auditor` on any new package or skill and show the verdict. Install only after Khalena says yes. `.claude/settings.json` asks before `npm install`.
 2. No CDN scripts or fonts. Everything ships through npm or `public/`.
-3. Content comes from `docs/learning/`. Do not invent questions that skip a stage's learning objectives.
-4. Every new scene needs: keyboard access, `prefers-reduced-motion` handling, contrast check against the palette.
-5. Reference images are moodboard only. Do not ship stock or third party art. All city art is drawn in code.
-6. Test the flow in the browser (Playwright MCP) before calling a change done.
+3. Content comes from `docs/learning/`. Do not invent questions that skip a stage's learning objectives. Every number is recomputed two ways. Every shop and figure is invented and says so.
+4. Every new scene needs keyboard access, `prefers-reduced-motion` handling, and a contrast check (`scripts/contrast.mjs`) for any new colour pair.
+5. Reference images are moodboard only. No stock or third party art. All city art is drawn in code.
+6. Test the flow in the browser before calling a change done: `scripts/ui-eval.js` at 390 and 1280, one h1 per screen, no overflow, tap targets 44 px.
+7. Loop per step: build, run `npm run check`, browser check, review, fix, three rounds at most, then commit. Log each round in `docs/quality-gates.md`.
+8. Writing: plain words, no em dashes, no stylistic hyphens in docs. Dialogue lines stay under about 25 words.
+9. Keep the bundle under budget. Recharts is the heavy part: lazy load it before adding another large dependency.
 
-## Known issues
-- Fixed and browser tested: dialogue typewriter dropped letters (`DialogueBox.tsx`). CDN scripts removed, Tailwind v4 and fonts now come from npm (`index.css`).
-- Done: district map is isometric (`IsoCityMap.tsx`). Landing and name screens use the new palette; the landing page draws the same city as a dim backdrop (`IsoCityMap decorative`). The corrupt `InsightCity.tsx` is deleted.
-- Done: tutorial scenes (`ArrivalScene`, `DialogueBox`, `TutorialQuestion`) use the new palette. Bars stay one color until the player answers (answer leak fixed), and answers carry a ✓ or ✗ mark, not color alone.
-- Fixed: state merge (`recordAnswer` merges answers, score is derived) and save loading (resumes only from the district map). Not yet tested in the browser. No "reset progress" button exists.
-- Done: arrival scene is drawn in code by `ArrivalBackdrop.tsx` (isometric platform and train, tower skyline, pinned holo labels, Dana as a hologram). `CityBackdrop.tsx` is the shared skyline (name screen, arrival, Finance). The landing page is `MonitorWall.tsx` over the dim city and calms when Begin is pressed. The isometric map shows at every width (phones pan sideways). The old `DataBits` floating text and the player/NPC person icons were deleted.
-- Done: `QuestionCard.tsx` takes a `Question` (confidence step, 2 hints, Dana's `decide` drives feedback). `ArrivalScene` runs the 3 tutorial questions from `content/tutorial.ts` and sets the profile via `placement`. Intro is 2 clicks with a Skip button, bars can be tapped to read a value, and the citizen ID card (`CitizenCard.tsx`) shows level and 3 skills. Dana's model and profile are saved in `GameState`. Quality gates: `docs/quality-gates.md`, `npm run check`.
-- Done: Financial District (`FinanceScene`, `FinanceResult`, `content/finance.ts`, `engine/finance.ts`): 5 skills, variants after a miss, axis toggle, loan slider (preview only), result card. Other districts are not built. Finished districts show a check mark on both the isometric map and the phone cards.
-- Done: Chispa, the simulated assistant (`ChispaScene`, `PromptBuilder`, `ChispaIcon`, `content/genai.ts`, `engine/genai.ts`). Runs after the last Finance question: Dana introduces Chispa, g1 prompt builder (chips, max 2 Sends), g2 check the answer earned (version by tier), g3 plan with AI. Result card has an "AI skill" section; one Train next for the whole card. g1b (risks variant) is the "Practice prompting with Chispa" button on the result card when the prompt skill is not Strong. Chispa is drawn as a spark above the plaza (`FinanceBackdrop chispa`). Not built: other g2 versions after a miss, typed reply animation. Spec: `docs/learning/01b-genai-assistant.md`.
-- `index.html` links `/index.css`, which does not exist.
-- `index.html` loads Tailwind, Recharts and React from CDNs while npm also installs them. Pick npm only.
-- Dev server binds `0.0.0.0` (LAN visible).
+## Git
+- Work on a feature branch, then merge into `main`. Pushing to `main` deploys the demo (`.github/workflows/deploy.yml`). Never force push.
+- `vite.config.ts` sets `base` to `/Insight-City-Game/` only when `GITHUB_ACTIONS` is set, so local dev stays at `/`.
+- Commit messages are plain and name the step. End them with the Claude co-author line.
+- Never commit `.claude/settings.local.json`, secrets, or local paths.
 
-## Next step
-Install and build once approved, then fix state bugs, then build the isometric district map.
+## Known gaps
+- Only the Financial District exists. Other districts log "Not built yet".
+- Not built from `01b`: other versions of the check question after a miss, typed reply animation for Chispa.
+- `fin_q5d` (full amount is the right answer) is not written. The 20% loan rule is tagged invented.
+- Reduced motion is covered by one global CSS rule, not tested with the OS setting on. The 1024 wide layout was not audited. No reset progress button.
+- Open content decisions are listed in `docs/learning/01b-genai-assistant.md` (defaults assumed).
+
+## Next steps
+Whole codebase `/code-review` pass, lazy load Recharts, then build the next district from `docs/learning/` once the demo has player feedback.
