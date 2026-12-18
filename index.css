@@ -64,6 +64,9 @@
 @keyframes iso-flicker { 0%, 100% { opacity: 1; } 45% { opacity: 0.25; } 55% { opacity: 0.9; } }
 .iso-win-flicker { animation: iso-flicker 5s ease-in-out infinite; }
 
+/* Charts are keyboard focusable (Recharts accessibility layer). Give them a visible ring. */
+.recharts-wrapper:focus-visible, .recharts-surface:focus-visible { outline: 3px solid var(--color-cyan); outline-offset: 2px; }
+
 /* Landing monitor wall */
 @keyframes wall-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .wall-marquee { display: inline-block; animation: wall-marquee 40s linear infinite; }

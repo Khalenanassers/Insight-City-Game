@@ -35,9 +35,9 @@ const Row: React.FC<RowProps> = ({ r, text, label, watchText, extra }) => {
         <span className="font-semibold">{label}</span>
         <span className={`font-semibold whitespace-nowrap ${b.cls}`}><span aria-hidden="true">{b.mark} </span>{b.text}</span>
       </div>
-      {line && <p className="text-sm text-ink/80">{line}</p>}
+      {line && <p className="text-base text-ink/85">{line}</p>}
       {r.watch && <p className="text-sm text-warn font-semibold">! Watch: you were sure {watchText(r.watch)}. That is the one to double check.</p>}
-      {extra && <p className="text-sm text-ink/80">{extra}</p>}
+      {extra && <p className="text-base text-ink/85">{extra}</p>}
     </li>
   );
 };

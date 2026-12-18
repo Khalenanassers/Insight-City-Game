@@ -223,7 +223,7 @@ export const FINANCE_QUESTIONS: Question[] = [
 
 export const FINANCE_BY_ID: Record<string, Question> = Object.fromEntries(FINANCE_QUESTIONS.map(q => [q.id, q]));
 
-export const MIRA_INTRO = 'I am Mira, a loan officer at Harbor Bank. Two small shops want a loan and I need to pick. Every shop and number here is invented, from the bank\'s training archive. Help me read the data.';
+export const MIRA_INTRO = 'I am Mira, a loan officer. Two small shops want a loan and I must pick. Everything here is invented. Help me read the data.';
 
 // Skills in question order, with the names shown on the result card.
 export const FINANCE_SKILLS: { skill: string; label: string }[] = [

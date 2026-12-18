@@ -45,9 +45,10 @@ interface DistrictGroupProps {
   onSelect: (name: string) => void;
   onActive: (id: string | null) => void;
   interactive: boolean;
+  done: boolean;
 }
 
-const DistrictGroup: React.FC<DistrictGroupProps> = React.memo(({ district, onSelect, onActive, interactive }) => {
+const DistrictGroup: React.FC<DistrictGroupProps> = React.memo(({ district, onSelect, onActive, interactive, done }) => {
   const { plot, accent, buildings } = district;
   const bodyAccent = mix(accent, COLORS.navy, 0.6);
 
@@ -70,7 +71,7 @@ const DistrictGroup: React.FC<DistrictGroupProps> = React.memo(({ district, onSe
         className: 'iso-district',
         role: 'button',
         tabIndex: 0,
-        'aria-label': `Select ${district.name}`,
+        'aria-label': `Select ${district.name}${done ? ', done' : ''}`,
         onClick: choose,
         onKeyDown: (e: React.KeyboardEvent) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -114,9 +115,9 @@ DistrictGroup.displayName = 'DistrictGroup';
 // Labels sit just in front of each plot's near corner. They are drawn in a separate top layer,
 // so no building from a plot in front can cover them. Labels above the landmarks collided,
 // because the landmarks of neighbouring plots overlap on screen.
-const DistrictLabel: React.FC<{ district: District }> = React.memo(({ district }) => {
+const DistrictLabel: React.FC<{ district: District; done: boolean }> = React.memo(({ district, done }) => {
   const [lx, ly] = project(district.plot.x + PLOT.size, district.plot.y + PLOT.size, BASE_Z);
-  const text = `${district.order}  ${district.shortName}`;
+  const text = `${done ? '✓ ' : ''}${district.order}  ${district.shortName}`; // a mark with the colour, so progress is not colour alone
   const width = text.length * 8.6 + 24;
   return (
     <g pointerEvents="none">
@@ -138,11 +139,13 @@ interface IsoCityMapProps {
   onSelect?: (districtName: string) => void;
   /** Backdrop only: no labels, no panel, hidden from assistive tech, not clickable. */
   decorative?: boolean;
+  /** Names of finished districts: they get a check mark. */
+  completed?: string[];
 }
 
 const noop = () => {};
 
-const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect = noop, decorative = false }) => {
+const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect = noop, decorative = false, completed = [] }) => {
   const [activeId, setActiveId] = useState<string | null>(null);
   const onActive = useCallback((id: string | null) => setActiveId(id), []);
   const active = DISTRICTS.find(d => d.id === activeId) ?? null;
@@ -178,10 +181,10 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect = noop, decorative = f
         ))}
 
         {SORTED_DISTRICTS.map(d => (
-          <DistrictGroup key={d.id} district={d} onSelect={onSelect} onActive={onActive} interactive={!decorative} />
+          <DistrictGroup key={d.id} district={d} onSelect={onSelect} onActive={onActive} interactive={!decorative} done={completed.includes(d.name)} />
         ))}
         {!decorative && DISTRICTS.map(d => (
-          <DistrictLabel key={d.id} district={d} />
+          <DistrictLabel key={d.id} district={d} done={completed.includes(d.name)} />
         ))}
         </g>
       </svg>
