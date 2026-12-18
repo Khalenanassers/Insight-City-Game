@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# graphify output (rebuilt locally by the hooks)
+graphify-out/
