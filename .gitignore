@@ -25,3 +25,6 @@ dist-ssr
 
 # graphify output (rebuilt locally by the hooks)
 graphify-out/
+
+# Claude local settings (machine paths, graphify hooks)
+.claude/settings.local.json
