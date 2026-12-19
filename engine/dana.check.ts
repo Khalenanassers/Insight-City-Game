@@ -27,6 +27,7 @@ assert.equal(placement([th, th]), 'steady'); // 1 + 1
 assert.equal(placement([t, f]), 'steady'); // 2 + 0
 assert.equal(placement([th, f]), 'new'); // 1 + 0
 assert.equal(placement([f, f]), 'new');
+assert.equal(placement([]), 'steady'); // no answers (skipped tutorial) is never strong
 
 // Tutorial answers carry no confidence: right is clean, a hint still makes it fragile, calibration untouched
 let u = decide(newModel(), { optionId: 'D', hintsUsed: 0 }, q);

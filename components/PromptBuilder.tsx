@@ -40,6 +40,7 @@ const PromptBuilder: React.FC<{ config: BuilderConfig; onDone: (r: BuilderResult
   return (
     <RoomStage
       stations={['wall', 'pads']}
+      padsLabel="Prompt builder"
       sign={<>
       <h2 className="font-display text-xl md:text-2xl font-bold text-lavender mb-1">{BUILDER.prompt}</h2>
       <p className="text-base text-ink/85 mb-4 max-w-prose">{config.story}</p>

@@ -43,6 +43,7 @@ export const newModel = (): PlayerModel => ({
 
 /** Tutorial placement from the two answers. Per answer: 2 right with no hint, 1 right after a hint, 0 wrong. Total 4 strong, 2 to 3 steady, 0 to 1 new. Table in the spec. */
 export const placement = (answers: { correct: boolean; hintsUsed: number }[]): Profile => {
+  if (answers.length === 0) return 'steady';
   const points = answers.reduce((sum, a) => sum + (a.correct ? (a.hintsUsed === 0 ? 2 : 1) : 0), 0);
   if (points === answers.length * 2) return 'strong';
   if (points >= answers.length) return 'steady';

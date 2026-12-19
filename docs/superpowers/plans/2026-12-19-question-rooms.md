@@ -43,7 +43,7 @@
   - `type PadState = 'idle' | 'selected' | 'right' | 'wrong' | 'dim'`
   - `type Station = 'wall' | 'desk' | 'pads'`
   - `padState(id: OptionId, s: { answered: boolean; picked: OptionId | null; selected: OptionId | null; correct: OptionId }): PadState`
-  - `stationsFor(q: Question): Station[]` — `'wall'` first if the question has `chart`, `table` or `quote`; `'desk'` next if it has `loan`; `'pads'` always last.
+  - `stationsFor(q: Question): Station[]`: `'wall'` first if the question has `chart`, `table` or `quote`; `'desk'` next if it has `loan`; `'pads'` always last.
 
 - [ ] **Step 1: Write the failing check** in `engine/room.check.ts`, importing from `./room.ts` and `../content/types.ts`. Assert, with `node:assert/strict`:
   - Not answered, nothing selected: `padState('A', {answered:false, picked:null, selected:null, correct:'D'})` is `'idle'`; with `selected:'A'` it is `'selected'`, and `'B'` stays `'idle'`.
@@ -68,8 +68,8 @@
 **Interfaces:**
 - Consumes: `padState`, `stationsFor` from Task 1.
 - Produces:
-  - `RoomStage: React.FC<{ stations: Station[]; wall?: React.ReactNode; desk?: React.ReactNode; pads: React.ReactNode; guide?: React.ReactNode; children?: React.ReactNode }>` — draws ceiling, back wall, floor and renders each slot in place. The wall slot renders only if `'wall'` is in `stations`, the desk only if `'desk'` is.
-  - `AnswerPad: React.FC<{ letter: string; text: string; state: PadState; disabled: boolean; onPick: () => void }>` — a `<button>`, 44 px minimum height, shows ✓ for right and ✗ for wrong (not colour alone), `aria-label` includes the state for right and wrong.
+  - `RoomStage: React.FC<{ stations: Station[]; wall?: React.ReactNode; desk?: React.ReactNode; pads: React.ReactNode; guide?: React.ReactNode; children?: React.ReactNode }>`: draws ceiling, back wall, floor and renders each slot in place. The wall slot renders only if `'wall'` is in `stations`, the desk only if `'desk'` is.
+  - `AnswerPad: React.FC<{ letter: string; text: string; state: PadState; disabled: boolean; onPick: () => void }>`: a `<button>`, 44 px minimum height, shows ✓ for right and ✗ for wrong (not colour alone), `aria-label` includes the state for right and wrong.
   - `QuestionCard` gains `layout?: 'card' | 'room'`, default `'card'`.
 
 - [ ] **Step 1: Add `.room`, `.room-ceiling`, `.room-wall`, `.room-floor`, `.room-desk`, `.room-pads`, `.pad`, `.pad-selected`, `.pad-right`, `.pad-wrong`, `.pad-dim` to `index.css`.** Wall: `navy` panel with a thin `violet` rim and soft `lavender` inner glow. Floor: `surface`-to-`deep` gradient with the `violet` 16% tile grid, tilted with `transform: perspective(900px) rotateX(55deg)`. Pads: floor tiles, `cyan` border when selected, `success` fill glow on right, `error` on wrong, `opacity: 0.5` when dim. Right pad plays the existing `stamp-in` keyframe on its ✓.
@@ -104,7 +104,7 @@
 - Modify: `index.css`
 
 **Interfaces:**
-- Produces: `DanaBeacon: React.FC<{ speaking?: boolean }>` — a small glowing ring in `cyan`, 40 px, with the label "Dana", reusing the arrival scene's hologram look. `aria-hidden` on the ring, the label is text.
+- Produces: `DanaBeacon: React.FC<{ speaking?: boolean }>`: a small glowing ring in `cyan`, 40 px, with the label "Dana", reusing the arrival scene's hologram look. `aria-hidden` on the ring, the label is text.
 
 - [ ] **Step 1: Implement `DanaBeacon`** as SVG with `cyan` and `lavender` only. `speaking` adds the existing `holo-pulse` animation (already stopped by reduced motion).
 - [ ] **Step 2: In the room layout, move the feedback block** (`decision.line`, the fragile note, the sure-wrong note, Chispa `replies`) into a speech bubble next to `DanaBeacon`, passed through `RoomStage`'s `guide` slot. Keep `role="status"` and the success/error tints so contrast is unchanged. Hints also appear in the bubble as "Hint 1", "Hint 2".

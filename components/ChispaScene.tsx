@@ -70,7 +70,7 @@ const ChispaScene: React.FC<ChispaSceneProps> = ({ model: startModel, onAnswer, 
           </div>
         </div>
       ) : (
-        <div className="absolute inset-0 z-10 overflow-y-auto overflow-x-hidden px-4 pt-16 pb-4 flex">
+        <div data-scroll-layer className="absolute inset-0 z-10 overflow-y-auto overflow-x-hidden px-4 pt-16 pb-4 flex">
           <div className="m-auto w-full min-w-0">
             {phase === 'g1' && <PromptBuilder config={G1} onDone={handleG1} />}
             {phase === 'g2' && <QuestionCard key={g2.id} question={g2} model={model} onDone={handleQuestion(g2, 'g3')} />}

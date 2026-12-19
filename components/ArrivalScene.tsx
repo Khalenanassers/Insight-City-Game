@@ -101,7 +101,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
         <div className="flex-grow flex items-center justify-center">
             {stage === TutorialStage.QUESTION && (
               // Own scroll layer: the card with hints and feedback is taller than a phone screen.
-              <div className="absolute inset-0 overflow-y-auto overflow-x-hidden px-4 pt-16 pb-4 flex">
+              <div data-scroll-layer className="absolute inset-0 overflow-y-auto overflow-x-hidden px-4 pt-16 pb-4 flex">
                 <div className="m-auto w-full">{renderContent()}</div>
               </div>
             )}

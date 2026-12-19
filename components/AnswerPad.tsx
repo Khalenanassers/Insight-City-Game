@@ -19,8 +19,8 @@ const AnswerPad: React.FC<AnswerPadProps> = ({ letter, text, state, disabled, on
     className={`pad pad-${state}`}
   >
     <span className="font-bold mr-2 text-cyan">{letter})</span>{text}
-    {state === 'right' && <span className="ml-2 text-success inline-block stamp-in" aria-label="correct">✓</span>}
-    {state === 'wrong' && <span className="ml-2 text-error" aria-label="your answer, not correct">✗</span>}
+    {state === 'right' && <><span className="ml-2 text-success inline-block stamp-in" aria-hidden="true">✓</span><span className="sr-only"> correct</span></>}
+    {state === 'wrong' && <><span className="ml-2 text-error" aria-hidden="true">✗</span><span className="sr-only"> your answer, not correct</span></>}
   </button>
 );
 

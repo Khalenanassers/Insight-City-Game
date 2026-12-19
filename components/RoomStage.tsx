@@ -9,17 +9,18 @@ interface RoomStageProps {
   pads: React.ReactNode; // the answers
   guide?: React.ReactNode; // Dana's line
   children?: React.ReactNode; // hints and Continue
+  padsLabel?: string; // accessible name of the pads group
   enlargeable?: boolean; // the wall can be enlarged to read a chart (focus mode)
 }
 
 // A question drawn as a small room. The back wall holds the question and its wall screen, the floor holds
 // the desk, the answer pads and Dana. Wall and floor bleed to the screen edges (see .room-back in index.css),
 // so the scene that hosts this needs overflow-x hidden.
-const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads, guide, children, enlargeable = false }) => {
+const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads, guide, children, enlargeable = false, padsLabel = 'Answers' }) => {
   const [focused, setFocused] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   // A new question starts at the top of the scrolling layer that hosts the room.
-  useEffect(() => { root.current?.closest('.overflow-y-auto')?.scrollTo({ top: 0 }); }, []);
+  useEffect(() => { root.current?.closest('[data-scroll-layer]')?.scrollTo({ top: 0 }); }, []);
   // Escape leaves wall focus. It runs in the capture phase on window and stops there, so App's
   // Escape (same as the Back button) does not also fire. The floor is inert only while focused: no keyboard trap.
   useEffect(() => {
@@ -55,7 +56,7 @@ const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads,
     <div className="room-front" inert={focused}>
       <div className="w-full max-w-3xl mx-auto space-y-4 pt-6">
         {stations.includes('desk') && desk && <section className="room-desk" aria-label="Desk">{desk}</section>}
-        <section className="room-pads" aria-label="Answer pads">{pads}</section>
+        <div className="room-pads" role="group" aria-label={padsLabel}>{pads}</div>
         {guide}
         {children}
       </div>

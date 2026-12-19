@@ -182,20 +182,16 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
     </div>
   );
 
-  const padsEl = (
-    <div className="room-pads-grid" role="group" aria-label="Answers" style={{ display: 'contents' }}>
-      {shown.map((option, i) => (
-        <AnswerPad
-          key={option.id}
-          letter={LETTERS[i]}
-          text={option.text}
-          state={padState(option.id, { answered, picked, selected, correct: question.correct })}
-          disabled={!canAnswer}
-          onPick={() => handlePick(option.id)}
-        />
-      ))}
-    </div>
-  );
+  const padsEl = shown.map((option, i) => (
+    <AnswerPad
+      key={option.id}
+      letter={LETTERS[i]}
+      text={option.text}
+      state={padState(option.id, { answered, picked, selected, correct: question.correct })}
+      disabled={!canAnswer}
+      onPick={() => handlePick(option.id)}
+    />
+  ));
 
   const loanEl = isLoan && !answered && selectedMeta && (
     <div className="mt-4">
@@ -253,7 +249,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
   );
 
   // Dana speaks from the floor: hints before answering, the explanation after.
-  const danaSays = (!answered && hintsEl) || decisionEl;
+  const danaSays = (hintsEl || decisionEl) && <>{hintsEl}{decisionEl}</>;
   return (
     <RoomStage
       stations={stationsFor(question)}
