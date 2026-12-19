@@ -4,6 +4,7 @@ import LoanPanel from './LoanPanel';
 import ChispaIcon from './ChispaIcon';
 import RoomStage from './RoomStage';
 import AnswerPad from './AnswerPad';
+import DanaBeacon from './DanaBeacon';
 import { padState, stationsFor } from '../engine/room';
 import type { Confidence, OptionId, Question } from '../content/types';
 import { decide } from '../engine/dana';
@@ -291,6 +292,8 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
   );
 
   if (layout === 'room') {
+    // Dana speaks from the floor: hints before answering, the explanation after.
+    const danaSays = (!answered && hintsEl) || decisionEl;
     return (
       <RoomStage
         stations={stationsFor(question)}
@@ -299,9 +302,16 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
         wall={<>{quoteEl}{chartEl}{axisBtnEl}{tableEl}{probeEl}</>}
         desk={loanEl || <p className="text-ink/80">Pick an option to preview what it would cost.</p>}
         pads={<>{!answered && askConfidence && <div className="md:col-span-2">{confidenceEl}</div>}{padsEl}</>}
-        guide={<>{decisionEl}{repliesEl}</>}
+        guide={<>
+          {danaSays && (
+            <div className="flex items-start gap-3">
+              <DanaBeacon speaking />
+              <div className="flex-1 min-w-0">{danaSays}</div>
+            </div>
+          )}
+          {repliesEl}
+        </>}
       >
-        {hintsEl}
         {hintBtnEl}
         {continueEl}
       </RoomStage>
