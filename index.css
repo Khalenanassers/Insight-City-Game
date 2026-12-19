@@ -116,6 +116,8 @@
 
 /* Pause motion button (App.tsx): auto moving content over 5 s needs a way to stop it (WCAG 2.2.2) */
 [data-still] *, [data-still] *::before, [data-still] *::after { animation-play-state: paused !important; }
+/* Entrance animations start hidden, so a paused one would stay invisible: jump to the end state instead */
+[data-still] .room-enter, [data-still] .animate-fade-in { animation: none !important; opacity: 1; transform: none; }
 
 /* Reduced motion, tiered. Looping decoration stops on its first frame. Fades, colour changes and focus rings stay. */
 @media (prefers-reduced-motion: reduce) {

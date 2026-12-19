@@ -20,12 +20,17 @@ const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads,
   const root = useRef<HTMLDivElement>(null);
   // A new question starts at the top of the scrolling layer that hosts the room.
   useEffect(() => { root.current?.closest('.overflow-y-auto')?.scrollTo({ top: 0 }); }, []);
-  // Escape leaves wall focus. No keyboard trap: the floor is also inert only while focused.
+  // Escape leaves wall focus. It runs in the capture phase on window and stops there, so App's
+  // Escape (same as the Back button) does not also fire. The floor is inert only while focused: no keyboard trap.
   useEffect(() => {
     if (!focused) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setFocused(false); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      setFocused(false);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
   }, [focused]);
 
   return (
