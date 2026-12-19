@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import DialogueBox from './DialogueBox';
 import FinanceBackdrop from './FinanceBackdrop';
-import AuroraBackdrop from './AuroraBackdrop';
 import PromptBuilder from './PromptBuilder';
 import type { BuilderResult } from './PromptBuilder';
 import QuestionCard from './QuestionCard';
@@ -60,7 +59,7 @@ const ChispaScene: React.FC<ChispaSceneProps> = ({ model: startModel, onAnswer, 
   return (
     <div className="bg-city relative w-full h-screen overflow-hidden animate-fade-in">
       <h1 className="sr-only">Mira's assistant, Chispa</h1>
-      {talking ? <FinanceBackdrop chispa /> : <AuroraBackdrop />}
+      {talking ? <FinanceBackdrop chispa /> : null /* question rooms draw their own walls and floor */}
       {talking ? (
         <div className="relative z-10 flex flex-col h-full max-w-4xl mx-auto p-4">
           <div className="flex-grow" />

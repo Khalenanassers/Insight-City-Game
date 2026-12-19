@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import ChispaIcon from './ChispaIcon';
+import RoomStage from './RoomStage';
 import { BUILDER, KIND_LABEL, SALES_TABLE } from '../content/genai';
 import type { BuilderConfig, ChipId } from '../content/genai';
 import { assemblePrompt, scoreTier, whatChanged } from '../engine/genai';
@@ -37,10 +38,14 @@ const PromptBuilder: React.FC<{ config: BuilderConfig; onDone: (r: BuilderResult
   const send = () => canSend && setSends(s => [...s, { on, tier: scoreTier(on) }]);
 
   return (
-    <div className="bg-surface/95 border border-violet/30 p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-2xl mx-auto animate-fade-in text-ink text-left">
+    <RoomStage
+      stations={['wall', 'pads']}
+      sign={<>
       <h2 className="font-display text-xl md:text-2xl font-bold text-lavender mb-1">{BUILDER.prompt}</h2>
       <p className="text-base text-ink/85 mb-4 max-w-prose">{config.story}</p>
 
+      </>}
+      wall={
       <div className="mb-4 overflow-x-auto">
       <table className="w-full table-fixed text-sm border-collapse">
         <caption className="text-left text-ink/70 pb-1">Sales, thousand credits. Chispa cannot see this unless you send it.</caption>
@@ -56,13 +61,8 @@ const PromptBuilder: React.FC<{ config: BuilderConfig; onDone: (r: BuilderResult
         </tbody>
       </table>
       </div>
-
-      {hints > 0 && (
-        <ul className="mb-3 space-y-1 text-base bg-deep/60 border border-cyan/40 rounded-lg p-3" aria-label="Hints">
-          {config.hints.slice(0, hints).map((h, i) => <li key={i}><span className="text-cyan font-bold">Hint {i + 1}:</span> {h}</li>)}
-        </ul>
-      )}
-
+      }
+      pads={<div className="md:col-span-2">
       {sends.length === 0 && (
         <div className="mb-4">
           <p id="g1-confidence" className="font-semibold mb-2">How sure are you that your prompt will work well?</p>
@@ -122,6 +122,13 @@ const PromptBuilder: React.FC<{ config: BuilderConfig; onDone: (r: BuilderResult
         </button>
       )}
       {!confidence && sends.length === 0 && <p className="text-sm text-ink/70 mt-2">Pick how sure you are, then send.</p>}
+      </div>}
+      guide={<>
+      {hints > 0 && (
+        <ul className="mb-3 space-y-1 text-base bg-deep/60 border border-cyan/40 rounded-lg p-3" aria-label="Hints">
+          {config.hints.slice(0, hints).map((h, i) => <li key={i}><span className="text-cyan font-bold">Hint {i + 1}:</span> {h}</li>)}
+        </ul>
+      )}
 
       {last && (
         <div role="status" className="mt-4 animate-fade-in">
@@ -139,7 +146,8 @@ const PromptBuilder: React.FC<{ config: BuilderConfig; onDone: (r: BuilderResult
           {!finished && <p className="mt-3 text-sm">Change the chips and send again. You have {MAX_SENDS - sends.length} send left.</p>}
         </div>
       )}
-
+      </>}
+    >
       {!finished && hints < 2 && (
         <button
           type="button"
@@ -160,7 +168,7 @@ const PromptBuilder: React.FC<{ config: BuilderConfig; onDone: (r: BuilderResult
           Continue
         </button>
       )}
-    </div>
+    </RoomStage>
   );
 };
 

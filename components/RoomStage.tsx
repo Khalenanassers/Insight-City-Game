@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { Station } from '../engine/room';
 
 interface RoomStageProps {
@@ -17,6 +17,9 @@ interface RoomStageProps {
 // so the scene that hosts this needs overflow-x hidden.
 const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads, guide, children, enlargeable = false }) => {
   const [focused, setFocused] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  // A new question starts at the top of the scrolling layer that hosts the room.
+  useEffect(() => { root.current?.closest('.overflow-y-auto')?.scrollTo({ top: 0 }); }, []);
   // Escape leaves wall focus. No keyboard trap: the floor is also inert only while focused.
   useEffect(() => {
     if (!focused) return;
@@ -26,7 +29,7 @@ const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads,
   }, [focused]);
 
   return (
-  <div className={`w-full text-left text-ink room-enter ${focused ? 'room-focus' : ''}`}>
+  <div ref={root} className={`w-full min-h-[calc(100svh-5rem)] flex flex-col text-left text-ink room-enter ${focused ? 'room-focus' : ''}`}>
     <div className="room-back">
       <div className="w-full max-w-3xl mx-auto space-y-4 pb-6">
         <div className="room-sign">{sign}</div>

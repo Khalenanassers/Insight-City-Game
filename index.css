@@ -133,12 +133,14 @@
 
 /* Question room (components/RoomStage.tsx): back wall and floor in the city palette. Both bleed to the screen edges. */
 .room-back, .room-front { position: relative; isolation: isolate; }
+/* The floor fills the rest of the screen but is clipped at its box, so it adds no empty scroll. x stays visible for the full-bleed pseudo-elements. */
+.room-front { flex: 1 1 auto; overflow-x: visible; overflow-y: clip; padding-bottom: 1rem; margin-bottom: -1rem; }
 .room-back::before, .room-front::before, .room-front::after { content: ''; position: absolute; left: 50%; z-index: -1; pointer-events: none; }
 .room-back::before { top: -100vh; bottom: 0; width: 100vw; margin-left: -50vw;
   background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), color-mix(in srgb, var(--color-violet) 22%, transparent) calc(25% - 1px) 25%),
     linear-gradient(var(--color-navy), var(--color-surface) 40%, var(--color-navy));
   border-bottom: 2px solid color-mix(in srgb, var(--color-violet) 70%, transparent); }
-.room-front::before { top: 0; bottom: -100vh; width: 100vw; margin-left: -50vw; background: linear-gradient(var(--color-navy), var(--color-deep) 60%); }
+.room-front::before { top: 0; bottom: 0; width: 100vw; margin-left: -50vw; background: linear-gradient(var(--color-navy), var(--color-deep) 60%); }
 .room-front::after { top: 0; height: 150vh; width: 200vw; margin-left: -100vw; transform-origin: top center; transform: perspective(520px) rotateX(62deg);
   background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-violet) 28%, transparent) 0 1px, transparent 1px 64px),
     repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-violet) 28%, transparent) 0 1px, transparent 1px 64px); }

@@ -56,7 +56,6 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
     return (
       <div className="bg-city relative w-full h-screen overflow-hidden animate-fade-in">
         <h1 className="sr-only">Practice prompting with Chispa</h1>
-        <AuroraBackdrop />
         <div className="absolute inset-0 z-10 overflow-y-auto overflow-x-hidden px-4 pt-16 pb-4 flex">
           <div className="m-auto w-full min-w-0">
             <PromptBuilder
@@ -87,7 +86,7 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
   return (
     <div className="bg-city relative w-full h-screen overflow-hidden animate-fade-in">
       <h1 className="sr-only">Financial District</h1>
-      {intro ? <FinanceBackdrop /> : <AuroraBackdrop />}
+      {intro ? <FinanceBackdrop /> : question ? null : <AuroraBackdrop />}
       {intro && (
         <div className="relative z-10 flex flex-col h-full max-w-4xl mx-auto p-4">
           <div className="flex-grow" />

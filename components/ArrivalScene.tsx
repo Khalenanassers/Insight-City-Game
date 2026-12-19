@@ -81,7 +81,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
 
   const renderContent = () => {
     if (stage === TutorialStage.QUESTION) {
-        return <QuestionCard key={TUTORIAL_QUESTIONS[qIndex].id} question={TUTORIAL_QUESTIONS[qIndex]} model={model} askConfidence={false} layout="room" onDone={handleQuestionDone} />;
+        return <QuestionCard key={TUTORIAL_QUESTIONS[qIndex].id} question={TUTORIAL_QUESTIONS[qIndex]} model={model} askConfidence={false} onDone={handleQuestionDone} />;
     }
     return null; // The dialogue box will handle other stages
   }

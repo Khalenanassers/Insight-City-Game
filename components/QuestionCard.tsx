@@ -21,7 +21,6 @@ interface QuestionCardProps {
   question: Question;
   model: PlayerModel;
   askConfidence?: boolean; // default true. The tutorial turns "How sure are you?" off.
-  layout?: 'card' | 'room'; // default card. Room draws the question as a small room (components/RoomStage.tsx).
   onDone: (result: QuestionResult) => void;
 }
 
@@ -42,7 +41,7 @@ const shuffle = <T,>(items: T[]): T[] => {
   return a;
 };
 
-const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfidence = true, layout = 'card', onDone }) => {
+const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfidence = true, onDone }) => {
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [hints, setHints] = useState<0 | 1 | 2>(0);
   const [probe, setProbe] = useState<string | null>(null); // bar the player tapped to read its value
@@ -86,26 +85,6 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
     if (name === correctText) return SUCCESS;
     if (name === pickedText) return ERROR;
     return BAR_DIM;
-  };
-
-  const optionClass = (id: OptionId) => {
-    if (!answered) {
-      if (id === selected) return 'bg-deep border-cyan';
-      return ready
-        ? 'bg-deep/70 border-violet hover:border-cyan hover:bg-deep'
-        : 'bg-deep/40 border-violet opacity-60';
-    }
-    if (id === question.correct) return 'bg-success/20 border-success';
-    if (id === picked) return 'bg-error/20 border-error';
-    return 'bg-deep/40 border-violet/20 opacity-60';
-  };
-
-  // Not colour alone: a mark is added after answering.
-  const mark = (id: OptionId) => {
-    if (!answered) return null;
-    if (id === question.correct) return <span className="ml-2 text-success" aria-label="correct">✓</span>;
-    if (id === picked) return <span className="ml-2 text-error" aria-label="your answer, not correct">✗</span>;
-    return null;
   };
 
   const chart = question.chart;
@@ -203,24 +182,6 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
     </div>
   );
 
-  const optionsEl = (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-3" role="group" aria-label="Answers">
-      {shown.map((option, i) => (
-        <button
-          key={option.id}
-          type="button"
-          onClick={() => handlePick(option.id)}
-          disabled={!canAnswer}
-          aria-disabled={!canAnswer}
-          className={`w-full min-h-11 p-4 rounded-lg border-2 text-ink font-semibold text-left transition-colors duration-300 disabled:cursor-not-allowed focus:outline-none focus:ring-4 focus:ring-cyan/50 ${optionClass(option.id)}`}
-        >
-          <span className="font-bold mr-2 text-cyan">{LETTERS[i]})</span> {option.text}
-          {mark(option.id)}
-        </button>
-      ))}
-    </div>
-  );
-
   const padsEl = (
     <div className="room-pads-grid" role="group" aria-label="Answers" style={{ display: 'contents' }}>
       {shown.map((option, i) => (
@@ -291,50 +252,29 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
     </button>
   );
 
-  if (layout === 'room') {
-    // Dana speaks from the floor: hints before answering, the explanation after.
-    const danaSays = (!answered && hintsEl) || decisionEl;
-    return (
-      <RoomStage
-        stations={stationsFor(question)}
-        enlargeable={!!chart}
-        sign={titleEl}
-        wall={<>{quoteEl}{chartEl}{axisBtnEl}{tableEl}{probeEl}</>}
-        desk={loanEl || <p className="text-ink/80">Pick an option to preview what it would cost.</p>}
-        pads={<>{!answered && askConfidence && <div className="md:col-span-2">{confidenceEl}</div>}{padsEl}</>}
-        guide={<>
-          {danaSays && (
-            <div className="flex items-start gap-3">
-              <DanaBeacon speaking />
-              <div className="flex-1 min-w-0">{danaSays}</div>
-            </div>
-          )}
-          {repliesEl}
-        </>}
-      >
-        {hintBtnEl}
-        {continueEl}
-      </RoomStage>
-    );
-  }
-
+  // Dana speaks from the floor: hints before answering, the explanation after.
+  const danaSays = (!answered && hintsEl) || decisionEl;
   return (
-    <div className="bg-surface/95 border border-violet/30 p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-2xl mx-auto animate-fade-in text-ink text-left">
-      {titleEl}
-      {quoteEl}
-      {chartEl}
-      {axisBtnEl}
-      {tableEl}
-      {probeEl}
-      {hintsEl}
-      {confidenceEl}
-      {optionsEl}
-      {loanEl}
+    <RoomStage
+      stations={stationsFor(question)}
+      enlargeable={!!chart}
+      sign={titleEl}
+      wall={<>{quoteEl}{chartEl}{axisBtnEl}{tableEl}{probeEl}</>}
+      desk={loanEl || (!answered && <p className="text-ink/80">Pick an option to preview what it would cost.</p>)}
+      pads={<>{!answered && askConfidence && <div className="md:col-span-2">{confidenceEl}</div>}{padsEl}</>}
+      guide={<>
+        {danaSays && (
+          <div className="flex items-start gap-3">
+            <DanaBeacon speaking />
+            <div className="flex-1 min-w-0">{danaSays}</div>
+          </div>
+        )}
+        {repliesEl}
+      </>}
+    >
       {hintBtnEl}
-      {decisionEl}
-      {repliesEl}
       {continueEl}
-    </div>
+    </RoomStage>
   );
 };
 
