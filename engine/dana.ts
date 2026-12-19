@@ -22,7 +22,7 @@ export interface PlayerModel {
 
 export interface AnswerEvent {
   optionId: OptionId;
-  confidence: Confidence;
+  confidence?: Confidence; // unset when the question does not ask "How sure are you?" (the tutorial)
   hintsUsed: 0 | 1 | 2;
 }
 
@@ -41,19 +41,19 @@ export const newModel = (): PlayerModel => ({
   calibration: { sureRight: 0, unsureRight: 0, unsureWrong: 0, sureWrong: 0 },
 });
 
-/** Tutorial placement from the first three answers. Table in the spec. */
-export const placement = (answers: { correct: boolean; confidence: Confidence }[]): Profile => {
-  const right = answers.filter(a => a.correct).length;
-  const sureWrong = answers.filter(a => !a.correct && a.confidence === 'sure').length;
-  if (right === answers.length && sureWrong === 0) return 'strong';
-  if (right <= 1 || sureWrong >= 2) return 'new';
-  return 'steady';
+/** Tutorial placement from the two answers. Per answer: 2 right with no hint, 1 right after a hint, 0 wrong. Total 4 strong, 2 to 3 steady, 0 to 1 new. Table in the spec. */
+export const placement = (answers: { correct: boolean; hintsUsed: number }[]): Profile => {
+  const points = answers.reduce((sum, a) => sum + (a.correct ? (a.hintsUsed === 0 ? 2 : 1) : 0), 0);
+  if (points === answers.length * 2) return 'strong';
+  if (points >= answers.length) return 'steady';
+  return 'new';
 };
 
 export const decide = (model: PlayerModel, event: AnswerEvent, q: Question): { model: PlayerModel; decision: Decision } => {
   const correct = event.optionId === q.correct;
+  const asked = event.confidence !== undefined;
   const sure = event.confidence === 'sure';
-  const fragile = correct && (!sure || event.hintsUsed > 0);
+  const fragile = correct && ((asked && !sure) || event.hintsUsed > 0);
 
   const prevSkill = model.skills[q.skill] ?? { attempts: 0, correct: 0, lastCorrect: false, fragile: false };
   const skills = {
@@ -71,7 +71,7 @@ export const decide = (model: PlayerModel, event: AnswerEvent, q: Question): { m
   const misconceptions = misconceptionId ? { ...model.misconceptions, [misconceptionId]: repeats + 1 } : model.misconceptions;
 
   const cell = correct ? (sure ? 'sureRight' : 'unsureRight') : sure ? 'sureWrong' : 'unsureWrong';
-  const calibration = { ...model.calibration, [cell]: model.calibration[cell] + 1 };
+  const calibration = asked ? { ...model.calibration, [cell]: model.calibration[cell] + 1 } : model.calibration;
 
   let action: Action;
   let line: string;

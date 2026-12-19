@@ -16,6 +16,7 @@ export interface QuestionResult {
 interface QuestionCardProps {
   question: Question;
   model: PlayerModel;
+  askConfidence?: boolean; // default true. The tutorial turns "How sure are you?" off.
   onDone: (result: QuestionResult) => void;
 }
 
@@ -36,7 +37,7 @@ const shuffle = <T,>(items: T[]): T[] => {
   return a;
 };
 
-const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) => {
+const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfidence = true, onDone }) => {
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [hints, setHints] = useState<0 | 1 | 2>(0);
   const [probe, setProbe] = useState<string | null>(null); // bar the player tapped to read its value
@@ -49,7 +50,8 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
   const shown = useMemo(() => shuffle(question.options), [question.id]);
 
   const answered = picked !== null;
-  const canAnswer = confidence !== null && !answered;
+  const ready = !askConfidence || confidence !== null;
+  const canAnswer = ready && !answered;
 
   const isLoan = !!question.loan;
 
@@ -61,8 +63,8 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
   };
 
   const handleAnswer = (optionId: OptionId) => {
-    if (!canAnswer || !confidence) return;
-    const event: AnswerEvent = { optionId, confidence, hintsUsed: hints };
+    if (!canAnswer) return;
+    const event: AnswerEvent = { optionId, confidence: confidence ?? undefined, hintsUsed: hints };
     const result = decide(model, event, question);
     setPicked(optionId);
     setOutcome({ ...result, event });
@@ -84,7 +86,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
   const optionClass = (id: OptionId) => {
     if (!answered) {
       if (id === selected) return 'bg-deep border-cyan';
-      return confidence
+      return ready
         ? 'bg-deep/70 border-violet hover:border-cyan hover:bg-deep'
         : 'bg-deep/40 border-violet opacity-60';
     }
@@ -171,7 +173,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
         </ul>
       )}
 
-      {!answered && (
+      {!answered && askConfidence && (
         <div className="mb-4">
           <p id="confidence-label" className="font-semibold mb-2">How sure are you?</p>
           <div role="group" aria-labelledby="confidence-label" className="grid grid-cols-3 gap-2">
@@ -214,7 +216,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
           <LoanPanel key={selected} shop={selectedMeta.shop === 'none' ? null : question.loan![selectedMeta.shop]} amount={selectedMeta.amount} />
           <button
             type="button"
-            disabled={!confidence}
+            disabled={!ready}
             onClick={() => selected && handleAnswer(selected)}
             className="w-full min-h-11 bg-cyan text-deep font-bold py-3 px-6 rounded-lg text-lg hover:bg-lavender disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-4 focus:ring-cyan/50"
           >

@@ -9,7 +9,6 @@ import CitizenCard from './CitizenCard';
 import { TUTORIAL_QUESTIONS, TUTORIAL_SKILLS } from '../content/tutorial';
 import { newModel, placement, skillSummary } from '../engine/dana';
 import type { PlayerModel, Profile } from '../engine/dana';
-import type { Confidence } from '../content/types';
 
 interface ArrivalSceneProps {
   playerName: string;
@@ -30,7 +29,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
   const [dialogueIndex, setDialogueIndex] = useState(0);
   const [qIndex, setQIndex] = useState(0);
   const [model, setModel] = useState<PlayerModel>(newModel);
-  const [results, setResults] = useState<{ correct: boolean; confidence: Confidence }[]>([]);
+  const [results, setResults] = useState<{ correct: boolean; hintsUsed: number }[]>([]);
   const [profile, setProfile] = useState<Profile>('steady');
 
   // Two clicks to reach the first question. "Skip intro" does it in one.
@@ -67,11 +66,11 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
     }
   };
 
-  // Runs the three placement questions in order. Dana's model carries over between them.
+  // Runs the two placement questions in order. Dana's model carries over between them.
   const handleQuestionDone = (r: QuestionResult) => {
     onAnswer(r.questionId, r.decision.correct);
     setModel(r.model);
-    const next = [...results, { correct: r.decision.correct, confidence: r.event.confidence }];
+    const next = [...results, { correct: r.decision.correct, hintsUsed: r.event.hintsUsed }];
     setResults(next);
     if (qIndex < TUTORIAL_QUESTIONS.length - 1) {
       setQIndex(qIndex + 1);
@@ -83,7 +82,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
 
   const renderContent = () => {
     if (stage === TutorialStage.QUESTION) {
-        return <QuestionCard key={TUTORIAL_QUESTIONS[qIndex].id} question={TUTORIAL_QUESTIONS[qIndex]} model={model} onDone={handleQuestionDone} />;
+        return <QuestionCard key={TUTORIAL_QUESTIONS[qIndex].id} question={TUTORIAL_QUESTIONS[qIndex]} model={model} askConfidence={false} onDone={handleQuestionDone} />;
     }
     return null; // The dialogue box will handle other stages
   }

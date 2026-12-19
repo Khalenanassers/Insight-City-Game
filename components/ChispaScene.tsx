@@ -24,7 +24,7 @@ const toRecord = (q: Question, r: QuestionResult): FinanceRecord => ({
   questionId: q.id,
   skill: q.skill,
   correct: r.decision.correct,
-  confidence: r.event.confidence,
+  confidence: r.event.confidence ?? 'think',
   hintsUsed: r.event.hintsUsed,
   misconception: r.decision.correct ? undefined : q.options.find(o => o.id === r.event.optionId)?.misconception,
   variant: !!q.variantOf,

@@ -1,6 +1,7 @@
 // Stage 0 questions. Source: docs/learning/00-tutorial.md
-// Misconceptions: M1 longest bar is always the answer, M2 ignore the unit or misuse the numbers,
-// M3 label order is a ranking, M4 judge by eye without the numbers.
+// Misconceptions: M1 longest bar is always the answer, M2 ignore the unit or misuse the numbers (retired q2),
+// M3 label order is a ranking, M4 judge by eye without the numbers, M5 an LLM looks answers up in a database,
+// M6 an LLM understands and checks that its answer is true, M7 a calm, sure tone means the answer is correct.
 import type { BarChartData, Question } from './types';
 
 const SIGN_BOARD: BarChartData = {
@@ -47,60 +48,36 @@ export const TUTORIAL_QUESTIONS: Question[] = [
   {
     id: 'tutorial_q2',
     stage: 0,
-    skill: 'read_value_and_unit',
-    kind: 'compare',
-    difficulty: 1,
-    story: STORY,
-    prompt: 'You have your tram pass. Now compare: how many km farther is the Market than the Park?',
-    chart: SIGN_BOARD,
-    options: [
-      { id: 'A', text: '1.2 km', misconception: 'M2' },
-      { id: 'B', text: '2.4 km', misconception: 'M4' },
-      { id: 'C', text: '3.0 km' },
-      { id: 'D', text: '4.6 km', misconception: 'M2' },
-    ],
-    correct: 'C',
-    feedback: {
-      correct: 'Market is 3.8 km and Park is 0.8 km. The gap is 3.8 minus 0.8 = 3.0 km.',
-      byOption: {
-        A: '1.2 km is the City Hall bar, not the gap. Read the Market and the Park values.',
-        B: 'Judging by eye is easy to get wrong. Use the numbers: 3.8 minus 0.8 = 3.0 km.',
-        D: '4.6 km adds the two values. "How much farther" is a difference: 3.8 minus 0.8 = 3.0 km.',
-      },
-    },
-    hints: ['Hover a bar to see its exact value.', '"Farther than" means a difference. Subtract the smaller value from the larger one.'],
-  },
-  {
-    id: 'tutorial_q3',
-    stage: 0,
-    skill: 'question_decides_answer',
+    skill: 'llm_predicts_text',
     kind: 'interpret',
     difficulty: 2,
-    story: STORY,
-    prompt: 'Now the opposite. Which stop is the farthest?',
-    chart: SIGN_BOARD,
+    story: 'The ticket screen has a chat assistant. It is an LLM, a large language model. Dana says the Lantern Museum moved last year, so this answer is out of date. All of this is invented.',
+    prompt: 'How did the assistant most likely write that answer?',
+    quote: { speaker: 'Ticket assistant', text: 'The Lantern Museum is two minutes past Park Stop. You cannot miss it.' },
     options: [
-      { id: 'A', text: 'Park', misconception: 'M1' },
-      { id: 'B', text: 'City Hall', misconception: 'M4' },
-      { id: 'C', text: 'Market' },
-      { id: 'D', text: 'North Station', misconception: 'M3' },
+      { id: 'A', text: 'It searched a city database and copied the matching entry.', misconception: 'M5' },
+      { id: 'B', text: 'It understands the city and checked the answer before writing.', misconception: 'M6' },
+      { id: 'C', text: 'Its calm, sure tone shows that the answer is correct.', misconception: 'M7' },
+      { id: 'D', text: 'It wrote the words that most often come next, based on its training text.' },
     ],
-    correct: 'C',
+    correct: 'D',
     feedback: {
-      correct: 'Market is farthest at 3.8 km. This time the longest bar is the answer, because the question asks for the farthest.',
+      correct: 'An LLM predicts likely next words from patterns in the text it learned from. It sounds sure even when the facts are wrong, so check what matters.',
       byOption: {
-        A: 'The Park is the nearest stop, not the farthest. The question changed, so the bar you want changed too.',
-        B: 'City Hall is 1.2 km, one of the shorter bars. The farthest stop has the longest bar.',
-        D: 'North Station is 2.5 km. It is first in the list, but the list order says nothing about distance. Market is 3.8 km.',
+        A: 'An LLM does not look facts up in a database. It writes words that fit the patterns it learned, so an old or wrong fact can come out.',
+        B: 'An LLM does not check that a sentence is true. It only continues text in a likely way. This answer is out of date, and it did not notice.',
+        C: 'Tone says nothing about truth. The assistant sounds just as sure when it is wrong. Here the museum moved, and the answer did not change.',
       },
     },
-    hints: ['Read the question again before you look at the bars.', 'Farthest means the biggest distance. Find the longest bar.'],
+    hints: [
+      'Think about what an LLM is built to do. It writes one word, then the next word, again and again.',
+      'It does not open a database or run a fact check. It continues text the way its training text usually continues.',
+    ],
   },
 ];
 
 // Names shown on the citizen ID card.
 export const TUTORIAL_SKILLS: { skill: string; label: string }[] = [
   { skill: 'read_bar', label: 'Read a chart' },
-  { skill: 'read_value_and_unit', label: 'Use values and units' },
-  { skill: 'question_decides_answer', label: 'Let the question decide' },
+  { skill: 'llm_predicts_text', label: 'Know how an LLM works' },
 ];

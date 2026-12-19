@@ -16,16 +16,24 @@ const q: Question = {
   feedback: { correct: 'Park is 0.8 km.', byOption: { C: 'Longest bar is not nearest.' } },
   hints: ['Look at the bar lengths.', 'Shorter means closer.'],
 };
-const t = { correct: true, confidence: 'think' as const };
-const f = { correct: false, confidence: 'think' as const };
-const sureWrong = { correct: false, confidence: 'sure' as const };
+const t = { correct: true, hintsUsed: 0 };
+const th = { correct: true, hintsUsed: 1 };
+const f = { correct: false, hintsUsed: 0 };
 
-// Placement table
-assert.equal(placement([t, t, t]), 'strong');
-assert.equal(placement([t, t, f]), 'steady');
-assert.equal(placement([t, f, f]), 'new');
-assert.equal(placement([t, sureWrong, sureWrong]), 'new');
-assert.equal(placement([t, t, sureWrong]), 'steady');
+// Placement table (two tutorial questions, no confidence step)
+assert.equal(placement([t, t]), 'strong');
+assert.equal(placement([t, th]), 'steady'); // 2 + 1
+assert.equal(placement([th, th]), 'steady'); // 1 + 1
+assert.equal(placement([t, f]), 'steady'); // 2 + 0
+assert.equal(placement([th, f]), 'new'); // 1 + 0
+assert.equal(placement([f, f]), 'new');
+
+// Tutorial answers carry no confidence: right is clean, a hint still makes it fragile, calibration untouched
+let u = decide(newModel(), { optionId: 'D', hintsUsed: 0 }, q);
+assert.equal(u.decision.fragile, false);
+assert.deepEqual(u.model.calibration, newModel().calibration);
+u = decide(newModel(), { optionId: 'D', hintsUsed: 1 }, q);
+assert.equal(u.decision.fragile, true);
 
 // Confidence matrix
 let r = decide(newModel(), { optionId: 'D', confidence: 'sure', hintsUsed: 0 }, q);

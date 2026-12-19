@@ -38,7 +38,7 @@ Stored in localStorage (`insightCityGameState` v2). v1 data (`answeredQuestions`
 interface AnswerEvent {
   questionId: string;
   optionId: 'A' | 'B' | 'C' | 'D';
-  confidence: 'guess' | 'think' | 'sure';
+  confidence?: 'guess' | 'think' | 'sure';  // absent for tutorial (stage 0) questions
   hintsUsed: 0 | 1 | 2;
 }
 
@@ -55,7 +55,7 @@ function decide(model: PlayerModel, event: AnswerEvent, bank: QuestionBank): { m
 ```
 
 ## Confidence matrix
-Before answering, the player picks: guess, think so, or sure. This is the most useful signal we have.
+In the Financial District and the Chispa stage, before answering, the player picks: guess, think so, or sure. This is the most useful signal we have. The tutorial does not ask it (2 questions, kept short), so tutorial answers add nothing to `calibration`.
 
 | | Right | Wrong |
 |---|---|---|
@@ -65,13 +65,13 @@ Before answering, the player picks: guess, think so, or sure. This is the most u
 A player who is often "sure and wrong" gets a gentle note on the result card about checking their assumptions. That is a calibration lesson, and it is a feature, not a penalty.
 
 ## Placement (the tutorial)
-Tutorial Q1 to Q3 are the placement test (`docs/learning/00-tutorial.md`).
+Tutorial Q1 and Q2 are the placement test (`docs/learning/00-tutorial.md`). The tutorial has no confidence step. Placement uses right or wrong and hints used. Points per answer: right with no hint 2, right after a hint 1, wrong 0. Add the two.
 
-| Result | Profile | Effect |
+| Total | Profile | Effect |
 |---|---|---|
-| 3 right, no "sure and wrong" | `strong` | Hints are hidden by default (shown on request). Recommended order starts with a harder stage. Dana is brief. |
-| 2 right, or 3 right with a "sure and wrong" | `steady` | Default behavior. |
-| 0 or 1 right, or any 2 "sure and wrong" | `new` | Hint offered after the first wrong answer. Dana explains more. Easier variants available. |
+| 4 (both right, no hint) | `strong` | Hints are hidden by default (shown on request). Recommended order starts with a harder stage. Dana is brief. |
+| 2 or 3 | `steady` | Default behavior. |
+| 0 or 1 | `new` | Hint offered after the first wrong answer. Dana explains more. Easier variants available. |
 
 Profile can change later: two stage answers in a row at the opposite level move it one step.
 
@@ -122,7 +122,7 @@ Only for rephrasing Dana's lines and answering "why?" free text.
 
 ## Testing
 Pure functions make this testable (needs Vitest, which is not installed yet):
-- Placement: the table above, every row.
+- Placement: all 9 combinations of two answers (right clean, right with hint, wrong) map to the profile in the table above.
 - Confidence matrix: all four cells produce the expected action.
 - Hint use turns a correct answer into `fragile`.
 - A repeated misconception changes Dana's line.
@@ -131,13 +131,13 @@ Pure functions make this testable (needs Vitest, which is not installed yet):
 
 ## Build plan
 1. Types and the pure `decide` function, plus tests.
-2. Generalize `TutorialQuestion` into a `Question` component with the confidence step and hint buttons.
+2. Generalize `TutorialQuestion` into a `Question` component with hint buttons, and the confidence step for stages 1 and up (off for stage 0).
 3. Replace scripted Dana in `ArrivalScene` with placement and the reaction lines.
 4. Result card.
 5. Reuse the same agent in the Financial District scene.
 
 ## Open questions
-- Is the confidence step too much friction for a 90 second tutorial? Option: only ask it from Q2 on.
+- Resolved: the confidence step is removed from the tutorial. Stages 1 and up keep it.
 - Should `strong` players skip Financial Q1 entirely?
 - How many variants per skill can we write before the demo? Minimum: 2 for `truncated_axis` and `change_vs_noise`.
 - Where do hints get written? Proposal: in the question bank, 2 per question, reviewed like the distractors.
