@@ -39,8 +39,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onBegin, returningName, onCon
           A Data &amp; AI Literacy Journey
         </h2>
         <p className="text-base md:text-lg text-ink/90 mb-5 md:mb-7 max-w-prose mx-auto">
-          Every screen shows a different number. Every headline disagrees. AI answers anything and always
-          sounds sure. Learn to read the data, question the chart, and check the answer.
+          Today, we have an overload of information, and now AI can confidently give a wrong answer.
+          So, learn and understand the world around you better.
         </p>
         <button
           onClick={begin}

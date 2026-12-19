@@ -38,9 +38,9 @@ const BUILDINGS: Building[] = (() => {
 })();
 
 const LABELS = ['+3.3%', 'p < 0.05', 'NaN', 'n = 1,204', 'r = 0.82'];
-// Pinned to tall towers a phone crop still shows, with room above and nothing in front to hide them.
+// Pinned to tall towers a phone crop still shows, with room above and nothing in front to hide them. Each carries a rooftop message board.
 const PINNED = BUILDINGS
-  .filter(b => b.h >= 80 && Math.abs(OX + project(b.x, b.y)[0] - 500) < 260 && OY + project(b.x, b.y, b.h)[1] - 26 > 60)
+  .filter(b => b.h >= 80 && Math.abs(OX + project(b.x, b.y)[0] - 500) < 260 && OY + project(b.x, b.y, b.h)[1] - 50 > 60)
   .slice(-LABELS.length);
 
 const STARS = Array.from({ length: 36 }, (_, i) => ({
@@ -120,15 +120,20 @@ const CityBackdrop: React.FC<CityBackdropProps> = ({ dim = false, lit = false, t
       {BUILDINGS.map((b, i) => <IsoBlock key={i} {...b} roof />)}
     </g>
 
+    {/* Rooftop message boards: a framed screen on two posts, standing on the roof, with the label glowing inside. */}
     {PINNED.map((b, i) => {
       const [px, py] = project(b.x + b.w / 2, b.y + b.d / 2, b.h);
       const x = OX + px;
-      const y = OY + py - 26;
+      const roof = OY + py;
       const c = ACCENTS[i % ACCENTS.length];
+      const top = roof - 50; // top edge of the screen
       return (
-        <g key={i} className="holo-pulse" style={{ animationDelay: `${i * 0.7}s` }}>
-          <line x1={x} y1={y + 4} x2={x} y2={y + 22} stroke={c} strokeOpacity={0.7} />
-          <text x={x} y={y} textAnchor="middle" fill={c} fontSize={18} fontFamily="ui-monospace, Menlo, Consolas, monospace" fontWeight={700}>{LABELS[i]}</text>
+        <g key={i}>
+          <line x1={x - 30} y1={roof - 14} x2={x - 30} y2={roof + 2} stroke="#1B2360" strokeWidth={3} />
+          <line x1={x + 30} y1={roof - 14} x2={x + 30} y2={roof + 2} stroke="#1B2360" strokeWidth={3} />
+          <rect x={x - 54} y={top} width={108} height={36} rx={4} fill="#0B1030" stroke={c} strokeWidth={2} />
+          <rect x={x - 54} y={top} width={108} height={36} rx={4} fill={c} opacity={0.1} />
+          <text x={x} y={top + 24} textAnchor="middle" fill={c} fontSize={16} fontFamily="ui-monospace, Menlo, Consolas, monospace" fontWeight={700} className="holo-pulse" style={{ animationDelay: `${i * 0.7}s` }}>{LABELS[i]}</text>
         </g>
       );
     })}
