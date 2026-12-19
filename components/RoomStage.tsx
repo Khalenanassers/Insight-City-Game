@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Station } from '../engine/room';
 
 interface RoomStageProps {
@@ -9,20 +9,42 @@ interface RoomStageProps {
   pads: React.ReactNode; // the answers
   guide?: React.ReactNode; // Dana's line
   children?: React.ReactNode; // hints and Continue
+  enlargeable?: boolean; // the wall can be enlarged to read a chart (focus mode)
 }
 
 // A question drawn as a small room. The back wall holds the question and its wall screen, the floor holds
 // the desk, the answer pads and Dana. Wall and floor bleed to the screen edges (see .room-back in index.css),
 // so the scene that hosts this needs overflow-x hidden.
-const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads, guide, children }) => (
-  <div className="w-full text-left text-ink animate-fade-in">
+const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads, guide, children, enlargeable = false }) => {
+  const [focused, setFocused] = useState(false);
+  // Escape leaves wall focus. No keyboard trap: the floor is also inert only while focused.
+  useEffect(() => {
+    if (!focused) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setFocused(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [focused]);
+
+  return (
+  <div className={`w-full text-left text-ink room-enter ${focused ? 'room-focus' : ''}`}>
     <div className="room-back">
       <div className="w-full max-w-3xl mx-auto space-y-4 pb-6">
         <div className="room-sign">{sign}</div>
-        {stations.includes('wall') && wall && <section className="room-screen" aria-label="Wall screen">{wall}</section>}
+        {stations.includes('wall') && wall && (
+          <section className="room-screen" aria-label="Wall screen">
+            {enlargeable && (
+              <div className="flex justify-end mb-2">
+                <button type="button" aria-pressed={focused} onClick={() => setFocused(f => !f)} className="room-zoom">
+                  {focused ? 'Back to room' : 'Enlarge chart'}
+                </button>
+              </div>
+            )}
+            {wall}
+          </section>
+        )}
       </div>
     </div>
-    <div className="room-front">
+    <div className="room-front" inert={focused}>
       <div className="w-full max-w-3xl mx-auto space-y-4 pt-6">
         {stations.includes('desk') && desk && <section className="room-desk" aria-label="Desk">{desk}</section>}
         <section className="room-pads" aria-label="Answer pads">{pads}</section>
@@ -31,6 +53,7 @@ const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads,
       </div>
     </div>
   </div>
-);
+  );
+};
 
 export default RoomStage;

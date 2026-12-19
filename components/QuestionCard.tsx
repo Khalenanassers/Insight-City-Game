@@ -294,6 +294,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
     return (
       <RoomStage
         stations={stationsFor(question)}
+        enlargeable={!!chart}
         sign={titleEl}
         wall={<>{quoteEl}{chartEl}{axisBtnEl}{tableEl}{probeEl}</>}
         desk={loanEl || <p className="text-ink/80">Pick an option to preview what it would cost.</p>}
