@@ -1,6 +1,6 @@
 // Self-check for Dana. Run: node --experimental-strip-types engine/dana.check.ts
 import assert from 'node:assert/strict';
-import { decide, newModel, placement, skillSummary } from './dana.ts';
+import { decide, newModel, skillSummary } from './dana.ts';
 import type { Question } from '../content/types.ts';
 
 const q: Question = {
@@ -16,26 +16,6 @@ const q: Question = {
   feedback: { correct: 'Park is 0.8 km.', byOption: { C: 'Longest bar is not nearest.' } },
   hints: ['Look at the bar lengths.', 'Shorter means closer.'],
 };
-const t = { correct: true, hintsUsed: 0 };
-const th = { correct: true, hintsUsed: 1 };
-const f = { correct: false, hintsUsed: 0 };
-
-// Placement table (two tutorial questions, no confidence step)
-assert.equal(placement([t, t]), 'strong');
-assert.equal(placement([t, th]), 'steady'); // 2 + 1
-assert.equal(placement([th, th]), 'steady'); // 1 + 1
-assert.equal(placement([t, f]), 'steady'); // 2 + 0
-assert.equal(placement([th, f]), 'new'); // 1 + 0
-assert.equal(placement([f, f]), 'new');
-assert.equal(placement([]), 'steady'); // no answers (skipped tutorial) is never strong
-
-// Tutorial answers carry no confidence: right is clean, a hint still makes it fragile, calibration untouched
-let u = decide(newModel(), { optionId: 'D', hintsUsed: 0 }, q);
-assert.equal(u.decision.fragile, false);
-assert.deepEqual(u.model.calibration, newModel().calibration);
-u = decide(newModel(), { optionId: 'D', hintsUsed: 1 }, q);
-assert.equal(u.decision.fragile, true);
-
 // Confidence matrix
 let r = decide(newModel(), { optionId: 'D', confidence: 'sure', hintsUsed: 0 }, q);
 assert.equal(r.decision.action, 'celebrate');

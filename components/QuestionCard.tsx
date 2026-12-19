@@ -20,7 +20,6 @@ export interface QuestionResult {
 interface QuestionCardProps {
   question: Question;
   model: PlayerModel;
-  askConfidence?: boolean; // default true. The tutorial turns "How sure are you?" off.
   onDone: (result: QuestionResult) => void;
 }
 
@@ -41,7 +40,7 @@ const shuffle = <T,>(items: T[]): T[] => {
   return a;
 };
 
-const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfidence = true, onDone }) => {
+const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) => {
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [hints, setHints] = useState<0 | 1 | 2>(0);
   const [probe, setProbe] = useState<string | null>(null); // bar the player tapped to read its value
@@ -54,7 +53,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
   const shown = useMemo(() => shuffle(question.options), [question.id]);
 
   const answered = picked !== null;
-  const ready = !askConfidence || confidence !== null;
+  const ready = confidence !== null;
   const canAnswer = ready && !answered;
 
   const isLoan = !!question.loan;
@@ -68,7 +67,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
 
   const handleAnswer = (optionId: OptionId) => {
     if (!canAnswer) return;
-    const event: AnswerEvent = { optionId, confidence: confidence ?? undefined, hintsUsed: hints };
+    const event: AnswerEvent = { optionId, confidence: confidence as Confidence, hintsUsed: hints };
     const result = decide(model, event, question);
     setPicked(optionId);
     setOutcome({ ...result, event });
@@ -160,7 +159,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
     </ul>
   );
 
-  const confidenceEl = !answered && askConfidence && (
+  const confidenceEl = !answered && (
     <div className="mb-4">
       <p id="confidence-label" className="font-semibold mb-2">How sure are you?</p>
       <div role="group" aria-labelledby="confidence-label" className="grid grid-cols-3 gap-2">
@@ -257,7 +256,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, askConfide
       sign={titleEl}
       wall={<>{quoteEl}{chartEl}{axisBtnEl}{tableEl}{probeEl}</>}
       desk={loanEl || (!answered && <p className="text-ink/80">Pick an option to preview what it would cost.</p>)}
-      pads={<>{!answered && askConfidence && <div className="md:col-span-2">{confidenceEl}</div>}{padsEl}</>}
+      pads={<>{!answered && <div className="md:col-span-2">{confidenceEl}</div>}{padsEl}</>}
       guide={<>
         {danaSays && (
           <div className="flex items-start gap-3">

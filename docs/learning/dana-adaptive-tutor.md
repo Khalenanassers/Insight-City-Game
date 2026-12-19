@@ -26,7 +26,7 @@ interface SkillState {
 interface PlayerModel {
   skills: Record<string, SkillState>;        // key = skill id from the question bank
   misconceptions: Record<string, number>;    // key = misconception id, value = times chosen
-  profile: 'new' | 'steady' | 'strong';      // set by the tutorial placement
+  profile: 'new' | 'steady' | 'strong';      // starts as 'steady', moves from stage answers
   hintsUsed: number;
   calibration: { sureRight: number; unsureRight: number; unsureWrong: number; sureWrong: number };
 }
@@ -64,16 +64,8 @@ In the Financial District and the Chispa stage, before answering, the player pic
 
 A player who is often "sure and wrong" gets a gentle note on the result card about checking their assumptions. That is a calibration lesson, and it is a feature, not a penalty.
 
-## Placement (the tutorial)
-Tutorial Q1 and Q2 are the placement test (`docs/learning/00-tutorial.md`). The tutorial has no confidence step. Placement uses right or wrong and hints used. Points per answer: right with no hint 2, right after a hint 1, wrong 0. Add the two.
-
-| Total | Profile | Effect |
-|---|---|---|
-| 4 (both right, no hint) | `strong` | Hints are hidden by default (shown on request). Recommended order starts with a harder stage. Dana is brief. |
-| 2 or 3 | `steady` | Default behavior. |
-| 0 or 1 | `new` | Hint offered after the first wrong answer. Dana explains more. Easier variants available. |
-
-Profile can change later: two stage answers in a row at the opposite level move it one step.
+## Placement (retired)
+There is no placement quiz. The introduction (`docs/learning/00-tutorial.md`) has no questions, so every player starts as `steady`. Profile can still change later: two stage answers in a row at the opposite level move it one step. Effects of each profile: `strong` hides hints by default, `steady` is the default, `new` offers a hint after the first wrong answer and explains more.
 
 ## Hint ladder
 Each question has two hints in its data (see `question-schema.md`).
@@ -122,7 +114,6 @@ Only for rephrasing Dana's lines and answering "why?" free text.
 
 ## Testing
 Pure functions make this testable (needs Vitest, which is not installed yet):
-- Placement: all 9 combinations of two answers (right clean, right with hint, wrong) map to the profile in the table above.
 - Confidence matrix: all four cells produce the expected action.
 - Hint use turns a correct answer into `fragile`.
 - A repeated misconception changes Dana's line.
@@ -131,8 +122,8 @@ Pure functions make this testable (needs Vitest, which is not installed yet):
 
 ## Build plan
 1. Types and the pure `decide` function, plus tests.
-2. Generalize `TutorialQuestion` into a `Question` component with hint buttons, and the confidence step for stages 1 and up (off for stage 0).
-3. Replace scripted Dana in `ArrivalScene` with placement and the reaction lines.
+2. Generalize `TutorialQuestion` into a `Question` component with hint buttons and the confidence step.
+3. Dana's introduction lines in `ArrivalScene` (no placement).
 4. Result card.
 5. Reuse the same agent in the Financial District scene.
 

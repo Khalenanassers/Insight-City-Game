@@ -1,122 +1,62 @@
-
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import DialogueBox from './DialogueBox';
 import ArrivalBackdrop from './ArrivalBackdrop';
-import QuestionCard from './QuestionCard';
-import type { QuestionResult } from './QuestionCard';
 import CitizenCard from './CitizenCard';
-import { TUTORIAL_QUESTIONS, TUTORIAL_SKILLS } from '../content/tutorial';
-import { newModel, placement, skillSummary } from '../engine/dana';
+import { newModel } from '../engine/dana';
 import type { PlayerModel, Profile } from '../engine/dana';
 
 interface ArrivalSceneProps {
   playerName: string;
   onComplete: (model: PlayerModel, profile: Profile) => void;
-  onAnswer: (questionId: string, correct: boolean) => void;
 }
 
 enum TutorialStage {
   ARRIVAL,
   DANA_INTRO,
-  QUESTION,
-  POST_QUESTION,
   TRANSITION,
 }
 
-const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onAnswer }) => {
+const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete }) => {
   const [stage, setStage] = useState(TutorialStage.ARRIVAL);
   const [dialogueIndex, setDialogueIndex] = useState(0);
-  const [qIndex, setQIndex] = useState(0);
-  const [model, setModel] = useState<PlayerModel>(newModel);
-  const [results, setResults] = useState<{ correct: boolean; hintsUsed: number }[]>([]);
-  const [profile, setProfile] = useState<Profile>('steady');
 
-  // Two clicks to reach the first question. "Skip intro" does it in one.
+  // A short introduction to data and AI literacy, one line per click. "Skip intro" goes straight to the card.
   const danaDialogue = [
-    `Welcome to Insight City, ${playerName}! I'm Dana. Everything here runs on data. Let me show you the basics: read this sign board.`,
+    `Welcome, ${playerName}. Take a breath. Everything here runs on data, and that's all right. We'll go one gentle step at a time.`,
+    "Data literacy is small habits that amount to great things. Read the chart. Ask questions and challenge. Understand the math (horrible... I know, sorry).",
+    "AI literacy is for the present and the future. A chatbot writes the words that fit best. It can sound sure and still be wrong. It's an incredible tool in the right hands.",
+    "Six districts wait for you. If you slip, that's a happy little accident. We'll fix it together.",
   ];
 
-  const profileLine: Record<Profile, string> = {
-    new: "You took your time, and that is the right way to start. I will go step by step with you.",
-    steady: "Good work. You read the board well.",
-    strong: "Sharp. You read that board like a local.",
-  };
-  const postQuestionDialogue = [
-    `${profileLine[profile]} The city has six districts, each with its own challenges. Complete them all to earn your citizenship level.`,
-  ];
-
-  const skipIntro = () => setStage(TutorialStage.QUESTION);
+  const skipIntro = () => setStage(TutorialStage.TRANSITION);
 
   const handleNext = () => {
-    switch (stage) {
-      case TutorialStage.ARRIVAL:
-        setStage(TutorialStage.DANA_INTRO);
-        break;
-      case TutorialStage.DANA_INTRO:
-        if (dialogueIndex < danaDialogue.length - 1) {
-          setDialogueIndex(prev => prev + 1);
-        } else {
-          setStage(TutorialStage.QUESTION);
-        }
-        break;
-      case TutorialStage.POST_QUESTION:
-        setStage(TutorialStage.TRANSITION);
-        break;
+    if (stage === TutorialStage.ARRIVAL) {
+      setStage(TutorialStage.DANA_INTRO);
+    } else if (stage === TutorialStage.DANA_INTRO) {
+      if (dialogueIndex < danaDialogue.length - 1) setDialogueIndex(prev => prev + 1);
+      else setStage(TutorialStage.TRANSITION);
     }
   };
-
-  // Runs the two placement questions in order. Dana's model carries over between them.
-  const handleQuestionDone = (r: QuestionResult) => {
-    onAnswer(r.questionId, r.decision.correct);
-    setModel(r.model);
-    const next = [...results, { correct: r.decision.correct, hintsUsed: r.event.hintsUsed }];
-    setResults(next);
-    if (qIndex < TUTORIAL_QUESTIONS.length - 1) {
-      setQIndex(qIndex + 1);
-    } else {
-      setProfile(placement(next));
-      setStage(TutorialStage.POST_QUESTION);
-    }
-  };
-
-  const renderContent = () => {
-    if (stage === TutorialStage.QUESTION) {
-        return <QuestionCard key={TUTORIAL_QUESTIONS[qIndex].id} question={TUTORIAL_QUESTIONS[qIndex]} model={model} askConfidence={false} onDone={handleQuestionDone} />;
-    }
-    return null; // The dialogue box will handle other stages
-  }
 
   return (
     <div className="bg-city relative w-full h-screen flex flex-col items-center justify-center overflow-hidden animate-fade-in p-4">
       <h1 className="sr-only">Arrival in Insight City</h1>
-      {/* Scene Visuals: night sky, floating data, and a violet station platform with a glowing edge */}
-      {stage === TutorialStage.QUESTION ? null : (
-        <ArrivalBackdrop
-          playerName={playerName}
-          showDana={stage >= TutorialStage.DANA_INTRO}
-          lit={stage === TutorialStage.TRANSITION}
-        />
-      )}
+      {/* Scene visuals: night sky, floating data, and a violet station platform with a glowing edge */}
+      <ArrivalBackdrop
+        playerName={playerName}
+        showDana={stage >= TutorialStage.DANA_INTRO}
+        lit={stage === TutorialStage.TRANSITION}
+      />
       <div className="z-10 text-center flex flex-col h-full w-full max-w-4xl mx-auto">
-        <div className="flex-grow flex items-center justify-center">
-            {stage === TutorialStage.QUESTION && (
-              // Own scroll layer: the card with hints and feedback is taller than a phone screen.
-              <div data-scroll-layer className="absolute inset-0 overflow-y-auto overflow-x-hidden px-4 pt-16 pb-4 flex">
-                <div className="m-auto w-full">{renderContent()}</div>
-              </div>
-            )}
-        </div>
-        
+        <div className="flex-grow" />
+
         {stage === TutorialStage.TRANSITION && (
           <div className="px-4 mb-4">
-            <CitizenCard
-              name={playerName}
-              profile={profile}
-              skills={skillSummary(model, TUTORIAL_SKILLS.map(t => t.skill)).map((r, i) => ({ label: TUTORIAL_SKILLS[i].label, level: r.level }))}
-            />
+            <CitizenCard name={playerName} profile="steady" skills={[]} />
           </div>
         )}
-        {(stage === TutorialStage.ARRIVAL || stage === TutorialStage.DANA_INTRO) && (
+        {stage !== TutorialStage.TRANSITION && (
           <button
             type="button"
             onClick={skipIntro}
@@ -126,34 +66,23 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
           </button>
         )}
         <div className={`w-full flex-shrink-0 mb-4 ${stage === TutorialStage.ARRIVAL ? 'arrival-dialogue' : 'animate-slide-in-up'}`}>
-        {stage === TutorialStage.ARRIVAL &&
+          {stage === TutorialStage.ARRIVAL && (
             <DialogueBox
-                text="You step off the train and look around. Everything is... numbers. Charts. Dashboards. A friendly local notices your confusion and approaches."
-                onNext={handleNext}
+              text="You step off the train and look around. Everything is... numbers. Charts. Dashboards. A friendly local notices your confusion and approaches."
+              onNext={handleNext}
             />
-        }
-        {stage === TutorialStage.DANA_INTRO &&
-             <DialogueBox
-                speaker="Dana"
-                text={danaDialogue[dialogueIndex]}
-                onNext={handleNext}
-            />
-        }
-        {stage === TutorialStage.POST_QUESTION &&
-             <DialogueBox
-                speaker="Dana"
-                text={postQuestionDialogue[0]}
-                onNext={handleNext}
-            />
-        }
-        {stage === TutorialStage.TRANSITION &&
-             <button
-                onClick={() => onComplete(model, profile)}
-                className="w-full max-w-md mx-auto bg-cyan text-deep font-bold py-4 px-8 rounded-lg text-xl shadow-lg hover:bg-lavender focus:outline-none focus:ring-4 focus:ring-cyan/50 transform hover:scale-105 transition-all duration-300 ease-in-out"
+          )}
+          {stage === TutorialStage.DANA_INTRO && (
+            <DialogueBox speaker="Dana" text={danaDialogue[dialogueIndex]} onNext={handleNext} />
+          )}
+          {stage === TutorialStage.TRANSITION && (
+            <button
+              onClick={() => onComplete(newModel(), 'steady')}
+              className="w-full max-w-md mx-auto bg-cyan text-deep font-bold py-4 px-8 rounded-lg text-xl shadow-lg hover:bg-lavender focus:outline-none focus:ring-4 focus:ring-cyan/50 transform hover:scale-105 transition-all duration-300 ease-in-out"
             >
-                Enter Insight City
+              Enter Insight City
             </button>
-        }
+          )}
         </div>
       </div>
     </div>

@@ -36,7 +36,7 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
       questionId: q.id,
       skill: q.skill,
       correct: r.decision.correct,
-      confidence: r.event.confidence ?? 'think',
+      confidence: r.event.confidence,
       hintsUsed: r.event.hintsUsed,
       misconception: r.decision.correct ? undefined : option?.misconception,
       variant: !!q.variantOf,

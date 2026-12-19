@@ -23,6 +23,7 @@ const CitizenCard: React.FC<CitizenCardProps> = ({ name, profile, skills }) => (
     <p className="text-xs tracking-widest uppercase text-cyan font-semibold">Insight City citizen ID</p>
     <p className="font-display text-2xl font-bold text-lavender mt-1">{name}</p>
     <p className="text-ink mb-3">Level: <span className="font-semibold">{LEVEL_TEXT[profile]}</span></p>
+    {skills.length === 0 && <p className="text-ink/80">You earn your skills in the six districts.</p>}
     <ul className="space-y-2">
       {skills.map(s => (
         <li key={s.label} className="flex items-center justify-between gap-3 text-ink">
