@@ -224,8 +224,8 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
       }`}
     >
       <p>{decision.line}</p>
-      {decision.fragile && <p className="mt-1 text-sm font-normal text-ink/80">Right, but not a sure one. Dana will check this skill again later.</p>}
-      {sureWrong && <p className="mt-1 text-sm font-normal text-ink/80">You were sure, so this is the idea to watch.</p>}
+      {decision.fragile && <p className="mt-1 text-sm font-normal text-ink/80">Right, and that counts. It was not a sure one yet, so Dana will bring this skill back for another look.</p>}
+      {sureWrong && <p className="mt-1 text-sm font-normal text-ink/80">You were sure about this one, so it is the idea to keep an eye on. It happens to everyone.</p>}
     </div>
   );
 
