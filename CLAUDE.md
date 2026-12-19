@@ -75,7 +75,7 @@ Not used: the `threejs-*` skills (the map is SVG, not WebGL), `gsap-web`, `lotti
 - Open content decisions are listed in `docs/learning/01b-genai-assistant.md` (defaults assumed).
 
 ## Next steps
-Whole codebase `/code-review` pass, lazy load Recharts, then build the next district from `docs/learning/` once the demo has player feedback.
+Close-out plan for the demo: `docs/demo-plan.md`, section "Close-out plan". Short version: play the live site, whole codebase `/code-review`, lazy load Recharts, reset progress button, a feedback link, then share with real players and pick the next district.
 
 ## graphify
 

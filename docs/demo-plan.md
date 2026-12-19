@@ -65,3 +65,19 @@ GitHub Pages, workflow already in `.github/workflows/deploy.yml`. Blocker: the r
 | Introduction | done (four Dana lines, skippable, ID card) |
 | Finance scene and result card | done, browser tested at 390 wide |
 | Hosting | config ready, decision pending |
+
+## Close-out plan (2026-12-20)
+The demo is live (`main`, 2026-12-19). Goal for tomorrow: checked, safe to share, and a way to collect feedback.
+
+1. Play the live site end to end at 390 wide: introduction, city map, every Finance question including the loan desk, Chispa builder, check and plan, result card. Confirm the new wording reads right and nothing overflows.
+2. Whole codebase `/code-review` at medium effort. Fix the important findings, log the round in `docs/quality-gates.md`.
+3. Lazy load Recharts (bundle is 237 of 260 kB gzip).
+4. Test with the OS reduced motion setting on. Audit the 1024 wide layout and the name screen at tablet width.
+5. Add a reset progress button.
+6. Add a way to give feedback, for example a form link on the result card.
+7. Refresh `README.md`, which is stale.
+8. Settle or write down as deferred: `fin_q5d`, the ten Chispa content decisions, the invented 20% loan rule.
+9. Check animation speed on a real phone.
+10. Share the link with a few players, then choose the next district from what they say.
+
+Cut line: steps 1, 2, 6 and 10 close the demo. The rest can move to the next phase.
