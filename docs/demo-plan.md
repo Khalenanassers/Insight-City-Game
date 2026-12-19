@@ -78,6 +78,7 @@ The demo is live (`main`, 2026-12-19). Goal for tomorrow: checked, safe to share
 7. Refresh `README.md`, which is stale.
 8. Settle or write down as deferred: `fin_q5d`, the ten Chispa content decisions, the invented 20% loan rule.
 9. Check animation speed on a real phone.
-10. Share the link with a few players, then choose the next district from what they say.
+10. Better background for the split view: the city sits above the horizon and the floor below is empty. Design a street level or backdrop that fills the lower half (same colours and style). Affects the arrival and Finance intro scenes.
+11. Share the link with a few players, then choose the next district from what they say.
 
-Cut line: steps 1, 2, 6 and 10 close the demo. The rest can move to the next phase.
+Cut line: steps 1, 2, 6 and 11 close the demo. The rest can move to the next phase.
