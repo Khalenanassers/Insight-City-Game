@@ -58,3 +58,12 @@ Charts sit on `surface` panels. Use cyan for the focus series, lavender for cont
 
 ## Detail pass (2026-12-18)
 Reference for figures and city detail: `docs/reference/README.md` (Tobias Wandres, moodboard only). We take its outlined, flat colour people with a clear pose, small story props (drone, palms, lamps, benches, rooftop fans and tanks), tiled floors and a dot texture. We keep our palette. Figures live in `components/iso/Person.tsx`, street props in `components/iso/Street.tsx`.
+
+## Question rooms (2026-12-19)
+Questions are rooms, not cards. Same palette, no new colours.
+- Back wall: `navy` to `surface` gradient with faint `violet` panel lines. The question and the wall screen (chart, table, quote) sit on it.
+- Floor: `navy` to `deep` with a perspective grid in `violet`. The desk (loan slider) and answer pads sit on it. Pads are floor tiles with a visible edge.
+- Pad states: idle, selected (cyan edge), right (green glow and a check), wrong (red and a cross), dim. Colour is never the only signal.
+- One guide: Dana, a small cyan ring with her name. No crowd figures anywhere. Named characters only (the player, Mira, Chispa).
+- Motion: a 0.6 s push-in on entry, a 0.4 s fade when the wall is enlarged. Both become cuts under reduced motion.
+- The city, the arrival scene and the district map are not part of the rooms and do not change.

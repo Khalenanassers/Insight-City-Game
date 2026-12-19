@@ -16,12 +16,15 @@ React 19, TypeScript, Vite 6, Recharts 3, Tailwind v4 (`@tailwindcss/vite`, them
 
 ## Structure
 - `App.tsx`, `types.ts`: `GameState`, scene switch on `GameScene`, save and resume in localStorage (resumes only from the city map).
-- `components/`: one file per scene or piece. Scenes: `LandingPage` (+`MonitorWall`), `CharacterCreation`, `ArrivalScene`, `DistrictSelection`, `FinanceScene`, `ChispaScene`. Cards: `QuestionCard`, `PromptBuilder`, `FinanceResult`, `CitizenCard`. Art: `CityBackdrop` (shared skyline), `ArrivalBackdrop`, `FinanceBackdrop`, `IsoCityMap`, `iso/` helpers.
+- `components/`: one file per scene or piece. Scenes: `LandingPage` (+`MonitorWall`), `CharacterCreation`, `ArrivalScene`, `DistrictSelection`, `FinanceScene`, `ChispaScene`. Question rooms: `QuestionCard` and `PromptBuilder` render inside `RoomStage` (wall screen, desk, `AnswerPad` floor tiles, `DanaBeacon` guide). Other cards: `FinanceResult`, `CitizenCard`. Art: `CityBackdrop` (shared skyline), `ArrivalBackdrop`, `FinanceBackdrop`, `IsoCityMap`, `iso/` helpers.
 - `content/`: questions and text (`tutorial.ts`, `finance.ts`, `genai.ts`), format in `types.ts`.
-- `engine/`: pure logic, no network. `dana.ts` (adaptive tutor), `finance.ts` (loan rule, routing, skill states), `genai.ts` (prompt builder scoring). Each has a `.check.ts`.
+- `engine/`: pure logic, no network. `dana.ts` (adaptive tutor), `finance.ts` (loan rule, routing, skill states), `genai.ts` (prompt builder scoring), `room.ts` (pad states, which stations a question needs). Each has a `.check.ts`.
 - `docs/`: `art-direction.md`, `demo-plan.md`, `quality-gates.md`, `learning/` (what each stage teaches, the source of truth for content).
 - `scripts/`: `contrast.mjs`, `budget.mjs`, `ui-eval.js` (browser audit snippet).
 - `.claude/`: project settings and the `learning-designer` subagent.
+
+## Question rooms
+Every question screen is a small room drawn in SVG and CSS, not a floating card. Wall holds the chart, table or quote, the floor holds the desk (loan slider) and the answer pads, Dana speaks from a beacon. Wall and floor bleed to the screen edges, so any scene that hosts a room needs `overflow-x-hidden` on its scroll layer. Grading is unchanged: all logic stays in `QuestionCard` and `engine/`. Design and plan: `docs/superpowers/specs/2026-12-19-question-rooms-design.md`.
 
 ## The two NPCs
 - **Dana**, the tutor: rule-based, adapts to a confidence matrix, hint ladder and misconception counts. Spec: `docs/learning/dana-adaptive-tutor.md`.
