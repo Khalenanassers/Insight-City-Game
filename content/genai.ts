@@ -44,20 +44,20 @@ export const TIER_LINE: Record<Tier, string> = {
   none: 'The assistant never saw your table. It guessed, and it sounds as sure as when it knows.',
   partial: 'The assistant had your table but filled the gaps itself.',
   good: 'You gave the assistant what it needed. Its answer is better. Is it right?',
-  leading: 'You told the assistant the answer. It built a case and left the other shop out.',
+  leading: 'You told the assistant the answer, so it built a case and left the other shop out. Easy to do, and easy to fix.',
 };
 
 export const KIND_LABEL: Record<ChipKind, string> = { good: 'Helps', decoy: 'Does not help', leading: 'Pushes the answer' };
 
 export const CHISPA_INTRO = {
-  dana: 'This is the bank\'s assistant. It only knows what you send.',
+  dana: 'Meet the bank\'s assistant. It only knows what you send, so let\'s give it something good.',
   chispa: 'Hello Mira. Send me a prompt.',
 };
 
 export const BUILDER = {
   prompt: 'Build the prompt for Chispa',
-  story: 'Mira: The bank gave me an assistant. It sees only what I send. I have the sales table. Help me build the prompt. Invented data, simulated assistant.',
-  correct: 'You sent a goal, the data, limits, a format and a request to flag doubt. The answer has the peak and growth for each shop and says what it cannot know. It is still your job to check it. That is next.',
+  story: 'Mira: The bank gave me an assistant. It sees only what I send. I have the sales table. Will you help me build the prompt? Invented data, simulated assistant.',
+  correct: 'That is a strong prompt. You sent a goal, the data, limits, a format and a request to flag doubt. The answer has the peak and growth for each shop and says what it cannot know. It is still your job to check it. That is next.',
   hints: ['The assistant sees only what you put in the prompt. What does it need to know?', 'Five chips help the assistant: the goal, the data, limits, a format and a request to flag doubt. Some chips do not help. One chip pushes the answer.'] as [string, string],
 };
 
@@ -104,7 +104,7 @@ const TABLE = {
 };
 export const SALES_TABLE = TABLE;
 
-const G2_STORY = 'Dana: The assistant sounds sure. One claim in its answer is wrong. Check each claim against the table (thousand credits, invented).';
+const G2_STORY = 'Dana: The assistant sounds sure, and one claim in its answer is wrong. Let\'s check each claim against the table, one at a time (thousand credits, invented).';
 
 export const G2_QUESTIONS: Record<Tier, Question> = {
   good: {
@@ -118,11 +118,11 @@ export const G2_QUESTIONS: Record<Tier, Question> = {
     ],
     correct: 'D',
     feedback: {
-      correct: 'The cafe gained 16 credits, and 16 / 40 = 40%, not 16%. Check: 40 x 1.40 = 56. Your prompt was strong and the answer is still wrong in one place. The Check line made Chispa flag what it could not know. It did not flag its wrong number, because it does not know which of its numbers are wrong.',
+      correct: 'You found it. The cafe gained 16 credits, and 16 / 40 = 40%, not 16%. Check: 40 x 1.40 = 56. Your prompt was strong and the answer is still wrong in one place. The Check line made Chispa flag what it could not know. It did not flag its wrong number, because it does not know which of its numbers are wrong.',
       byOption: {
-        A: 'True. April has the biggest jump (41 to 55, up 14), but May is the peak: 58 against 55 and 56.',
-        B: 'True. April is 20, the top bakery month (sorted 20, 12, 9, 9, 8, 8). It is a one off, but a one off is still a real value.',
-        C: 'True. 4 / 8 = 50%. Check: 8 x 1.5 = 12. A percent is a share of the start, so it can differ from the gap of 4.',
+        A: 'That claim holds up. April has the biggest jump (41 to 55, up 14), but May is the peak: 58 against 55 and 56.',
+        B: 'That claim holds up. April is 20, the top bakery month (sorted 20, 12, 9, 9, 8, 8). It is a one off, but a one off is still a real value.',
+        C: 'That claim holds up. 4 / 8 = 50%. Check: 8 x 1.5 = 12. A percent is a share of the start, so it can differ from the gap of 4.',
       },
     },
     hints: ['Check one claim at a time against the table. Do the math yourself.', 'A percent is the gain divided by the start. Check the claim that gives a percent for the cafe.'],
@@ -138,11 +138,11 @@ export const G2_QUESTIONS: Record<Tier, Question> = {
     ],
     correct: 'C',
     feedback: {
-      correct: 'April is 20 and March is 8. 20 / 8 = 2.5, not 3. Check: 8 x 3 = 24, not 20. Chispa had your table and still rounded a ratio up. A loose paragraph hides claims, so you must check each one.',
+      correct: 'You found it. April is 20 and March is 8. 20 / 8 = 2.5, not 3. Check: 8 x 3 = 24, not 20. Chispa had your table and still rounded a ratio up. A loose paragraph hides claims, so you must check each one.',
       byOption: {
-        A: 'True. The table shows 40 in January and 56 in June. 56 minus 40 = 16 and 40 + 16 = 56.',
-        B: 'True. April is the top bakery month, 20 (sorted 20, 12, 9, 9, 8, 8).',
-        D: 'True. 40 + 42 + 41 + 55 + 58 + 56 = 292. Pairs check: 96 + 100 + 96 = 292.',
+        A: 'That claim holds up. The table shows 40 in January and 56 in June. 56 minus 40 = 16 and 40 + 16 = 56.',
+        B: 'That claim holds up. April is the top bakery month, 20 (sorted 20, 12, 9, 9, 8, 8).',
+        D: 'That claim holds up. 40 + 42 + 41 + 55 + 58 + 56 = 292. Pairs check: 96 + 100 + 96 = 292.',
       },
     },
     hints: ['Check one claim at a time against the table. A ratio compares two numbers: find both.', 'Divide April\'s sales by March\'s. Is it 3?'],
@@ -158,11 +158,11 @@ export const G2_QUESTIONS: Record<Tier, Question> = {
     ],
     correct: 'D',
     feedback: {
-      correct: '8 + 9 + 8 + 20 + 9 + 12 = 66, not 80. Pairs check: 20 + 18 + 28 = 66. Chispa never saw your table, so it guessed. Three of its guesses match the table. You cannot tell a guess from a fact without checking.',
+      correct: 'You found it. 8 + 9 + 8 + 20 + 9 + 12 = 66, not 80. Pairs check: 20 + 18 + 28 = 66. Chispa never saw your table, so it guessed. Three of its guesses match the table. You cannot tell a guess from a fact without checking.',
       byOption: {
-        A: 'True, but by luck. The cafe\'s lowest month (40) is above the bakery\'s highest (20). Checking all six months is the only way to know.',
-        B: 'True, but by luck. May is 58, above 40, 42, 41, 55 and 56.',
-        C: 'True, but by luck. April is 20, above 8, 9, 8, 9 and 12.',
+        A: 'That claim is true, but by luck. The cafe\'s lowest month (40) is above the bakery\'s highest (20). Checking all six months is the only way to know.',
+        B: 'That claim is true, but by luck. May is 58, above 40, 42, 41, 55 and 56.',
+        C: 'That claim is true, but by luck. April is 20, above 8, 9, 8, 9 and 12.',
       },
     },
     hints: ['Chispa never saw the table. Check each claim, do not trust the tone.', 'Add up the bakery\'s six months: 8, 9, 8, 20, 9, 12. Compare with the claim.'],
@@ -178,11 +178,11 @@ export const G2_QUESTIONS: Record<Tier, Question> = {
     ],
     correct: 'B',
     feedback: {
-      correct: 'The cafe grew 40% (16 / 40). The bakery grew 50% (4 / 8). 1.5 is more than 1.4. You asked Chispa to prove the cafe wins. It built that case and left the bakery out. A leading prompt gets a one sided answer, and one claim in it was wrong.',
+      correct: 'You found it. The cafe grew 40% (16 / 40). The bakery grew 50% (4 / 8). 1.5 is more than 1.4. You asked Chispa to prove the cafe wins. It built that case and left the bakery out. A leading prompt gets a one sided answer, and one claim in it was wrong.',
       byOption: {
-        A: 'True. 16 / 40 = 40%. Check: 40 x 1.4 = 56.',
-        C: 'True. May is 58, above 55 and 56 (sorted 58, 56, 55, 42, 41, 40).',
-        D: 'True. 40 + 42 + 41 + 55 + 58 + 56 = 292. Pairs check: 96 + 100 + 96 = 292.',
+        A: 'That claim holds up. 16 / 40 = 40%. Check: 40 x 1.4 = 56.',
+        C: 'That claim holds up. May is 58, above 55 and 56 (sorted 58, 56, 55, 42, 41, 40).',
+        D: 'That claim holds up. 40 + 42 + 41 + 55 + 58 + 56 = 292. Pairs check: 96 + 100 + 96 = 292.',
       },
     },
     hints: ['Check one claim at a time against the table. Look at what the answer compares.', 'Work out the percent growth for both shops. Which is bigger?'],
@@ -191,7 +191,7 @@ export const G2_QUESTIONS: Record<Tier, Question> = {
 
 export const G3_QUESTION: Question = {
   id: 'g3', stage: 1, skill: 'plan_with_ai', kind: 'apply', difficulty: 3,
-  story: 'Mira: My manager wants a small dashboard to compare loan requests. Chispa can help build it. This is my note. How do I start?',
+  story: 'Mira: My manager wants a small dashboard to compare loan requests. Chispa can help build it. Here is my note. Where should I begin?',
   prompt: 'Which first message to Chispa starts the project best?',
   table: { headers: ['Mira\'s note', ''], rows: [['Goal', 'Compare two shops\' loan requests on one page'], ['Users', 'Mira and her manager'], ['Limits', 'Invented data only, ready in one week']] },
   options: [
@@ -202,9 +202,9 @@ export const G3_QUESTION: Question = {
   ],
   correct: 'D',
   feedback: {
-    correct: 'D gives the goal, the users and the limits, and asks for questions and assumptions before a plan. Privacy: check your bank\'s AI policy before pasting real customer data into any AI tool. Here the data is invented.',
+    correct: 'Yes. D gives the goal, the users and the limits, and asks for questions and assumptions before a plan. Privacy: check your bank\'s AI policy before pasting real customer data into any AI tool. Here the data is invented.',
     byOption: {
-      A: 'Everything at once gives a big result nobody asked for: login, 14 charts, alerts. You must review all of it, and it can still miss the goal. Start small, check, then add.',
+      A: 'Everything at once feels thorough, but it gives a big result nobody asked for: login, 14 charts, alerts. You must review all of it, and it can still miss the goal. Start small, check, then add.',
       B: 'With no goal, the AI guessed. The result is a generic sales chart. The AI cannot know your users or limits unless you say them.',
       C: 'Tools and colors came before the goal. The AI starts coding something nobody can judge. Say what the dashboard is for first, then choose details.',
     },
@@ -238,7 +238,7 @@ export const AI_SKILL_TEXT: Record<string, { strong: string; fragile: string; mi
   plan_with_ai: {
     strong: 'You gave goal, users and limits, and asked for questions first.',
     fragile: 'Right start. Say the goal before the tools.',
-    missed: 'Do not ask for everything at once, or for nothing in particular. Give goal, users and limits, and ask for questions first.',
+    missed: 'Asking for everything at once, or for nothing in particular, both go astray. Give goal, users and limits, and ask for questions first.',
   },
 };
 

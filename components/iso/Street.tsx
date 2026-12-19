@@ -1,9 +1,7 @@
 import React from 'react';
-import Person from './Person';
-import type { PersonLook } from './Person';
 import { project } from './iso';
 
-// Street level of the city backdrop: a tiled floor, lamps, palms, a drone and a few people.
+// Street level of the city backdrop: a tiled floor, lamps, palms, and a drone. No crowd: only named characters appear (see Figure in CityBackdrop).
 // Props sit to the sides (x < 330 or x > 670) so the platform and plaza in the middle stay clear.
 // Style note: docs/reference/README.md.
 
@@ -55,16 +53,6 @@ export const Drone: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   </g>
 );
 
-const PEOPLE: (PersonLook & { x: number; y: number; scale: number; flip?: boolean })[] = [
-  { x: 70, y: 540, scale: 0.95, shirt: '#F472B6', pants: '#4B3F9E', hair: '#2A1B5E', pose: 'walk' },
-  { x: 150, y: 470, scale: 0.8, shirt: '#FBBF24', pants: '#323C94', skin: '#D9A07F', hair: '#1B1440', pose: 'stand' },
-  { x: 245, y: 520, scale: 0.9, shirt: '#34D399', pants: '#3A3F9E', hair: '#E8ECFF', pose: 'point', flip: true },
-  { x: 735, y: 505, scale: 0.88, shirt: '#60A5FA', pants: '#4B3F9E', skin: '#B97F5C', hair: '#2A1B5E', pose: 'walk', flip: true },
-  { x: 835, y: 460, scale: 0.78, shirt: '#C084FC', pants: '#323C94', hair: '#FB7185', pose: 'stand' },
-  { x: 920, y: 545, scale: 0.98, shirt: '#FB923C', pants: '#3A3F9E', skin: '#8D5A3C', hair: '#1B1440', pose: 'walk' },
-  { x: 290, y: 440, scale: 0.72, shirt: '#22D3EE', pants: '#4B3F9E', hair: '#2A1B5E', pose: 'stand' },
-];
-
 const Street: React.FC = () => (
   <g>
     <Palm x={235} y={420} />
@@ -72,7 +60,6 @@ const Street: React.FC = () => (
     <Lamp x={110} y={420} />
     <Lamp x={900} y={425} />
     <Drone x={190} y={225} />
-    {PEOPLE.map((p, i) => <Person key={i} {...p} />)}
   </g>
 );
 

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:engine": "node --experimental-strip-types engine/dana.check.ts && node --experimental-strip-types content/content.check.ts && node --experimental-strip-types engine/finance.check.ts && node --experimental-strip-types engine/genai.check.ts",
+    "test:engine": "node --experimental-strip-types engine/dana.check.ts && node --experimental-strip-types content/content.check.ts && node --experimental-strip-types engine/finance.check.ts && node --experimental-strip-types engine/genai.check.ts && node --experimental-strip-types engine/room.check.ts",
     "check": "tsc --noEmit && npm run test:engine && node scripts/contrast.mjs && vite build && node scripts/budget.mjs"
   },
   "dependencies": {

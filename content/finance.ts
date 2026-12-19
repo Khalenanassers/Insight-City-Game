@@ -19,7 +19,7 @@ const LOAN_NOTE = 'Loans are repaid in 10 equal monthly payments, no interest. B
 export const FINANCE_QUESTIONS: Question[] = [
   {
     id: 'fin_q1', stage: 1, skill: 'read_line', kind: 'read', difficulty: 1,
-    story: 'Mira: Harbor Cafe wants a loan. Invented data from the bank\'s training archive. First, how has it sold?',
+    story: 'Mira: Harbor Cafe would like a loan. This is invented data from the bank\'s training archive. Let\'s see how it has sold, month by month.',
     prompt: 'In which month were Harbor Cafe\'s sales highest?',
     chart: line([CAFE]),
     options: [
@@ -30,18 +30,18 @@ export const FINANCE_QUESTIONS: Question[] = [
     ],
     correct: 'C',
     feedback: {
-      correct: 'May is the top of the line, at 58. April has the biggest jump (41 to 55, up 14), but a jump is not a peak.',
+      correct: 'Yes. May is the top of the line, at 58. April has the biggest jump (41 to 55, up 14), but a jump is not a peak.',
       byOption: {
-        A: 'January is the lowest point, 40. Highest means the top of the line.',
-        B: 'April is where the line climbed fastest, 41 to 55. It kept going up to 58 in May, so April is not the peak.',
-        D: 'June is the last point, 56. The last point is not always the highest. May is 58.',
+        A: 'January is an easy one to grab. It is the lowest point, 40. Highest means the top of the line.',
+        B: 'April catches the eye because the line climbs fastest there, 41 to 55. It kept going up to 58 in May, so April is not the peak. A happy little accident, and a common one.',
+        D: 'June is the last point, 56, and the last point is not always the highest. May is 58.',
       },
     },
     hints: ['Look for the top of the line, not the steepest part.', 'Jan, Feb and Mar are all under 45. Compare the months above 50.'],
   },
   {
     id: 'fin_q2', stage: 1, skill: 'percent_change', kind: 'compare', difficulty: 2,
-    story: 'Mira: Both shops say they are growing. Same invented archive. Which one grew more, compared with where it started?',
+    story: 'Mira: Both shops say they are growing. Same invented archive. Let\'s see which one grew more, compared with where it started.',
     prompt: 'From January to June, which shop grew more in percent?',
     chart: { type: 'groupedBar', unit: UNIT, keys: ['Jan', 'Jun'], data: [{ name: CAFE.name, values: [40, 56] }, { name: BAKERY.name, values: [8, 12] }] },
     options: [
@@ -52,18 +52,18 @@ export const FINANCE_QUESTIONS: Question[] = [
     ],
     correct: 'B',
     feedback: {
-      correct: 'Percent compares a change with its own start. Bakery: 4 on 8 is 50%. Cafe: 16 on 40 is 40%.',
+      correct: 'Yes. Percent compares a change with its own start. Bakery: 4 on 8 is 50%. Cafe: 16 on 40 is 40%.',
       byOption: {
-        A: 'The cafe gained 16 credits and the bakery 4. But 16 on a start of 40 is 40%, and 4 on a start of 8 is 50%. Credits are units, not percent.',
-        C: 'Percent exists to compare shops of different sizes. Change divided by start gives 40% for the cafe and 50% for the bakery.',
-        D: 'Both went up, but not by the same share: 40% and 50%.',
+        A: 'The cafe did gain more credits, 16 against 4. But 16 on a start of 40 is 40%, and 4 on a start of 8 is 50%. Credits are units, not percent.',
+        C: 'Different sizes are exactly why percent exists. Change divided by start gives 40% for the cafe and 50% for the bakery.',
+        D: 'Both went up, and that is true. They did not go up by the same share: 40% and 50%.',
       },
     },
     hints: ['Compare each change with the shop\'s own January value.', 'Divide the gain by the January value for each shop. Which result is bigger?'],
   },
   {
     id: 'fin_q3', stage: 1, skill: 'trend_vs_spike', kind: 'interpret', difficulty: 2,
-    story: 'Mira: The bakery\'s April looks great. Invented data again. Is it a change or a blip?',
+    story: 'Mira: The bakery\'s April looks great. Invented data again. Is it a real change, or a blip?',
     prompt: 'What best describes the jump in April?',
     chart: line([BAKERY]),
     options: [
@@ -74,10 +74,10 @@ export const FINANCE_QUESTIONS: Question[] = [
     ],
     correct: 'B',
     feedback: {
-      correct: 'April is 20, 2.5 times March\'s 8. In May sales are back at 9, near March. One month does not make a trend. Find out what happened in April before using it.',
+      correct: 'Yes. April is 20, 2.5 times March\'s 8. In May sales are back at 9, near March. One month does not make a trend, so find out what happened in April before using it.',
       byOption: {
-        A: 'A new level stays up. April was 20, May was 9. One point does not make a new normal.',
-        C: 'Unusual is not the same as wrong. Check the source before deleting. Here the line falls back, which fits a real one off event.',
+        A: 'A new level stays up. April was 20 and May was 9. One point does not make a new normal.',
+        C: 'Unusual is not the same as wrong. Check the source before deleting anything. Here the line falls back, which fits a real one off event.',
         D: 'Five of six months sit between 8 and 12. Only April is 20. The usual level is where most months sit.',
       },
     },
@@ -96,11 +96,11 @@ export const FINANCE_QUESTIONS: Question[] = [
     ],
     correct: 'C',
     feedback: {
-      correct: 'The axis starts at 280, so the bars show only what is above 280: 4 and 12. The real change is 292 minus 284 = 8, and 8 / 284 = 2.8%, about 3%. Always check where an axis starts.',
+      correct: 'The axis starts at 280, so the bars show only what is above 280: 4 and 12. The real change is 292 minus 284 = 8, and 8 / 284 = 2.8%, about 3%. Checking where an axis starts is a good habit.',
       byOption: {
-        A: 'Three times as tall is only the picture (12 to 4). A rise of 200% would make 284 into 852. The label says 292.',
-        B: '8 is the gap in credits, not a percent. 8 / 284 = 2.8%.',
-        D: 'Three times as tall is a ratio, not a percent change. Even if the bars were true, that is a rise of 200%, not 300%. And the labels say 284 to 292.',
+        A: 'Three times as tall is only the picture (12 to 4). A rise of 200% would turn 284 into 852, and the label says 292.',
+        B: 'Close. 8 is the gap in credits, not a percent. 8 / 284 = 2.8%.',
+        D: 'Three times as tall is a ratio, not a percent change. Even if the bars were true, that would be a rise of 200%, not 300%. The labels say 284 to 292.',
       },
     },
     hints: ['Check where the vertical axis starts.', 'Ignore the bar heights. Use the printed values, 284 and 292.'],
@@ -120,8 +120,8 @@ export const FINANCE_QUESTIONS: Question[] = [
     feedback: {
       correct: 'The axis starts at 60, so the bars show 2 and 6 above it. The real change is 66 minus 62 = 4, and 4 / 62 = 6.5%, about 6%.',
       byOption: {
-        A: 'Three times as tall is the picture. A rise of 200% would make 62 into 186. The label says 66.',
-        B: '4 is the gap in credits, not a percent. 4 / 62 = 6.5%.',
+        A: 'Three times as tall is the picture. A rise of 200% would turn 62 into 186, and the label says 66.',
+        B: 'Close. 4 is the gap in credits, not a percent. 4 / 62 = 6.5%.',
         D: 'Three times as tall is a ratio, not 300%. The labels say 62 to 66.',
       },
     },
@@ -142,16 +142,16 @@ export const FINANCE_QUESTIONS: Question[] = [
     feedback: {
       correct: 'The axis starts at 160, so the bars show 15 and 5 above it. The real change is 165 minus 175 = minus 10, and 10 / 175 = 5.7%, about 6% lower.',
       byOption: {
-        A: '15 to 5 is the picture, a drop of 67%. A real drop of 67% would take 175 down to 58. The label says 165.',
-        B: '10 is the gap in credits, not a percent. 10 / 175 = 5.7%.',
-        D: 'One third is the ratio of the bars (5 to 15), not the drop. And the bars are drawn from 160, not from 0.',
+        A: '15 to 5 is the picture, a drop of 67%. A real drop of 67% would take 175 down to 58, and the label says 165.',
+        B: 'Close. 10 is the gap in credits, not a percent. 10 / 175 = 5.7%.',
+        D: 'One third is the ratio of the bars (5 to 15), not the drop. The bars are drawn from 160, not from 0.',
       },
     },
     hints: ['Check where the vertical axis starts.', 'Use the printed values, 175 and 165, and divide the gap by 175.'],
   },
   {
     id: 'fin_q5', stage: 1, skill: 'change_vs_noise', kind: 'apply', difficulty: 3,
-    story: `Mira: Time to decide. Invented archive. ${LOAN_NOTE}`,
+    story: `Mira: When you are ready, choose a loan. Invented archive. ${LOAN_NOTE}`,
     prompt: 'Which choice follows the rule and backs the shop whose change looks real?',
     chart: line([CAFE, BAKERY]),
     table: { headers: ['', CAFE.name, BAKERY.name], rows: [['Usual monthly sales (Jan to Mar average)', 41, 8.3], ['Loan asked', 100, 20], ['Payment per month (loan / 10)', 10, 2]] },
@@ -164,11 +164,11 @@ export const FINANCE_QUESTIONS: Question[] = [
     ],
     correct: 'C',
     feedback: {
-      correct: 'The cafe moved from about 41 to about 56 and stayed there for 3 months. Its usual swing is 2, so 15 is far outside noise. A loan of 50 costs 5 a month, 12.2% of 41, so it is safe even if sales fall back. The bakery\'s jump did not last (20, then 9), so wait for more months.',
+      correct: 'Yes. The cafe moved from about 41 to about 56 and stayed there for 3 months. Its usual swing is 2, so 15 is far outside noise. A loan of 50 costs 5 a month, 12.2% of 41, so it is safe even if sales fall back. The bakery\'s jump did not last (20, then 9), so wait for more months.',
       byOption: {
         A: 'The bakery grew 50%, but from 8 credits (see question 2). A loan of 20 costs 2 a month, 24.0% of its usual 8.3. That is over the 20% limit. April\'s 20 was a one off.',
-        B: 'The cafe\'s rise looks real, but 3 months is short. A loan of 100 costs 10 a month, 24.4% of the usual 41. If sales fall back, that breaks the rule. The most the rule allows is 82.',
-        D: 'The cafe\'s change is 15 credits against a usual swing of 2, and it held 3 months. That is a signal. A loan of 50 stays safe even in the worst case (12.2%). Doing nothing throws the evidence away.',
+        B: 'The cafe\'s rise looks real, and you spotted it. But 3 months is short. A loan of 100 costs 10 a month, 24.4% of the usual 41. If sales fall back, that breaks the rule. The most the rule allows is 82.',
+        D: 'The cafe\'s change is 15 credits against a usual swing of 2, and it held 3 months. That is a signal worth using. A loan of 50 stays safe even in the worst case (12.2%). Doing nothing throws the evidence away.',
       },
     },
     hints: ['Test each loan against the usual sales, not the best month.', 'The monthly limit is 20% of usual sales: about 8.2 for the cafe, 1.7 for the bakery. Compare each payment with it.'],
@@ -188,11 +188,11 @@ export const FINANCE_QUESTIONS: Question[] = [
     ],
     correct: 'C',
     feedback: {
-      correct: 'The florist moved from about 21 to about 34 and stayed for 3 months, with a usual swing of 2. A loan of 35 costs 3.5 a month, 16.7% of 21. That is safe even if sales fall back. Books jumped to 83 in May, then went back to 50.',
+      correct: 'Yes. The florist moved from about 21 to about 34 and stayed for 3 months, with a usual swing of 2. A loan of 35 costs 3.5 a month, 16.7% of 21. That is safe even if sales fall back. Books jumped to 83 in May, then went back to 50.',
       byOption: {
         A: 'May\'s 83 was followed by 50. One point is not a new level. A loan of 150 costs 15 a month, 29.4% of the usual 51, over the limit.',
-        B: 'The rise looks real, but 3 months is short. A loan of 60 costs 6 a month, 28.6% of 21. The most the rule allows is 42.',
-        D: 'The florist\'s change is 13 credits against a usual swing of 2, and it held 3 months. A loan of 35 stays safe in the worst case. Doing nothing throws the evidence away.',
+        B: 'The rise looks real, and you saw it. But 3 months is short. A loan of 60 costs 6 a month, 28.6% of 21. The most the rule allows is 42.',
+        D: 'The florist\'s change is 13 credits against a usual swing of 2, and it held 3 months, which is a signal worth using. A loan of 35 stays safe in the worst case. Doing nothing throws the evidence away.',
       },
     },
     hints: ['Which shop\'s high months stayed high?', 'Limit per month: about 4.2 for the florist, 10.2 for the books. Compare each payment with it.'],
@@ -210,7 +210,7 @@ export const FINANCE_QUESTIONS: Question[] = [
     ],
     correct: 'C',
     feedback: {
-      correct: 'Before the display, sales ran between 94 and 105. After it, 104, 102 and 103 sit inside that range. The average rose 3.3% (99.7 to 103), less than the normal month to month swings. Wait for more months.',
+      correct: 'Yes. Before the display, sales ran between 94 and 105. After it, 104, 102 and 103 sit inside that range. The average rose 3.3% (99.7 to 103), less than the normal month to month swings. Wait for more months.',
       byOption: {
         A: 'Sales rose, but they were already moving up and down by as much as 9 between months (94 to 103) before the display. A 3.3 credit average rise is smaller than that.',
         B: 'A small rise inside the noise does not show the display failed either. It shows nothing yet. More months could show a small real effect.',
@@ -223,7 +223,7 @@ export const FINANCE_QUESTIONS: Question[] = [
 
 export const FINANCE_BY_ID: Record<string, Question> = Object.fromEntries(FINANCE_QUESTIONS.map(q => [q.id, q]));
 
-export const MIRA_INTRO = 'I am Mira, a loan officer. Two small shops want a loan and I must pick. Everything here is invented. Help me read the data.';
+export const MIRA_INTRO = 'I\'m Mira, a loan officer. Two small shops want a loan. Everything here is invented. Will you help me read the data, step by step?';
 
 // Skills in question order, with the names shown on the result card.
 export const FINANCE_SKILLS: { skill: string; label: string }[] = [
@@ -237,17 +237,17 @@ export const FINANCE_SKILLS: { skill: string; label: string }[] = [
 export const SKILL_TEXT: Record<string, { strong: string; fragile: string; missed: string }> = {
   read_line: {
     strong: 'You read the peak, not the jump.',
-    fragile: 'You found the peak. Check the top of the line each time.',
-    missed: 'Look for the top of the line. The steepest part is not the peak.',
+    fragile: 'You found the peak. Glancing at the top of the line each time will make it sure.',
+    missed: 'Look for the top of the line. The steepest part is not the peak, and it is an easy one to mix up.',
   },
   percent_change: {
     strong: 'You compared change with the start.',
-    fragile: 'Right answer. Divide the gain by the start to be sure.',
-    missed: 'Credits are not percent. Divide the gain by the starting value.',
+    fragile: 'Right answer. Dividing the gain by the start will make it sure.',
+    missed: 'Credits are not percent. Divide the gain by the starting value, and it comes together.',
   },
   trend_vs_spike: {
     strong: 'You spotted a one off spike.',
-    fragile: 'You saw the spike. Check the months after it.',
+    fragile: 'You saw the spike. One more look at the months after it will settle it.',
     missed: 'One point does not make a trend. Look at what comes next.',
   },
   truncated_axis: {
@@ -257,7 +257,7 @@ export const SKILL_TEXT: Record<string, { strong: string; fragile: string; misse
   },
   change_vs_noise: {
     strong: 'You sized the loan to the worst case.',
-    fragile: 'Safe choice. Compare the change with the usual swings.',
+    fragile: 'Safe choice. Comparing the change with the usual swings will make it sure.',
     missed: 'Test the worst case. A change smaller than the usual swings may be noise.',
   },
 };

@@ -36,7 +36,7 @@ const Row: React.FC<RowProps> = ({ r, text, label, watchText, extra }) => {
         <span className={`font-semibold whitespace-nowrap ${b.cls}`}><span aria-hidden="true">{b.mark} </span>{b.text}</span>
       </div>
       {line && <p className="text-base text-ink/85">{line}</p>}
-      {r.watch && <p className="text-sm text-warn font-semibold">! Watch: you were sure {watchText(r.watch)}. That is the one to double check.</p>}
+      {r.watch && <p className="text-sm text-warn font-semibold">! Watch: you were sure {watchText(r.watch)}. That is the one to look at twice, and that is all right.</p>}
       {extra && <p className="text-base text-ink/85">{extra}</p>}
     </li>
   );
@@ -72,7 +72,7 @@ const FinanceResult: React.FC<FinanceResultProps> = ({ records, onDone, onPracti
   return (
     <section aria-label="Financial District result" className="bg-surface/95 border border-violet/30 p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-2xl mx-auto animate-fade-in text-ink text-left">
       <h2 className="font-display text-2xl font-bold text-lavender mb-1">Financial District result</h2>
-      <p className="text-ink/80 mb-4">{passed(results) ? 'Mira has what she needs.' : 'Mira needs more practice with you here. You can still move on.'}</p>
+      <p className="text-ink/80 mb-4">{passed(results) ? 'Mira has what she needs.' : 'Mira could use a little more practice with you here. You can still move on.'}</p>
 
       {loanLine && <p className="mb-4 p-3 rounded-lg bg-deep/60 border border-cyan/40 font-semibold">{loanLine}</p>}
 
@@ -90,7 +90,7 @@ const FinanceResult: React.FC<FinanceResultProps> = ({ records, onDone, onPracti
         </>
       )}
 
-      {sureWrong >= 2 && <p className="mb-3 text-sm">You often felt sure and were wrong. Pause and check the numbers before you answer.</p>}
+      {sureWrong >= 2 && <p className="mb-3 text-sm">You often felt sure and were wrong, which happens to everyone. Pausing to check the numbers will help.</p>}
       {allStrong && <p className="mb-3 font-semibold text-success">Mira would back your call.</p>}
       {next && <p className="mb-4 font-semibold text-cyan">Train next: {label(next)}</p>}
 

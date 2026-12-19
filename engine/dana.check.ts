@@ -1,6 +1,6 @@
 // Self-check for Dana. Run: node --experimental-strip-types engine/dana.check.ts
 import assert from 'node:assert/strict';
-import { decide, newModel, placement, skillSummary } from './dana.ts';
+import { decide, newModel, skillSummary } from './dana.ts';
 import type { Question } from '../content/types.ts';
 
 const q: Question = {
@@ -16,17 +16,6 @@ const q: Question = {
   feedback: { correct: 'Park is 0.8 km.', byOption: { C: 'Longest bar is not nearest.' } },
   hints: ['Look at the bar lengths.', 'Shorter means closer.'],
 };
-const t = { correct: true, confidence: 'think' as const };
-const f = { correct: false, confidence: 'think' as const };
-const sureWrong = { correct: false, confidence: 'sure' as const };
-
-// Placement table
-assert.equal(placement([t, t, t]), 'strong');
-assert.equal(placement([t, t, f]), 'steady');
-assert.equal(placement([t, f, f]), 'new');
-assert.equal(placement([t, sureWrong, sureWrong]), 'new');
-assert.equal(placement([t, t, sureWrong]), 'steady');
-
 // Confidence matrix
 let r = decide(newModel(), { optionId: 'D', confidence: 'sure', hintsUsed: 0 }, q);
 assert.equal(r.decision.action, 'celebrate');

@@ -41,15 +41,6 @@ export const newModel = (): PlayerModel => ({
   calibration: { sureRight: 0, unsureRight: 0, unsureWrong: 0, sureWrong: 0 },
 });
 
-/** Tutorial placement from the first three answers. Table in the spec. */
-export const placement = (answers: { correct: boolean; confidence: Confidence }[]): Profile => {
-  const right = answers.filter(a => a.correct).length;
-  const sureWrong = answers.filter(a => !a.correct && a.confidence === 'sure').length;
-  if (right === answers.length && sureWrong === 0) return 'strong';
-  if (right <= 1 || sureWrong >= 2) return 'new';
-  return 'steady';
-};
-
 export const decide = (model: PlayerModel, event: AnswerEvent, q: Question): { model: PlayerModel; decision: Decision } => {
   const correct = event.optionId === q.correct;
   const sure = event.confidence === 'sure';

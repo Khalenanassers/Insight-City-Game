@@ -1,66 +1,21 @@
-# Stage 0: Arrival (tutorial)
+# Stage 0: Arrival (introduction)
 
-Status: question 1 built (`ArrivalScene.tsx`, `TutorialQuestion.tsx`). Questions 2 and 3 are written here, not built. Story fix below is not built.
+Status: the placement quiz is retired (2026-12-19). Stage 0 is a short introduction to data and AI literacy, told by Dana. No questions, no confidence step, no placement.
 
 ## Player takeaway
-I can read a bar chart and answer a question from it.
+Data and AI both ask for the same few habits: read, question, check. Nothing here is scary, and a slip is fine.
 
-## Learning objectives
-- Identify what a bar represents (one category, one value).
-- Compare bar lengths to find the smallest or largest value.
-- Match a question to the right axis and unit (here: distance in km).
-- Know that "longest" is only good or bad depending on the question.
+## The four lines (Dana, one per click)
+1. "Welcome, {name}. Take a breath. Everything here runs on data, and that's all right. We'll go one gentle step at a time."
+2. "Data literacy is small habits that amount to great things. Read the chart. Ask questions and challenge. Understand the math (horrible... I know, sorry)."
+3. "AI literacy is for the present and the future. A chatbot writes the words that fit best. It can sound sure and still be wrong. It's an incredible tool in the right hands."
+4. "Six districts wait for you. If you slip, that's a happy little accident. We'll fix it together."
 
-## Concepts
-Category, value, axis, unit, bar length, tooltip.
+Voice: calm and encouraging, from the `bob-ross` writing skill (no urgency, one step at a time, praise tied to something real). Plain words, under about 25 words a line, no em dashes. Skip intro goes straight to the citizen ID card.
 
-## Common misconceptions
-| Id | Wrong belief |
-|---|---|
-| M1 | Longest bar always means "best" or "the answer". |
-| M2 | The unit does not matter, only the number. |
-| M3 | Label order is a ranking. |
-| M4 | Difference between bars can be judged by eye, no need for the numbers. |
+## What carries into the districts
+- Dana's profile starts at `steady` for every player. It can still move later, from stage answers (`docs/learning/dana-adaptive-tutor.md`).
+- The citizen ID card shows the name and level only. Skills fill in as districts are played.
 
-## Story fix
-Problem: Dana sends the player to City Hall, but Q1 asks for the closest location. These do not connect.
-
-Fix: Dana says the player needs a tram pass before anything else. "Ticket offices are at all four stops on this sign. Which one is nearest?" Then City Hall comes in Q2 as the next stop. Dana's line 4 becomes: "First, a tram pass. The sign shows how far each stop is."
-
-## Dataset (shared by all three questions)
-Distance from the station, in km: North Station 2.5, City Hall 1.2, Market 3.8, Park 0.8.
-Story note: "A sample from the city sign board."
-
-## Question bank
-| Field | Q1 (built) | Q2 | Q3 |
-|---|---|---|---|
-| id | `tutorial_q1` | `tutorial_q2` | `tutorial_q3` |
-| skill | `read_bar` | `read_value_and_unit` | `question_decides_answer` |
-| kind, difficulty | read, 1 | compare, 1 | interpret, 2 |
-| prompt | Which stop is nearest to you right now? | After the pass, you go to City Hall. How many km farther is the Market than the Park? | Dana says: "Now the opposite. Which stop is the farthest?" |
-| A | North Station | 1.2 km (M2: read City Hall's value) | Park (M1 reversed: still choosing shortest) |
-| B | City Hall | 2.4 km (M4: guessed by eye) | City Hall |
-| C | Market | **3.0 km** | **Market** |
-| D | **Park** | 4.6 km (M2: added the two values) | North Station (M3: first in the list) |
-| Right answer | Park, 0.8 km | 3.8 minus 0.8 = 3.0 km | Market, 3.8 km |
-
-Note: option text is fixed, but positions are shuffled in the game.
-
-## Feedback
-- Q1 wrong: "Shorter bars mean shorter distances. The Park at 0.8 km is closest."
-- Q2 wrong: "Read both bars: Market 3.8, Park 0.8. The gap is 3.8 minus 0.8 = 3.0 km. Use the numbers, not only your eye."
-- Q3 wrong: "Longest is right here because the question asks for the farthest. The question decides which bar you want."
-
-## Why three questions
-Q1 teaches the basic read. Q2 forces numbers and units instead of looking. Q3 breaks the habit of "always pick the short bar", so the player learns to read the question first.
-
-## Pass criteria
-No fail state. Tutorial teaches, it does not gate. The three answers are a baseline and do not count toward citizenship.
-
-## Story hook
-Dana, a local, meets the player at the train station. Everything in the city communicates through data.
-
-## Build notes
-- `TutorialQuestion` is hardcoded for one question. Make it take a `Question` object (see `question-schema.md`) so Q2 and Q3 and later stages reuse it.
-- Recharts colors must follow the palette in `docs/art-direction.md`.
-- Highlighting the correct bar in the chart before the answer is given leaks the answer: the current code colors the Park bar green from the start. Fix when the component is generalized.
+## Retired
+The two placement questions are removed: Q1 (read a bar chart, nearest stop) and Q2 (how an LLM writes text, with a stale museum answer). Their skills return where they belong: chart reading in the Financial District (`01-financial-district.md`) and AI answers in the Chispa challenge (`01b-genai-assistant.md`). The LLM misconceptions (looks things up, checks the truth, a sure tone means correct) can be reused there if the Chispa stage needs them.

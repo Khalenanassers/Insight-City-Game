@@ -3,24 +3,28 @@
 Web game that teaches data and AI literacy. The player arrives in a city that runs on data, completes district challenges, and earns citizenship. Owner: Khalena. Live demo: https://khalenanassers.github.io/Insight-City-Game/ (GitHub Pages, MIT licensed).
 
 ## Where things stand
-Demo flow: landing (monitor wall) > name > arrival > 3 question placement tutorial > city map > Financial District (Mira) > Chispa AI challenge > result card. Only the Financial District is built. The other five districts wait for player feedback. Plan and status: `docs/demo-plan.md`.
+Demo flow: landing (monitor wall) > name > arrival > Dana's four line introduction to data and AI literacy (no questions) > city map > Financial District (Mira) > Chispa AI challenge > result card. Only the Financial District is built. The other five districts wait for player feedback. Plan and status: `docs/demo-plan.md`.
 
 ## Commands
 - `npm install`, then `npm run dev` (port 3000, local only), `npm run build`.
 - `npm run check` is the quality gate: typecheck, engine self-checks, palette contrast, build, bundle budget (JS under 260 kB gzip, CSS under 30 kB). Run it before every commit. Details: `docs/quality-gates.md`.
-- Self-checks run on plain Node: `node --experimental-strip-types <file>.check.ts`. Engine and content files use erasable TypeScript only and `.ts` import extensions.
+- `npm run test:engine` runs all four self-checks. Run one alone, e.g. `node --experimental-strip-types engine/dana.check.ts` (others: `content/content.check.ts`, `engine/finance.check.ts`, `engine/genai.check.ts`). Engine and content files use erasable TypeScript only and `.ts` import extensions.
+- Import alias: `@` maps to the project root (`vite.config.ts`).
 
 ## Stack
 React 19, TypeScript, Vite 6, Recharts 3, Tailwind v4 (`@tailwindcss/vite`, theme in `index.css`), fonts self-hosted through `@fontsource`. No CDN. The city map and all scenes are SVG and CSS drawn in code, no three.js.
 
 ## Structure
 - `App.tsx`, `types.ts`: `GameState`, scene switch on `GameScene`, save and resume in localStorage (resumes only from the city map).
-- `components/`: one file per scene or piece. Scenes: `LandingPage` (+`MonitorWall`), `CharacterCreation`, `ArrivalScene`, `DistrictSelection`, `FinanceScene`, `ChispaScene`. Cards: `QuestionCard`, `PromptBuilder`, `FinanceResult`, `CitizenCard`. Art: `CityBackdrop` (shared skyline), `ArrivalBackdrop`, `FinanceBackdrop`, `IsoCityMap`, `iso/` helpers.
-- `content/`: questions and text (`tutorial.ts`, `finance.ts`, `genai.ts`), format in `types.ts`.
-- `engine/`: pure logic, no network. `dana.ts` (adaptive tutor), `finance.ts` (loan rule, routing, skill states), `genai.ts` (prompt builder scoring). Each has a `.check.ts`.
+- `components/`: one file per scene or piece. Scenes: `LandingPage` (+`MonitorWall`), `CharacterCreation`, `ArrivalScene`, `DistrictSelection`, `FinanceScene`, `ChispaScene`. Question rooms: `QuestionCard` and `PromptBuilder` render inside `RoomStage` (wall screen, desk, `AnswerPad` floor tiles, `DanaBeacon` guide). Other cards: `FinanceResult`, `CitizenCard`. Art: `CityBackdrop` (shared skyline), `ArrivalBackdrop`, `FinanceBackdrop`, `IsoCityMap`, `iso/` helpers.
+- `content/`: questions and text (`finance.ts`, `genai.ts`), format in `types.ts`.
+- `engine/`: pure logic, no network. `dana.ts` (adaptive tutor), `finance.ts` (loan rule, routing, skill states), `genai.ts` (prompt builder scoring), `room.ts` (pad states, which stations a question needs). Each has a `.check.ts`.
 - `docs/`: `art-direction.md`, `demo-plan.md`, `quality-gates.md`, `learning/` (what each stage teaches, the source of truth for content).
 - `scripts/`: `contrast.mjs`, `budget.mjs`, `ui-eval.js` (browser audit snippet).
 - `.claude/`: project settings and the `learning-designer` subagent.
+
+## Question rooms
+Every question screen is a small room drawn in SVG and CSS, not a floating card. Wall holds the chart, table or quote, the floor holds the desk (loan slider) and the answer pads, Dana speaks from a beacon. Wall and floor bleed to the screen edges, so any scene that hosts a room needs `overflow-x-hidden` on its scroll layer. Grading is unchanged: all logic stays in `QuestionCard` and `engine/`. Design and plan: `docs/superpowers/specs/2026-12-19-question-rooms-design.md`.
 
 ## The two NPCs
 - **Dana**, the tutor: rule-based, adapts to a confidence matrix, hint ladder and misconception counts. Spec: `docs/learning/dana-adaptive-tutor.md`.
@@ -64,6 +68,7 @@ Not used: the `threejs-*` skills (the map is SVG, not WebGL), `gsap-web`, `lotti
 
 ## Known gaps
 - Only the Financial District exists. Other districts log "Not built yet".
+- `README.md` is stale: it still calls the GenAI challenge (Chispa) planned and not built, but it is built. Trust this file and the code.
 - Not built from `01b`: other versions of the check question after a miss, typed reply animation for Chispa.
 - `fin_q5d` (full amount is the right answer) is not written. The 20% loan rule is tagged invented.
 - Reduced motion is covered by one global CSS rule, not tested with the OS setting on. The 1024 wide layout was not audited. No reset progress button.

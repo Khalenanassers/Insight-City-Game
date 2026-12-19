@@ -116,6 +116,8 @@
 
 /* Pause motion button (App.tsx): auto moving content over 5 s needs a way to stop it (WCAG 2.2.2) */
 [data-still] *, [data-still] *::before, [data-still] *::after { animation-play-state: paused !important; }
+/* Entrance animations start hidden, so a paused one would stay invisible: jump to the end state instead */
+[data-still] .room-enter, [data-still] .animate-fade-in { animation: none !important; opacity: 1; transform: none; }
 
 /* Reduced motion, tiered. Looping decoration stops on its first frame. Fades, colour changes and focus rings stay. */
 @media (prefers-reduced-motion: reduce) {
@@ -130,3 +132,46 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Question room (components/RoomStage.tsx): back wall and floor in the city palette. Both bleed to the screen edges. */
+.room-back, .room-front { position: relative; isolation: isolate; }
+/* The floor fills the rest of the screen but is clipped at its box, so it adds no empty scroll. x stays visible for the full-bleed pseudo-elements. */
+.room-front { flex: 1 1 auto; overflow-x: visible; overflow-y: clip; padding-bottom: 1rem; margin-bottom: -1rem; }
+.room-back::before, .room-front::before, .room-front::after { content: ''; position: absolute; left: 50%; z-index: -1; pointer-events: none; }
+.room-back::before { top: -100vh; bottom: 0; width: 100vw; margin-left: -50vw;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), color-mix(in srgb, var(--color-violet) 22%, transparent) calc(25% - 1px) 25%),
+    linear-gradient(var(--color-navy), var(--color-surface) 40%, var(--color-navy));
+  border-bottom: 2px solid color-mix(in srgb, var(--color-violet) 70%, transparent); }
+.room-front::before { top: 0; bottom: 0; width: 100vw; margin-left: -50vw; background: linear-gradient(var(--color-navy), var(--color-deep) 60%); }
+.room-front::after { top: 0; height: 150vh; width: 200vw; margin-left: -100vw; transform-origin: top center; transform: perspective(520px) rotateX(62deg);
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-violet) 28%, transparent) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-violet) 28%, transparent) 0 1px, transparent 1px 64px); }
+
+.room-sign { padding: 0.25rem 0.25rem 0; }
+.room-screen, .room-desk { padding: 1rem; border-radius: 1rem; border: 2px solid color-mix(in srgb, var(--color-violet) 70%, transparent);
+  background: color-mix(in srgb, var(--color-deep) 75%, transparent); box-shadow: 0 0 40px color-mix(in srgb, var(--color-violet) 25%, transparent); }
+.room-desk { border-color: color-mix(in srgb, var(--color-cyan) 55%, transparent); }
+.room-pads { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+@media (min-width: 768px) { .room-pads { grid-template-columns: 1fr 1fr; } }
+
+/* Answer pad (components/AnswerPad.tsx): a floor tile with a visible edge */
+.pad { width: 100%; min-height: 2.75rem; padding: 1rem; text-align: left; font-weight: 600; color: var(--color-ink); border-radius: 0.75rem; border: 2px solid var(--color-violet);
+  background: color-mix(in srgb, var(--color-deep) 80%, transparent); box-shadow: 0 5px 0 var(--color-deep); transition: border-color 0.3s, background-color 0.3s, opacity 0.3s, transform 0.2s; }
+.pad:focus-visible { outline: none; box-shadow: 0 5px 0 var(--color-deep), 0 0 0 4px color-mix(in srgb, var(--color-cyan) 50%, transparent); }
+.pad:not(:disabled):hover { border-color: var(--color-cyan); background: var(--color-deep); transform: translateY(-2px); }
+.pad:disabled { cursor: not-allowed; }
+.pad-idle:disabled { opacity: 0.6; }
+.pad-selected { border-color: var(--color-cyan); background: var(--color-deep); }
+.pad-right { border-color: var(--color-success); background: color-mix(in srgb, var(--color-success) 20%, transparent); box-shadow: 0 5px 0 var(--color-deep), 0 0 24px color-mix(in srgb, var(--color-success) 40%, transparent); }
+.pad-wrong { border-color: var(--color-error); background: color-mix(in srgb, var(--color-error) 20%, transparent); }
+.pad-dim { opacity: 0.5; border-color: color-mix(in srgb, var(--color-violet) 20%, transparent); }
+
+/* Room entry push-in and wall focus (components/RoomStage.tsx). Reduced motion shortens both to a cut. */
+@keyframes room-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+.room-enter { animation: room-in 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both; transform-origin: 50% 25%; }
+.room-front { transition: opacity 0.4s ease; }
+.room-focus .room-front { opacity: 0.25; }
+.room-focus .room-screen [role="img"] { height: min(26rem, 55vh); }
+.room-zoom { min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5rem; border: 1px solid color-mix(in srgb, var(--color-cyan) 60%, transparent); color: var(--color-cyan); font-weight: 600; }
+.room-zoom:hover { background: color-mix(in srgb, var(--color-cyan) 10%, transparent); }
+.room-zoom:focus-visible { outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-cyan) 50%, transparent); }

@@ -138,7 +138,7 @@ const App: React.FC = () => {
       case GameScene.CHARACTER_CREATION:
         return <CharacterCreation onSubmit={handleNameSubmit} />;
       case GameScene.ARRIVAL:
-        return <ArrivalScene playerName={gameState.playerName || 'Traveler'} onComplete={handleTutorialComplete} onAnswer={recordAnswer} />;
+        return <ArrivalScene playerName={gameState.playerName || 'Traveler'} onComplete={handleTutorialComplete} />;
       case GameScene.DISTRICT_SELECTION:
         return <DistrictSelection onSelect={handleDistrictSelect} completed={gameState.finance ? ['Financial District'] : []} />;
       case GameScene.FINANCIAL_DISTRICT:
