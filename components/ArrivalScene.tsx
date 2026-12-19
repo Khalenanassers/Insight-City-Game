@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from 'react';
 import DialogueBox from './DialogueBox';
 import ArrivalBackdrop from './ArrivalBackdrop';
-import AuroraBackdrop from './AuroraBackdrop';
 import QuestionCard from './QuestionCard';
 import type { QuestionResult } from './QuestionCard';
 import CitizenCard from './CitizenCard';
@@ -82,7 +81,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
 
   const renderContent = () => {
     if (stage === TutorialStage.QUESTION) {
-        return <QuestionCard key={TUTORIAL_QUESTIONS[qIndex].id} question={TUTORIAL_QUESTIONS[qIndex]} model={model} askConfidence={false} onDone={handleQuestionDone} />;
+        return <QuestionCard key={TUTORIAL_QUESTIONS[qIndex].id} question={TUTORIAL_QUESTIONS[qIndex]} model={model} askConfidence={false} layout="room" onDone={handleQuestionDone} />;
     }
     return null; // The dialogue box will handle other stages
   }
@@ -91,9 +90,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
     <div className="bg-city relative w-full h-screen flex flex-col items-center justify-center overflow-hidden animate-fade-in p-4">
       <h1 className="sr-only">Arrival in Insight City</h1>
       {/* Scene Visuals: night sky, floating data, and a violet station platform with a glowing edge */}
-      {stage === TutorialStage.QUESTION ? (
-        <AuroraBackdrop />
-      ) : (
+      {stage === TutorialStage.QUESTION ? null : (
         <ArrivalBackdrop
           playerName={playerName}
           showDana={stage >= TutorialStage.DANA_INTRO}
@@ -104,7 +101,7 @@ const ArrivalScene: React.FC<ArrivalSceneProps> = ({ playerName, onComplete, onA
         <div className="flex-grow flex items-center justify-center">
             {stage === TutorialStage.QUESTION && (
               // Own scroll layer: the card with hints and feedback is taller than a phone screen.
-              <div className="absolute inset-0 overflow-y-auto px-4 pt-16 pb-4 flex">
+              <div className="absolute inset-0 overflow-y-auto overflow-x-hidden px-4 pt-16 pb-4 flex">
                 <div className="m-auto w-full">{renderContent()}</div>
               </div>
             )}

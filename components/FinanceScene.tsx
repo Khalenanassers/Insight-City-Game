@@ -57,7 +57,7 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
       <div className="bg-city relative w-full h-screen overflow-hidden animate-fade-in">
         <h1 className="sr-only">Practice prompting with Chispa</h1>
         <AuroraBackdrop />
-        <div className="absolute inset-0 z-10 overflow-y-auto px-4 pt-16 pb-4 flex">
+        <div className="absolute inset-0 z-10 overflow-y-auto overflow-x-hidden px-4 pt-16 pb-4 flex">
           <div className="m-auto w-full min-w-0">
             <PromptBuilder
               key="g1b"
@@ -98,7 +98,7 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
       )}
       {!intro && (
         // Own scroll layer: charts, tables and the loan panel are taller than a phone screen.
-        <div className="absolute inset-0 z-10 overflow-y-auto px-4 pt-16 pb-4 flex">
+        <div className="absolute inset-0 z-10 overflow-y-auto overflow-x-hidden px-4 pt-16 pb-4 flex">
           <div className="m-auto w-full">
             {question ? (
               <QuestionCard key={question.id} question={question} model={model} onDone={handleDone} />
