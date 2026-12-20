@@ -40,8 +40,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onBegin, returningName, onCon
           A Data &amp; AI Literacy Journey
         </h2>
         <p className="text-base md:text-lg text-ink/90 mb-5 md:mb-7 max-w-prose mx-auto">
-          Today, we have an overload of information, and now AI can confidently give a wrong answer.
-          So, learn and understand the world around you better.
+          Numbers and AI answers are everywhere, and both can sound sure and still be wrong.
+          Practice telling the difference, one small step at a time.
         </p>
         <button
           onClick={begin}
