@@ -39,9 +39,19 @@ const BUILDINGS: Building[] = (() => {
 
 const LABELS = ['+3.3%', 'p < 0.05', 'NaN', 'n = 1,204', 'r = 0.82'];
 // Pinned to tall towers a phone crop still shows, with room above and nothing in front to hide them. Each carries a rooftop message board.
-const PINNED = BUILDINGS
-  .filter(b => b.h >= 80 && Math.abs(OX + project(b.x, b.y)[0] - 500) < 260 && OY + project(b.x, b.y, b.h)[1] - 50 > 60)
-  .slice(-LABELS.length);
+const PINNED = (() => {
+  const picked: { b: Building; x: number; y: number }[] = [];
+  const candidates = BUILDINGS
+    .filter(b => b.h >= 60 && Math.abs(OX + project(b.x, b.y)[0] - 500) < 400 && OY + project(b.x, b.y, b.h)[1] - 50 > 30)
+    .map(b => ({ b, x: OX + project(b.x + b.w / 2, b.y + b.d / 2, b.h)[0], y: OY + project(b.x + b.w / 2, b.y + b.d / 2, b.h)[1] }))
+    .reverse(); // front towers first
+  // Boards never overlap each other (gap of 140 across or 70 down) and stay clear of the train and platform (x 200 to 540).
+  for (const c of candidates) {
+    if (picked.length === LABELS.length) break;
+    if ((c.x < 200 || c.x > 540) && picked.every(p => Math.abs(p.x - c.x) > 130 || Math.abs(p.y - c.y) > 60)) picked.push(c);
+  }
+  return picked.map(p => p.b);
+})();
 
 const STARS = Array.from({ length: 36 }, (_, i) => ({
   x: rand(i * 2 + 1) * 1000, y: rand(i * 2 + 2) * 190, r: 0.6 + rand(i * 3 + 3) * 1.2, o: 0.25 + rand(i * 5 + 4) * 0.5,
@@ -93,6 +103,13 @@ const CityBackdrop: React.FC<CityBackdropProps> = ({ dim = false, lit = false, t
         <circle cx="1.5" cy="1.5" r="0.8" fill="#C4B5FD" fillOpacity="0.5" />
         <circle cx="5" cy="5" r="0.6" fill="#22D3EE" fillOpacity="0.45" />
       </pattern>
+      <linearGradient id="ab-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#fff" stopOpacity="1" />
+        <stop offset="1" stopColor="#fff" stopOpacity="0" />
+      </linearGradient>
+      <mask id="ab-reflect-mask" maskUnits="userSpaceOnUse" x="0" y="330" width="1000" height="270">
+        <rect x="0" y="330" width="1000" height="270" fill="url(#ab-fade)" />
+      </mask>
       <clipPath id="ab-ground-clip"><rect x="0" y="330" width="1000" height="270" /></clipPath>
       <radialGradient id="ab-glow" cx="0.5" cy="0.5" r="0.5">
         <stop offset="0" stopColor="#22D3EE" stopOpacity="0.9" />
@@ -116,7 +133,7 @@ const CityBackdrop: React.FC<CityBackdropProps> = ({ dim = false, lit = false, t
       ))}
     </g>
 
-    <g transform={`translate(${OX} ${OY})`}>
+    <g id="ab-city" transform={`translate(${OX} ${OY})`}>
       {BUILDINGS.map((b, i) => <IsoBlock key={i} {...b} roof />)}
     </g>
 
@@ -144,11 +161,14 @@ const CityBackdrop: React.FC<CityBackdropProps> = ({ dim = false, lit = false, t
     <rect x="0" y="330" width="1000" height="270" fill="url(#ab-dots)" opacity={0.55} />
     <g clipPath="url(#ab-ground-clip)">
       <FloorGrid ox={OX} oy={OY} />
-      <g transform="translate(0 660) scale(1 -1)" opacity={0.06} fill="#A5B4FC">
-        {FAR.map((b, i) => <rect key={i} x={b.x} y={310 - b.h} width={b.w} height={b.h + 30} />)}
+      {/* The city mirrored in the wet street, fading with distance, so the floor carries the skyline instead of sitting empty. */}
+      <g mask="url(#ab-reflect-mask)" opacity={0.3}>
+        <g transform="translate(0 660) scale(1 -1)">
+          <use href="#ab-city" />
+        </g>
       </g>
     </g>
-    <line x1="0" y1="330" x2="1000" y2="330" stroke="#22D3EE" strokeOpacity={0.35} />
+    <line x1="0" y1="330" x2="1000" y2="330" stroke="#22D3EE" strokeOpacity={0.2} />
     <Street />
 
     {children}
