@@ -3,7 +3,7 @@
 Web game that teaches data and AI literacy. The player arrives in a city that runs on data, completes district challenges, and earns citizenship. Owner: Khalena. Live demo: https://khalenanassers.github.io/Insight-City-Game/ (GitHub Pages, MIT licensed).
 
 ## Where things stand
-Demo flow: landing (monitor wall) > name > arrival > Dana's four line introduction to data and AI literacy (no questions) > city map > Financial District (Mira) > Chispa AI challenge > result card. Only the Financial District is built. The other five districts wait for player feedback. Plan and status: `docs/demo-plan.md`.
+Last reviewed 2026-12-20. Demo flow: landing (monitor wall) > name > arrival > Dana's four line introduction to data and AI literacy (no questions) > city map > Financial District (Mira) > Chispa AI challenge > result card. Only the Financial District is built. The other five districts wait for player feedback. Plan and status: `docs/demo-plan.md`.
 
 ## Commands
 - `npm install`, then `npm run dev` (port 3000, local only), `npm run build`.
@@ -16,11 +16,12 @@ React 19, TypeScript, Vite 6, Recharts 3, Tailwind v4 (`@tailwindcss/vite`, them
 
 ## Structure
 - `App.tsx`, `types.ts`: `GameState`, scene switch on `GameScene`, save and resume in localStorage (resumes only from the city map).
-- `components/`: one file per scene or piece. Scenes: `LandingPage` (+`MonitorWall`), `CharacterCreation`, `ArrivalScene`, `DistrictSelection`, `FinanceScene`, `ChispaScene`. Question rooms: `QuestionCard` and `PromptBuilder` render inside `RoomStage` (wall screen, desk, `AnswerPad` floor tiles, `DanaBeacon` guide). Other cards: `FinanceResult`, `CitizenCard`. Art: `CityBackdrop` (shared skyline), `ArrivalBackdrop`, `FinanceBackdrop`, `IsoCityMap`, `iso/` helpers.
+- `components/`: one file per scene or piece. Scenes: `LandingPage` (+`MonitorWall`), `CharacterCreation`, `ArrivalScene`, `DistrictSelection`, `FinanceScene`, `ChispaScene`. Question rooms: `QuestionCard` and `PromptBuilder` render inside `RoomStage` (wall screen, desk, `AnswerPad` floor tiles, `DanaBeacon` guide). Charts: `ChartView` (Recharts, loaded on demand) and `chartTheme.ts` (colours and chart summary text, no Recharts import). Other cards: `FinanceResult`, `CitizenCard`. Art: `CityBackdrop` (shared skyline), `ArrivalBackdrop`, `FinanceBackdrop`, `IsoCityMap`, `iso/` helpers.
 - `content/`: questions and text (`finance.ts`, `genai.ts`), format in `types.ts`.
 - `engine/`: pure logic, no network. `dana.ts` (adaptive tutor), `finance.ts` (loan rule, routing, skill states), `genai.ts` (prompt builder scoring), `room.ts` (pad states, which stations a question needs). Each has a `.check.ts`.
 - `docs/`: `art-direction.md`, `demo-plan.md`, `quality-gates.md`, `learning/` (what each stage teaches, the source of truth for content).
 - `scripts/`: `contrast.mjs`, `budget.mjs`, `ui-eval.js` (browser audit snippet).
+- `data/`: `districts.ts` (the six districts, which are built) and `links.ts` (feedback link).
 - `.claude/`: project settings and the `learning-designer` subagent.
 
 ## Question rooms
@@ -37,6 +38,7 @@ Skills live in Khalena's Claude install, not in this repo. This list is the agre
 |---|---|
 | `ui-ux-pro-max` | Accessibility, touch, layout and animation rules when building or reviewing UI. |
 | `design-taste-frontend` | Its hover, motion and one idea per screen rules in the design pass. Not its palette ban: the lavender palette is a deliberate exception. |
+| `superpowers:*` (brainstorming, writing-plans, executing-plans, test-driven-development) | The build workflow for any feature larger than a tweak: design, plan, build test first, review. Plans and specs go in `docs/superpowers/`. |
 | `code-review:code-review` | Review of a step's diff or the whole codebase, at medium effort unless asked. |
 | `skill-safety-auditor` | Before installing any skill, plugin, MCP server or package. |
 | `claude-code-setup:claude-automation-recommender` | Reviewing this setup. |
@@ -45,6 +47,7 @@ Skills live in Khalena's Claude install, not in this repo. This list is the agre
 | `60fps-animation`, `accessible-animation`, `svg-animation`, `micro-interaction`, `glassmorphism` | Motion work (installed 2026-12-18 from iart-ai/web-animation-skills, audited clear). Ignore their CDN, GSAP and Lottie advice: rule 2 bans CDN and the bundle is near budget. |
 | `motionsites-web-builder` | Reference only for landing hero ideas (audited clear). Its media and fonts come from remote CDNs, so never copy those URLs. |
 | Browser pane (`preview_start`, `resize_window`, `javascript_exec`) | Testing the real flow at 390, 768 and 1280 wide. |
+| `khalena-obsidian-vault`, claude-mem | Notes and memory. Status and decisions go in the vault note `Projects/Insight City/Insight City` (never run code inside the vault). claude-mem keeps session memory across days. |
 | `graphify` | Knowledge graph of the code (graphify-out/, local, gitignored). Query it before grepping: `graphify query`, `path`, `explain`. Kept fresh by hooks in `.claude/settings.local.json` and git hooks (`graphify hook install`). Docs are not in the graph yet (AST only). |
 
 Not used: the `threejs-*` skills (the map is SVG, not WebGL), `gsap-web`, `lottie-animation`, `ascii-animation` (extra dependencies or CDN).
@@ -55,16 +58,17 @@ Not used: the `threejs-*` skills (the map is SVG, not WebGL), `gsap-web`, `lotti
 3. Content comes from `docs/learning/`. Do not invent questions that skip a stage's learning objectives. Every number is recomputed two ways. Every shop and figure is invented and says so.
 4. Every new scene needs keyboard access, `prefers-reduced-motion` handling, and a contrast check (`scripts/contrast.mjs`) for any new colour pair.
 5. Reference images are moodboard only. No stock or third party art. All city art is drawn in code.
-6. Test the flow in the browser before calling a change done: `scripts/ui-eval.js` at 390 and 1280, one h1 per screen, no overflow, tap targets 44 px.
-7. Loop per step: build, run `npm run check`, browser check, review, fix, three rounds at most, then commit. Log each round in `docs/quality-gates.md`.
-8. Writing: plain words, no em dashes, no stylistic hyphens in docs. Dialogue lines stay under about 25 words.
-9. Keep the bundle under budget. Recharts is the heavy part: lazy load it before adding another large dependency.
+6. Test the flow in the browser before calling a change done: `scripts/ui-eval.js` at 390, 1024 and 1440, one h1 per screen, no overflow, tap targets 44 px.
+7. Loop per step: build, run `npm run check`, browser check, review, fix, three rounds at most, then commit. Log each round in `docs/quality-gates.md`. If round three still fails, stop and ask Khalena.
+8. Writing: plain words, no em dashes, no stylistic hyphens in docs. Dialogue lines stay under about 25 words. Voice: Dana and Mira are calm and encouraging (name the slip, show the next step, no urgency words). Chispa stays flat so it sounds different.
+9. Keep the bundle under budget (237 of 260 kB gzip now). Recharts already loads on demand, so a new large dependency needs the same treatment.
 
 ## Git
 - Work on a feature branch, then merge into `main`. Pushing to `main` deploys the demo (`.github/workflows/deploy.yml`). Never force push.
 - `vite.config.ts` sets `base` to `/Insight-City-Game/` only when `GITHUB_ACTIONS` is set, so local dev stays at `/`.
 - Commit messages are plain and name the step. End them with the Claude co-author line.
 - Never commit `.claude/settings.local.json`, secrets, or local paths.
+- Several sessions can share this checkout. Before editing, run `git status`. Commit only the files you changed, and never stash, reset or switch someone else's branch.
 
 ## Known gaps
 - Only the Financial District exists. Other districts log "Not built yet".
