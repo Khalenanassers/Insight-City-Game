@@ -6,10 +6,11 @@ interface LandingPageProps {
   onBegin: () => void;
   returningName?: string | null; // a player who finished the tutorial can go straight back to the city
   onContinue?: () => void;
+  onReset?: () => void; // forget the saved game and start again
 }
 
 // The page opens on too much information. Pressing Begin calms the wall and lights the city, then the game starts.
-const LandingPage: React.FC<LandingPageProps> = ({ onBegin, returningName, onContinue }) => {
+const LandingPage: React.FC<LandingPageProps> = ({ onBegin, returningName, onContinue, onReset }) => {
   const [calm, setCalm] = useState(false);
 
   const begin = () => {
@@ -57,6 +58,15 @@ const LandingPage: React.FC<LandingPageProps> = ({ onBegin, returningName, onCon
           </button>
         )}
         <p className="mt-3 text-sm text-ink/70">About 7 minutes. No sign up.</p>
+        {returningName && onReset && (
+          <button
+            type="button"
+            onClick={() => { if (window.confirm('Start over? Your saved game on this device will be erased.')) onReset(); }}
+            className="mt-1 min-h-11 px-3 text-sm text-ink/80 underline underline-offset-4 hover:text-cyan focus:outline-none focus:ring-4 focus:ring-cyan/50 rounded"
+          >
+            Start over
+          </button>
+        )}
       </div>
     </div>
   );

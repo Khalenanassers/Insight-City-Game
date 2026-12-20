@@ -1,4 +1,5 @@
 import React from 'react';
+import { FEEDBACK_URL } from '../data/links';
 import { FINANCE_BY_ID, FINANCE_SKILLS, MISCONCEPTION_TEXT, SKILL_TEXT } from '../content/finance';
 import { AI_SKILLS, AI_SKILL_TEXT, ALL_STRONG_AI, GM_TEXT, VERIFY_EXTRA } from '../content/genai';
 import { loanConsequence, passed, skillStates, sureWrongCount, trainNext } from '../engine/finance';
@@ -112,6 +113,14 @@ const FinanceResult: React.FC<FinanceResultProps> = ({ records, onDone, onPracti
       >
         Back to the city
       </button>
+      <a
+        href={FEEDBACK_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block text-center mt-3 min-h-11 py-2 text-cyan underline underline-offset-4 hover:text-lavender focus:outline-none focus:ring-4 focus:ring-cyan/50 rounded"
+      >
+        Tell us what you think (opens GitHub, new tab)
+      </a>
     </section>
   );
 };

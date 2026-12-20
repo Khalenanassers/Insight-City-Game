@@ -97,6 +97,12 @@ const App: React.FC = () => {
     });
   }, []);
 
+  // Forget the saved game and go back to a clean landing page.
+  const handleReset = () => {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (error) { console.error('Failed to clear the saved game', error); }
+    setGameState(INITIAL_STATE);
+  };
+
   const handleBeginJourney = () => {
     updateGameState({ currentScene: GameScene.CHARACTER_CREATION });
   };
@@ -136,7 +142,7 @@ const App: React.FC = () => {
   const renderScene = () => {
     switch (gameState.currentScene) {
       case GameScene.LANDING:
-        return <LandingPage onBegin={handleBeginJourney} returningName={gameState.danaModel ? gameState.playerName : null} onContinue={() => updateGameState({ currentScene: GameScene.DISTRICT_SELECTION })} />;
+        return <LandingPage onBegin={handleBeginJourney} returningName={gameState.danaModel ? gameState.playerName : null} onContinue={() => updateGameState({ currentScene: GameScene.DISTRICT_SELECTION })} onReset={handleReset} />;
       case GameScene.CHARACTER_CREATION:
         return <CharacterCreation onSubmit={handleNameSubmit} />;
       case GameScene.ARRIVAL:
