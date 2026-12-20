@@ -535,18 +535,22 @@ Result card and tracking:
 - Stage tagging: `stage: 1` for all, skill ids as above (open question 9).
 - Privacy line is part of g3 `feedback.correct`. No component.
 
-## Open questions (for Khalena)
-1. **Assistant name.** Decided: Chispa (2026-12-17). Not checked against existing products.
-2. **How many Sends in g1?** Recommendation: 2, and g2 uses the last one, one reason: it teaches iterate (read the What changed panel, then fix the prompt). Cost: about 10 seconds more.
-3. **Leading beats everything?** Currently one LEAD chip forces tier `leading` even with all five good chips. Recommendation: yes, one reason: it shows that one bad line bends the answer.
-4. **One partial answer for every partial set.** A player with Format on and Check off sees a loose paragraph that ignores the format. Recommendation: accept for the demo, one reason: four tiers keep the build small. Later: write one partial answer per missing chip.
-5. **Own "Train next" for the AI row?** Recommendation: no, one shared "Train next", one reason: one action is easier to follow than two.
-6. **Confidence step before the first Send?** Recommendation: yes, one reason: "sure" and a leading or empty prompt is the best signal here. If 90 seconds is too tight, cut the typed reply, not the confidence step.
-7. **g3 variant where the right answer is the shortest?** Recommendation: yes before testing with people, one reason: g3 leans to "the longest is right".
-8. **Keep "ask the AI for questions and assumptions first" as taught?** Not in the Anthropic, OpenAI or Google pages I read, only in third party articles. Recommendation: keep it, labelled "good practice", one reason: it applies the verified principles (give context, the AI lacks your background).
-9. **Stage field for the add on.** Recommendation: `stage: 1` for all, one reason: no new stage number in the save data.
-10. **In the none tier, 3 of 4 claims are right by luck.** The lesson is "you cannot tell a guess from a fact without checking". Recommendation: keep, one reason: it is the strongest case for verifying. Risk: a player may conclude "the AI is fine without data". The feedback says it was luck.
-11. **Update `docs/demo-plan.md`.** It still says g1 is multiple choice and the chips are optional. Recommendation: update after this review (I was not asked to edit it).
+## Decisions (settled 2026-12-20, for Khalena to check)
+Each recommendation below is adopted. Seven are already how the demo works. Two need work later (7 and 11 below are noted).
+
+| # | Question | Decision | State |
+|---|---|---|---|
+| 1 | Assistant name | Keep Chispa. A web search found no AI assistant with that name. The one product found is a dating app, `chispa-app.com`, in another field. Low risk for a free teaching game. Say so if the game ever goes commercial. | Settled |
+| 2 | Sends in g1 | 2, and g2 uses the last one. It teaches iterate. | Built |
+| 3 | Leading beats everything | Yes. One leading line bends the answer even with all five good chips. | Built |
+| 4 | One partial answer for every partial set | Accept for the demo. Later, one partial answer per missing chip. | Settled, later work |
+| 5 | Own "Train next" for the AI row | No. One shared "Train next". | Built |
+| 6 | Confidence step before the first Send | Yes. If time is tight, cut the typed reply, not the confidence step. | Built |
+| 7 | g3 variant where the right answer is the shortest | Yes, before testing with many people. g3 leans to "the longest is right". | Settled, not written yet |
+| 8 | Keep "ask the AI for questions and assumptions first" | Keep, labelled "good practice", no vendor citation. | Built |
+| 9 | Stage field | `stage: 1` for all. | Built |
+| 10 | None tier, 3 of 4 claims right by luck | Keep. The feedback says it was luck. Watch player feedback for "the AI is fine without data". | Built |
+| 11 | Update `docs/demo-plan.md` | No longer needed: the demo plan does not describe g1 as multiple choice any more. | Closed |
 
 ## Sources
 Repo: `docs/demo-plan.md`, `docs/learning/README.md`, `question-schema.md`, `dana-adaptive-tutor.md`, `01-financial-district.md`.

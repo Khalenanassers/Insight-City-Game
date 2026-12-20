@@ -23,7 +23,7 @@ export const loanConsequence = (amount: number, usual: number, latest: number): 
   return { payment, shareUsual, shareLatest: payment / latest, limitPayment, maxLoan: limitPayment * PAYMENTS, verdict };
 };
 
-/** Which question comes next. Wrong axis or loan answers serve a variant, once more if wrong again. */
+/** Which question comes next. Wrong axis or loan answers serve a variant, once more if wrong again. A right loan answer serves q5d. */
 export const nextQuestionId = (id: string, correct: boolean): string | null => {
   switch (id) {
     case 'fin_q1': return 'fin_q2';
@@ -32,8 +32,9 @@ export const nextQuestionId = (id: string, correct: boolean): string | null => {
     case 'fin_q4': return correct ? 'fin_q5' : 'fin_q4b';
     case 'fin_q4b': return correct ? 'fin_q5' : 'fin_q4c';
     case 'fin_q4c': return 'fin_q5';
-    case 'fin_q5': return correct ? null : 'fin_q5b';
-    case 'fin_q5b': return correct ? null : 'fin_q5c';
+    // A right answer on q5 or q5b leads to q5d, where the full request is right, so cutting the amount is not the habit that sticks.
+    case 'fin_q5': return correct ? 'fin_q5d' : 'fin_q5b';
+    case 'fin_q5b': return correct ? 'fin_q5d' : 'fin_q5c';
     default: return null;
   }
 };

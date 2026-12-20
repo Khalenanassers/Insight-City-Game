@@ -55,7 +55,7 @@ GitHub Pages, workflow already in `.github/workflows/deploy.yml`. Blocker: the r
 | Item | Status |
 |---|---|
 | Visual style, map, landing, tutorial look | done |
-| Content docs, question schema | done (Finance two shop rewrite done, needs Khalena's review and `fin_q5d`) |
+| Content docs, question schema | done (`fin_q5d` written 2026-12-20, Finance still needs Khalena's review) |
 | Dana adaptive tutor spec | written, not built |
 | `learning-designer` subagent | created |
 | Adaptive engine (`engine/dana.ts`, tested) and question types | done |
@@ -85,3 +85,5 @@ Cut line: steps 1, 2, 6 and 11 close the demo. The rest can move to the next pha
 
 ### Close-out result (2026-12-20)
 Done: live site played end to end at 390 wide, whole codebase review round, street reflection background, Recharts loaded on demand (first screens 104 kB gzip, chart chunk loads during Mira's intro), Start over button, feedback link, 1024 wide audit (seven screens clean), README refresh. Not done: real phone speed check, `fin_q5d`, the ten Chispa content decisions, sharing with players.
+
+Update 2026-12-20: `fin_q5d` is written and live in the flow (after a right q5 or q5b). The ten Chispa content decisions are settled in `docs/learning/01b-genai-assistant.md`, pending Khalena's check. Still to write: a g3 variant where the shortest answer is right.

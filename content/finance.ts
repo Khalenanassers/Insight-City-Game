@@ -9,6 +9,8 @@ const CAFE = { name: 'Harbor Cafe', values: [40, 42, 41, 55, 58, 56] };
 const BAKERY = { name: 'Dock Bakery', values: [8, 9, 8, 20, 9, 12] };
 const FLORIST = { name: 'Pier Florist', values: [20, 22, 21, 33, 35, 34] };
 const BOOKS = { name: 'Mill Books', values: [50, 52, 51, 52, 83, 50] };
+const REED = { name: 'Reed Tea', values: [60, 62, 61, 80, 82, 81] };
+const OAK = { name: 'Oak Cycles', values: [30, 31, 29, 31, 52, 30] };
 
 const line = (series: LineChartData['series'], extra: Partial<LineChartData> = {}): LineChartData => ({
   type: 'line', unit: UNIT, labels: MONTHS, series, ...extra,
@@ -219,6 +221,30 @@ export const FINANCE_QUESTIONS: Question[] = [
     },
     hints: ['Compare the new months with the whole range before the display, not only with June.', 'Before the display the lowest was 94 and the highest 105. Are 102 to 104 outside that?'],
   },
+  {
+    id: 'fin_q5d', stage: 1, skill: 'change_vs_noise', kind: 'apply', difficulty: 3, variantOf: 'fin_q5',
+    story: `Mira: One more pair, same rule, same 10 payments. Invented archive. This time, lend what a shop asked for whenever the rule allows it. ${LOAN_NOTE}`,
+    prompt: 'Which choice follows the rule, backs the shop whose change looks real, and lends the amount asked?',
+    chart: line([REED, OAK]),
+    table: { headers: ['', REED.name, OAK.name], rows: [['Usual monthly sales (Jan to Mar average)', 61, 30], ['Loan asked', 100, 90], ['Payment per month (loan / 10)', 10, 9]] },
+    loan: { reed: { name: REED.name, asked: 100, usual: 61, latest: 81 }, oak: { name: OAK.name, asked: 90, usual: 30, latest: 30 } },
+    options: [
+      { id: 'A', text: 'Back Oak Cycles with the full 90, May was strong', misconception: 'fM3', meta: { shop: 'oak', amount: 90 } },
+      { id: 'B', text: 'Back Reed Tea with 50, a smaller loan is safer', misconception: 'fM18', meta: { shop: 'reed', amount: 50 } },
+      { id: 'C', text: 'Back Reed Tea with the full 100, the rule allows it', meta: { shop: 'reed', amount: 100 } },
+      { id: 'D', text: 'Back neither shop, both charts are too noisy', misconception: 'fM15', meta: { shop: 'none', amount: 0 } },
+    ],
+    correct: 'C',
+    feedback: {
+      correct: 'Yes. Reed Tea moved from about 61 to about 81 and stayed for 3 months, with a usual swing of 2. A loan of 100 costs 10 a month, 16.4% of 61. The rule allows up to 12.2 a month, so the full amount is safe. Oak Cycles jumped to 52 in May, then went back to 30.',
+      byOption: {
+        A: 'May\'s 52 was followed by 30. One point is not a new level. A loan of 90 costs 9 a month, 30.0% of the usual 30, over the limit. The most the rule allows is 60.',
+        B: 'You picked the right shop, and the rule allows more. A loan of 50 costs 5 a month, 8.2% of 61, well under the 12.2 limit. A smaller loan is safe, but it is not the best answer here. The rule allows the full 100.',
+        D: 'Reed Tea\'s change is 20 credits against a usual swing of 2, and it held 3 months, which is a signal worth using. A loan of 100 stays within the rule even in the worst case (16.4%). Doing nothing throws the evidence away.',
+      },
+    },
+    hints: ['Test each loan against the usual sales, and ask whether the full amount fits.', 'The monthly limit is 20% of usual sales: about 12.2 for Reed Tea, 6 for Oak Cycles. Compare each payment with it.'],
+  },
 ];
 
 export const FINANCE_BY_ID: Record<string, Question> = Object.fromEntries(FINANCE_QUESTIONS.map(q => [q.id, q]));
@@ -281,4 +307,5 @@ export const MISCONCEPTION_TEXT: Record<string, string> = {
   fM15: 'any noise meaning there is nothing to use',
   fM16: 'a small rise proving there is no effect',
   fM17: 'one case proving a rule',
+  fM18: 'a smaller loan always being the better choice',
 };

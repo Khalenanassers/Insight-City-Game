@@ -49,6 +49,7 @@ Time series, peak, percent change, base (the starting value), spike, level shift
 | M15 | Any noise means there is nothing to use, so do nothing. | q5, q5b |
 | M16 | A small rise inside the usual swings proves no effect. | q5c |
 | M17 | One case proves a rule. | q5c |
+| M18 | A smaller loan is always the safer, better choice. | q5d |
 
 ## Shared dataset (all five questions)
 Monthly sales in thousand credits. Invented.
@@ -259,6 +260,33 @@ New shops, same rules. Invented. Monthly sales:
 - hints: 1 "Which shop's high months stayed high?" 2 "Limit per month: about 4.2 for the florist, 10.2 for the books. Compare each payment with it."
 - Arithmetic: florist 60 / 10 = 6; 6 / 21 = 28.6%; limit 0.20 x 21 = 4.2, max loan 42; 35 / 10 = 3.5; 3.5 / 21 = 16.7%; 3.5 is under 4.2. Books 150 / 10 = 15; 15 / 51 = 29.4%; limit 0.20 x 51 = 10.2, max loan 102; 150 is over. Usual: florist (20 + 22 + 21) / 3 = 63 / 3 = 21 (20 + 22 = 42 = 2 x 21); books (50 + 52 + 51) / 3 = 153 / 3 = 51 (50 + 52 = 102 = 2 x 51). After level: florist (33 + 35 + 34) / 3 = 34; 34 minus 21 = 13. Books May jump: 83 minus 52 = 31; 31 / 52 = 59.6%.
 
+#### fin_q5d (variant of fin_q5), difficulty 3, the full request is right
+Written 2026-12-20 to break the "never the full amount" pattern. Served after a right answer on q5 or q5b. Invented. Monthly sales:
+
+| Month | Jan | Feb | Mar | Apr | May | Jun |
+|---|---|---|---|---|---|---|
+| Reed Tea | 60 | 62 | 61 | 80 | 82 | 81 |
+| Oak Cycles | 30 | 31 | 29 | 31 | 52 | 30 |
+
+- loan table: usual sales Reed 61, Oak 30. Loan asked Reed 100, Oak 90. Payment per month Reed 10, Oak 9.
+- story: "Mira: One more pair, same rule, same 10 payments. Invented archive. This time, lend what a shop asked for whenever the rule allows it." plus the loan note.
+- prompt: Which choice follows the rule, backs the shop whose change looks real, and lends the amount asked?
+
+| Option | Text | Misconception | Decision and amount |
+|---|---|---|---|
+| A | Back Oak Cycles with the full 90, May was strong | M3 | oak, 90 |
+| B | Back Reed Tea with 50, a smaller loan is safer | M18 | reed, 50 |
+| **C** | **Back Reed Tea with the full 100, the rule allows it** | correct | reed, 100 |
+| D | Back neither shop, both charts are too noisy | M15 | none, 0 |
+
+- feedback.correct: "Yes. Reed Tea moved from about 61 to about 81 and stayed for 3 months, with a usual swing of 2. A loan of 100 costs 10 a month, 16.4% of 61. The rule allows up to 12.2 a month, so the full amount is safe. Oak Cycles jumped to 52 in May, then went back to 30."
+- feedback.byOption:
+  - A: "May's 52 was followed by 30. One point is not a new level. A loan of 90 costs 9 a month, 30.0% of the usual 30, over the limit. The most the rule allows is 60."
+  - B: "You picked the right shop, and the rule allows more. A loan of 50 costs 5 a month, 8.2% of 61, well under the 12.2 limit. A smaller loan is safe, but it is not the best answer here. The rule allows the full 100."
+  - D: "Reed Tea's change is 20 credits against a usual swing of 2, and it held 3 months, which is a signal worth using. A loan of 100 stays within the rule even in the worst case (16.4%). Doing nothing throws the evidence away."
+- hints: 1 "Test each loan against the usual sales, and ask whether the full amount fits." 2 "The monthly limit is 20% of usual sales: about 12.2 for Reed Tea, 6 for Oak Cycles. Compare each payment with it."
+- Arithmetic: Reed usual (60 + 62 + 61) / 3 = 183 / 3 = 61 (60 + 62 = 122 = 2 x 61). After level (80 + 82 + 81) / 3 = 243 / 3 = 81 (80 + 82 = 162 = 2 x 81); 81 minus 61 = 20; usual swing 62 minus 60 = 2. Loan 100: 100 / 10 = 10; 10 / 61 = 0.1639 = 16.4% (61 x 0.164 = 10.0); limit 0.20 x 61 = 12.2, max loan 122, so 100 is within. Loan 50: 5 / 61 = 8.2% (61 x 0.082 = 5.0). Oak usual (30 + 31 + 29) / 3 = 90 / 3 = 30 (29 + 31 = 60 = 2 x 30). May jump 52 minus 31 = 21, back to 30 in June. Loan 90: 90 / 10 = 9; 9 / 30 = 30.0% (30 x 0.30 = 9); limit 0.20 x 30 = 6, max loan 60, so 90 is over.
+
 #### fin_q5c (variant of fin_q5), difficulty 3, no loan, a claim
 - chart `line`: Lane Print monthly sales (thousand credits, invented). Jan 100, Feb 94, Mar 103, Apr 97, May 105, Jun 99. A marker after June: "New window display installed". Then Jul 104, Aug 102, Sep 103.
 - story: "Mira: Lane Print fitted a new window display at the end of June. Invented data. The bank is asked to pay for the same display in ten more shops."
@@ -312,7 +340,7 @@ q5 slider and consequence display:
 Checks: 2.5 / 41 = 0.0610; 7.5 / 41 = 0.1829; 8.2 / 41 = 0.2000; 1 / 8.33 = 0.1200.
 
 Variants and flow:
-- Selection order for a repeated skill: q4 wrong, serve `fin_q4b`, then `fin_q4c` if wrong again. q5 wrong, serve `fin_q5b` after the result card, then `fin_q5c`. `variantOf` points to the base question.
+- Selection order for a repeated skill: q4 wrong, serve `fin_q4b`, then `fin_q4c` if wrong again. q5 wrong, serve `fin_q5b`, then `fin_q5c`. q5 or q5b right, serve `fin_q5d`, where the full request is right. `variantOf` points to the base question.
 - Store the answer confidence and hints per question (see Dana spec) so the result card can compute the states below.
 
 ---
@@ -379,13 +407,13 @@ The Financial District landmark lights up in blue on the city map, and the citiz
 | 6 | Arithmetic checked two ways | Pass. All numbers above were computed twice. |
 | 7 | Data invented and said so | Pass. The 20% rule is a simplified teaching rule, said in the story hook. |
 | 8 | Feedback reusable next stage | Pass (percent from the start, axis start, usual level, worst case). |
-| 9 | Nothing leaks, no pattern | Partial. In q5, q5b the right answer is a smaller amount and q5c is "too early". A player may learn "never the full amount". Fix: add a variant where the full request is right (see open questions). |
+| 9 | Nothing leaks, no pattern | Partial. In q5, q5b the right answer is a smaller amount and q5c is "too early". A player may learn "never the full amount". Fixed 2026-12-20 with `fin_q5d`, where the full request is right. |
 | 10 | Reading level | Pass, short sentences. Option "worst case" is named once in feedback and defined in the story. |
 
 ## Open questions (for Khalena)
 - **Lock the slider to the option amount?** Recommendation: yes for the demo (preview only), one reason: free amounts match no option and break grading. A free slider needs a new grading rule.
 - **Is the 20% rule too invented?** Recommendation: keep it, with the "invented" tag. Real lenders look at profit and cash flow, not sales alone. Unverified against any real standard, so it is not presented as one.
-- **Add a q5d where the full request is right?** Recommendation: yes before real player testing, to break the "never the full amount" pattern. Not written yet.
+- **Add a q5d where the full request is right?** Done 2026-12-20. Served after a right answer on q5 or q5b.
 - **Should `strong` players skip q1?** Recommendation: no for the demo, it is the 20 second warm up.
 - **Variants for q1 to q3?** Not written. The tutor repeats mostly critique and apply skills. Recommendation: write them after the first test with people.
 - **Hard stage gate on q4?** Recommendation: no (Dana never blocks). Pass criteria above only changes the card text.

@@ -34,6 +34,18 @@ for (const q of FINANCE_QUESTIONS.filter(x => x.loan)) {
     if (o.id === q.correct) assert.equal(loanConsequence(o.meta!.amount, shop.usual, shop.latest).verdict, 'within');
   }
 }
+// q5d: the full request is the right answer, and cutting it or backing the spike shop is not
+near(loanConsequence(100, 61, 81).shareUsual, 0.1639); assert.equal(loanConsequence(100, 61, 81).verdict, 'within');
+near(loanConsequence(100, 61, 81).maxLoan, 122, 0.001);
+near(loanConsequence(50, 61, 81).shareUsual, 0.082); assert.equal(loanConsequence(50, 61, 81).verdict, 'within');
+near(loanConsequence(90, 30, 30).shareUsual, 0.3); assert.equal(loanConsequence(90, 30, 30).verdict, 'over');
+near(loanConsequence(90, 30, 30).maxLoan, 60, 0.001);
+{
+  const q = FINANCE_QUESTIONS.find(x => x.id === 'fin_q5d')!;
+  assert.equal(q.options.find(o => o.id === q.correct)!.meta!.amount, q.loan!.reed.asked, 'q5d: the right answer is the full request');
+  const usual = (v: number[]) => (v[0] + v[1] + v[2]) / 3;
+  assert.equal(usual([60, 62, 61]), 61); assert.equal(usual([30, 31, 29]), 30); // two ways: 60 + 62 = 2 x 61, 29 + 31 = 2 x 30
+}
 // Full-amount wrong options really break the rule
 near(loanConsequence(100, 41, 56).shareUsual, 0.2439);
 assert.equal(loanConsequence(20, 25 / 3, 12).verdict, 'over');
@@ -61,12 +73,15 @@ assert.equal(nextQuestionId('fin_q4', true), 'fin_q5');
 assert.equal(nextQuestionId('fin_q4', false), 'fin_q4b');
 assert.equal(nextQuestionId('fin_q4b', false), 'fin_q4c');
 assert.equal(nextQuestionId('fin_q4c', false), 'fin_q5');
-assert.equal(nextQuestionId('fin_q5', true), null);
+assert.equal(nextQuestionId('fin_q5', true), 'fin_q5d');
 assert.equal(nextQuestionId('fin_q5', false), 'fin_q5b');
+assert.equal(nextQuestionId('fin_q5b', true), 'fin_q5d');
 assert.equal(nextQuestionId('fin_q5b', false), 'fin_q5c');
+assert.equal(nextQuestionId('fin_q5d', true), null);
+assert.equal(nextQuestionId('fin_q5d', false), null);
 assert.equal(nextQuestionId('fin_q5c', false), null);
 // every routed id exists
-for (const id of ['fin_q1', 'fin_q2', 'fin_q3', 'fin_q4', 'fin_q4b', 'fin_q4c', 'fin_q5', 'fin_q5b', 'fin_q5c']) {
+for (const id of ['fin_q1', 'fin_q2', 'fin_q3', 'fin_q4', 'fin_q4b', 'fin_q4c', 'fin_q5', 'fin_q5b', 'fin_q5c', 'fin_q5d']) {
   for (const c of [true, false]) { const n = nextQuestionId(id, c); assert.ok(n === null || FINANCE_QUESTIONS.some(q => q.id === n), `${id} -> ${n}`); }
 }
 

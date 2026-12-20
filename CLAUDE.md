@@ -69,11 +69,11 @@ Not used: the `threejs-*` skills (the map is SVG, not WebGL), `gsap-web`, `lotti
 ## Known gaps
 - Only the Financial District exists. Other districts log "Not built yet".
 - Not built from `01b`: other versions of the check question after a miss, typed reply animation for Chispa.
-- `fin_q5d` (full amount is the right answer) is not written. The 20% loan rule is tagged invented.
+- The 20% loan rule is tagged invented. `fin_q5d` (full amount is right) is written and serves after a right q5 or q5b.
+- Chispa content: decisions settled 2026-12-20 in `docs/learning/01b-genai-assistant.md`. Still to write: a g3 variant where the shortest answer is right, and one partial answer per missing chip.
 - Dana's profile stays `steady` (no placement quiz). Moving it from stage answers is planned, not built.
 - Reduced motion is covered by CSS rules and checked by reading them, not with the OS setting on. Animation speed was not measured on a real phone.
 - The feedback link opens a GitHub issue, which needs a free account. Swap `data/links.ts` for a form link if that blocks players.
-- Open content decisions are listed in `docs/learning/01b-genai-assistant.md` (defaults assumed).
 
 ## Next steps
 The close-out plan in `docs/demo-plan.md` is done except sharing the link with real players. Then pick the next district from what they say.
