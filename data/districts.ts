@@ -34,6 +34,10 @@ export interface District {
   buildings: Building[];
 }
 
+/** Districts a player can enter today. The others show an "Under construction" sign on the map and wait for player feedback. */
+export const BUILT_IDS: string[] = ['financial'];
+export const isBuilt = (d: District): boolean => BUILT_IDS.includes(d.id);
+
 export const DISTRICTS: District[] = [
   {
     id: 'financial',

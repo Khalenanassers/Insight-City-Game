@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { DISTRICTS } from '../data/districts';
+import React, { useEffect, useRef, useState } from 'react';
+import { DISTRICTS, isBuilt } from '../data/districts';
 import type { District } from '../data/districts';
 import IsoCityMap from './IsoCityMap';
 
@@ -11,6 +11,7 @@ interface DistrictSelectionProps {
 // Phone layout: a list of cards. The isometric map takes over from the md breakpoint up.
 const DistrictCard: React.FC<{ district: District; onSelect: () => void; done?: boolean }> = ({ district, onSelect, done }) => {
     const Icon = district.icon;
+    const built = isBuilt(district);
     return (
         <button
             onClick={onSelect}
@@ -21,6 +22,8 @@ const DistrictCard: React.FC<{ district: District; onSelect: () => void; done?: 
             <span>
                 <span className="block font-display text-base" style={{ color: district.accent }}>
                     {district.order}. {district.name}{done && <span className="ml-2 text-success text-sm">✓ Done</span>}
+                    {built && !done && <span className="ml-2 text-sm font-bold text-deep bg-cyan rounded px-2 py-0.5">Start here</span>}
+                    {!built && <span className="ml-2 text-xs font-bold text-warn border border-warn rounded px-1.5 py-0.5">UNDER CONSTRUCTION</span>}
                 </span>
                 <span className="block text-sm text-ink/80">{district.description}</span>
             </span>
@@ -35,6 +38,15 @@ const DistrictSelection: React.FC<DistrictSelectionProps> = ({ onSelect, complet
         const el = pan.current;
         if (el) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
     }, []);
+
+    // Picking a district that is not built yet explains why nothing happens, and points to the open one.
+    const [notice, setNotice] = useState<string | null>(null);
+    const choose = (name: string) => {
+        const d = DISTRICTS.find(x => x.name === name);
+        if (d && !isBuilt(d)) { setNotice(`${d.name} is under construction. Start with the Financial District.`); return; }
+        setNotice(null);
+        onSelect(name);
+    };
 
     return (
         <div
@@ -51,14 +63,15 @@ const DistrictSelection: React.FC<DistrictSelectionProps> = ({ onSelect, complet
 
             <div ref={pan} className="w-full max-w-6xl overflow-x-auto md:overflow-visible">
                 <div className="min-w-[720px] md:min-w-0">
-                    <IsoCityMap onSelect={onSelect} completed={completed} />
+                    <IsoCityMap onSelect={choose} completed={completed} />
                 </div>
             </div>
 
+            <p role="status" className="min-h-6 text-center text-warn font-semibold mb-2">{notice}</p>
             <p className="md:hidden text-sm text-ink/70 mt-1 mb-2">Drag the map sideways, or pick from the list.</p>
             <div className="md:hidden grid grid-cols-1 gap-3 w-full max-w-xl">
                 {DISTRICTS.map(district => (
-                    <DistrictCard key={district.id} district={district} done={completed.includes(district.name)} onSelect={() => onSelect(district.name)} />
+                    <DistrictCard key={district.id} district={district} done={completed.includes(district.name)} onSelect={() => choose(district.name)} />
                 ))}
             </div>
         </div>

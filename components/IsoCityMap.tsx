@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { DISTRICTS } from '../data/districts';
+import { DISTRICTS, isBuilt } from '../data/districts';
 import type { District, Building } from '../data/districts';
 import IsoBlock from './iso/IsoBlock';
 import { project, pts, mix } from './iso/iso';
@@ -124,6 +124,7 @@ const DistrictLabel: React.FC<{ district: District; done: boolean }> = React.mem
     : project(district.plot.x + PLOT.size, district.plot.y + PLOT.size, BASE_Z);
   const lead = tower ? -40 : 16; // the tower top is a wide diamond, so the pill clears its back edge
   const drop = tower ? -52 : 28;
+  const built = isBuilt(district);
   const text = `${done ? '✓ ' : ''}${district.order}  ${district.shortName}`; // a mark with the colour, so progress is not colour alone
   const width = text.length * 8.6 + 24;
   return (
@@ -136,6 +137,22 @@ const DistrictLabel: React.FC<{ district: District; done: boolean }> = React.mem
         <text textAnchor="middle" y={5} fontSize={14} fill="#E8ECFF" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.04em' }}>
           {text}
         </text>
+        {built ? (
+          // The one open district: a bright "Start here" tag under the label with an arrow up to it, pulsing so the eye finds it first.
+          <g transform="translate(0,30)" className="holo-pulse">
+            <polygon points="-7,-4 7,-4 0,-13" fill="#22D3EE" />
+            <rect x={-52} y={-4} width={104} height={26} rx={13} fill="#22D3EE" />
+            <text textAnchor="middle" y={14} fontSize={14} fontWeight={700} fill="#0B1030">Start here</text>
+          </g>
+        ) : (
+          // A work sign under the label: amber on navy with hazard stripes at both ends, wide enough that the text clears them.
+          <g transform="translate(0,28)">
+            <rect x={-86} y={-11} width={172} height={22} rx={4} fill="#0B1030" fillOpacity={0.92} stroke="#FBBF24" strokeWidth={1.2} />
+            <rect x={-86} y={-11} width={12} height={22} fill="url(#iso-hazard)" />
+            <rect x={74} y={-11} width={12} height={22} fill="url(#iso-hazard)" />
+            <text textAnchor="middle" y={4} fontSize={11} fontWeight={700} fill="#FBBF24" style={{ letterSpacing: '0.05em' }}>UNDER CONSTRUCTION</text>
+          </g>
+        )}
       </g>
     </g>
   );
@@ -167,13 +184,17 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect = noop, decorative = f
   return (
     <div className="w-full">
       <svg
-        viewBox="-360 -140 880 580"
+        viewBox="-360 -150 880 640"
         className={decorative ? 'w-full h-auto' : 'w-full h-auto max-h-[72vh]'}
         {...(decorative
           ? { 'aria-hidden': true }
           : { role: 'group', 'aria-label': 'Isometric map of the six Insight City districts' })}
       >
         <defs>
+          <pattern id="iso-hazard" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="8" fill="#0B1030" />
+            <rect width="4" height="8" fill="#FBBF24" />
+          </pattern>
           <filter id="iso-soft" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="34" />
           </filter>
@@ -197,16 +218,17 @@ const IsoCityMap: React.FC<IsoCityMapProps> = ({ onSelect = noop, decorative = f
       </svg>
 
       {!decorative && (
-      <div className="min-h-[76px] text-center px-4 max-w-sm mx-auto" aria-live="polite">
+      <div className="min-h-[76px] text-center px-4 max-w-sm mx-0 sticky left-0 w-[calc(100vw-2rem)] md:mx-auto md:static md:w-auto" aria-live="polite">
         {active ? (
           <>
             <p className="font-display text-lg" style={{ color: active.accent }}>
               {active.order}. {active.name}
             </p>
             <p className="text-ink/80">{active.description}</p>
+            {!isBuilt(active) && <p className="text-warn font-semibold">Under construction. It opens after player feedback.</p>}
           </>
         ) : (
-          <p className="text-ink/70">Tap or point at a district to see what it tests. Numbers show the recommended order.</p>
+          <p className="text-ink/70">Start with the Financial District, it is the one that is open. Point at any district to see what it will test.</p>
         )}
       </div>
       )}
