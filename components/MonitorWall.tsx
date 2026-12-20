@@ -70,7 +70,7 @@ const MonitorWall: React.FC<{ calm: boolean }> = ({ calm }) => (
     aria-hidden="true"
     style={{ opacity: calm ? 0.12 : 1, filter: calm ? 'blur(3px)' : 'none', transition: 'opacity 0.7s ease, filter 0.7s ease' }}
   >
-    <div className="overflow-hidden border-b border-cyan/30 bg-deep/80 py-1">
+    <div className="overflow-hidden border-b border-cyan/30 bg-deep/80 py-1 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
       <div className="wall-marquee whitespace-nowrap text-xs font-mono text-amber font-bold">
         {[...HEADLINES, ...HEADLINES].map((h, i) => <span key={i} className="mx-6">{h}</span>)}
       </div>
@@ -83,6 +83,8 @@ const MonitorWall: React.FC<{ calm: boolean }> = ({ calm }) => (
         </div>
       ))}
     </div>
+    {/* a soft dark pool behind the welcome card, so the card wins over the wall */}
+    <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 55% 55% at 50% 42%, rgba(11,16,48,0.78), rgba(11,16,48,0) 100%)' }} />
     {/* fade the wall into the city below it */}
     <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-deep" />
   </div>

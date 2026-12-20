@@ -148,11 +148,11 @@
     repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-violet) 28%, transparent) 0 1px, transparent 1px 64px); }
 
 .room-sign { padding: 0.25rem 0.25rem 0; }
-.room-screen, .room-desk { padding: 1rem; border-radius: 1rem; border: 2px solid color-mix(in srgb, var(--color-violet) 70%, transparent);
+.room-screen, .room-desk { padding: 0.75rem 1rem; border-radius: 1rem; border: 2px solid color-mix(in srgb, var(--color-violet) 70%, transparent);
   background: color-mix(in srgb, var(--color-deep) 75%, transparent); box-shadow: 0 0 40px color-mix(in srgb, var(--color-violet) 25%, transparent); }
 .room-desk { border-color: color-mix(in srgb, var(--color-cyan) 55%, transparent); }
 .room-pads { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
-@media (min-width: 768px) { .room-pads { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 768px) { .room-pads { grid-template-columns: 1fr 1fr; } .pad { padding: 0.75rem 1rem; } }
 
 /* Answer pad (components/AnswerPad.tsx): a floor tile with a visible edge */
 .pad { width: 100%; min-height: 2.75rem; padding: 1rem; text-align: left; font-weight: 600; color: var(--color-ink); border-radius: 0.75rem; border: 2px solid var(--color-violet);

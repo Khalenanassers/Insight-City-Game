@@ -37,12 +37,12 @@ const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads,
   return (
   <div ref={root} className={`w-full min-h-[calc(100svh-5rem)] flex flex-col text-left text-ink room-enter ${focused ? 'room-focus' : ''}`}>
     <div className="room-back">
-      <div className="w-full max-w-3xl mx-auto space-y-4 pb-6">
+      <div className="w-full max-w-3xl lg:max-w-4xl mx-auto space-y-3 pb-4 md:pb-5">
         <div className="room-sign">{sign}</div>
         {stations.includes('wall') && wall && (
           <section className="room-screen" aria-label="Wall screen">
             {enlargeable && (
-              <div className="flex justify-end mb-2">
+              <div className="flex justify-end mb-1">
                 <button type="button" aria-pressed={focused} onClick={() => setFocused(f => !f)} className="room-zoom">
                   {focused ? 'Back to room' : 'Enlarge chart'}
                 </button>
@@ -54,7 +54,7 @@ const RoomStage: React.FC<RoomStageProps> = ({ stations, sign, wall, desk, pads,
       </div>
     </div>
     <div className="room-front" inert={focused}>
-      <div className="w-full max-w-3xl mx-auto space-y-4 pt-6">
+      <div className="w-full max-w-3xl lg:max-w-4xl mx-auto space-y-3 pt-4 md:pt-5">
         {stations.includes('desk') && desk && <section className="room-desk" aria-label="Desk">{desk}</section>}
         <div className="room-pads" role="group" aria-label={padsLabel}>{pads}</div>
         {guide}

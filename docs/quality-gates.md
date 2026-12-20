@@ -123,3 +123,6 @@ Left for later: the `new` profile branch in `engine/dana.ts` is not reachable in
 
 ## Round log: close-out (2026-12-20)
 Street reflection of the city, rooftop boards spaced so none overlap, Recharts split into its own chunk, Start over and feedback link. 1024 wide audit with `scripts/ui-eval.js` on landing, name, arrival, citizen card, city map, Mira intro and a question: no overflow, no small tap targets, one h1 each. Reduced motion checked by reading the CSS: every entrance animation ends visible (`both` or `forwards` fill), OS setting itself not toggled. JS 236.6 kB gzip total, first load 104 kB.
+
+## Round log: design critique fixes (2026-12-20)
+From the design critique: answers hidden below the fold on a laptop, no guide before the answer, a weak sureness step, a busy landing wall. Fixed: chart height scales with the screen height, "How sure are you?" sits on one row beside its buttons on wide screens, the room is slightly wider and tighter, chart and table sit side by side on wide screens for loan questions, Dana speaks before the answer ("First pick how sure you are, then choose an answer"), the landing ticker fades at its edges and a dark pool sits behind the welcome card. Measured at 1440x800: first question pads end at 678, loan question pads end at 797, so all four answers show without scrolling. 390 wide audit clean.

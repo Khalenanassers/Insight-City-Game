@@ -112,7 +112,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
   );
 
   const chartEl = chart && (
-    <div className="w-full h-60 mb-3" role="img" aria-label={chartSummary(chart, fullAxis)}>
+    <div className="w-full h-[clamp(9rem,24vh,15rem)] mb-3" role="img" aria-label={chartSummary(chart, fullAxis)}>
       <Suspense fallback={<div className="w-full h-full" aria-hidden="true" />}>
         <ChartView chart={chart} fullAxis={fullAxis} barColor={barColor} onBarClick={canProbe ? setProbe : undefined} />
       </Suspense>
@@ -165,9 +165,9 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
   );
 
   const confidenceEl = !answered && (
-    <div className="mb-4">
-      <p id="confidence-label" className="font-semibold mb-2">How sure are you?</p>
-      <div role="group" aria-labelledby="confidence-label" className="grid grid-cols-3 gap-2">
+    <div className="mb-3 md:mb-1 md:flex md:items-center md:gap-4">
+      <p id="confidence-label" className="font-semibold text-lg mb-2 md:mb-0 md:w-44 md:shrink-0">How sure are you?</p>
+      <div role="group" aria-labelledby="confidence-label" className="grid grid-cols-3 gap-2 md:flex-1">
         {CONFIDENCE.map(c => (
           <button
             key={c.id}
@@ -182,7 +182,6 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
           </button>
         ))}
       </div>
-      {!confidence && <p className="text-sm text-ink/70 mt-2">Pick how sure you are, then choose an answer.</p>}
     </div>
   );
 
@@ -253,13 +252,19 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
   );
 
   // Dana speaks from the floor: hints before answering, the explanation after.
-  const danaSays = (hintsEl || decisionEl) && <>{hintsEl}{decisionEl}</>;
+  const waiting = !answered && !hintsEl && (
+    <p className="text-base text-ink/90">{ready ? 'Now choose your answer. Take your time.' : 'Take your time. First pick how sure you are, then choose an answer.'}</p>
+  );
+  const danaSays = (hintsEl || decisionEl || waiting) && <>{hintsEl}{waiting}{decisionEl}</>;
   return (
     <RoomStage
       stations={stationsFor(question)}
       enlargeable={!!chart}
       sign={titleEl}
-      wall={<>{quoteEl}{chartEl}{axisBtnEl}{tableEl}{probeEl}</>}
+      wall={chart && question.table
+        // Chart and table sit side by side on wide screens, so a loan question still shows its answers without scrolling.
+        ? <div className="lg:grid lg:grid-cols-2 lg:gap-4 lg:items-center">{chartEl}<div className="min-w-0">{axisBtnEl}{tableEl}{probeEl}</div></div>
+        : <>{quoteEl}{chartEl}{axisBtnEl}{tableEl}{probeEl}</>}
       desk={loanEl || (!answered && <p className="text-ink/80">Pick an option to preview what it would cost.</p>)}
       pads={<>{!answered && <div className="md:col-span-2">{confidenceEl}</div>}{padsEl}</>}
       guide={<>
