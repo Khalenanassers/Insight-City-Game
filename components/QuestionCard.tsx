@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import ChartView, { BAR, BAR_DIM, ERROR, SUCCESS, chartSummary } from './ChartView';
+import React, { Suspense, lazy, useMemo, useState } from 'react';
+import { BAR, BAR_DIM, ERROR, SUCCESS, chartSummary } from './chartTheme';
 import LoanPanel from './LoanPanel';
 import ChispaIcon from './ChispaIcon';
 import RoomStage from './RoomStage';
@@ -9,6 +9,9 @@ import { padState, stationsFor } from '../engine/room';
 import type { Confidence, OptionId, Question } from '../content/types';
 import { decide } from '../engine/dana';
 import type { AnswerEvent, Decision, PlayerModel } from '../engine/dana';
+
+// Recharts is the heaviest dependency, so the chart loads on demand and the first screens ship without it.
+const ChartView = lazy(() => import('./ChartView'));
 
 export interface QuestionResult {
   questionId: string;
@@ -110,7 +113,9 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, model, onDone }) 
 
   const chartEl = chart && (
     <div className="w-full h-60 mb-3" role="img" aria-label={chartSummary(chart, fullAxis)}>
-      <ChartView chart={chart} fullAxis={fullAxis} barColor={barColor} onBarClick={canProbe ? setProbe : undefined} />
+      <Suspense fallback={<div className="w-full h-full" aria-hidden="true" />}>
+        <ChartView chart={chart} fullAxis={fullAxis} barColor={barColor} onBarClick={canProbe ? setProbe : undefined} />
+      </Suspense>
     </div>
   );
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import DialogueBox from './DialogueBox';
 import FinanceBackdrop from './FinanceBackdrop';
 import AuroraBackdrop from './AuroraBackdrop';
@@ -28,6 +28,9 @@ const FinanceScene: React.FC<FinanceSceneProps> = ({ model: startModel, onAnswer
   const [records, setRecords] = useState<FinanceRecord[]>([]);
   const [practice, setPractice] = useState(false); // g1b, from the result card
   const [ai, setAi] = useState<'todo' | 'now' | 'done'>('todo'); // Chispa's mini challenge runs after the last Finance question
+
+  // Warm the chart chunk while Mira introduces herself, so the first question does not wait for it.
+  useEffect(() => { void import('./ChartView'); }, []);
 
   const handleDone = (r: QuestionResult) => {
     const q = FINANCE_BY_ID[r.questionId];
