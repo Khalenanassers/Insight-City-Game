@@ -32,25 +32,7 @@ Every question screen is a small room drawn in SVG and CSS, not a floating card.
 - **Chispa**, the bank's simulated AI assistant: every reply is fixed text, no live model. Prompt builder, check the answer, plan a project. Spec: `docs/learning/01b-genai-assistant.md`.
 
 ## Skills and tools in use (locked)
-Skills live in Khalena's Claude install, not in this repo. This list is the agreed set. Use these; anything else needs an audit and a yes first (rule 1).
-
-| Skill or tool | Use it for |
-|---|---|
-| `ui-ux-pro-max` | Accessibility, touch, layout and animation rules when building or reviewing UI. |
-| `design-taste-frontend` | Its hover, motion and one idea per screen rules in the design pass. Not its palette ban: the lavender palette is a deliberate exception. |
-| `superpowers:*` (brainstorming, writing-plans, executing-plans, test-driven-development) | The build workflow for any feature larger than a tweak: design, plan, build test first, review. Plans and specs go in `docs/superpowers/`. |
-| `code-review:code-review` | Review of a step's diff or the whole codebase, at medium effort unless asked. |
-| `skill-safety-auditor` | Before installing any skill, plugin, MCP server or package. |
-| `claude-code-setup:claude-automation-recommender` | Reviewing this setup. |
-| `caveman`, `ponytail` | Khalena's session modes: terse chat, smallest complete change. Code, commits and docs stay normal. |
-| `learning-designer` subagent (`.claude/agents/`) | Writing or reviewing questions, misconceptions, hints and feedback. Writes only to `docs/learning/`. |
-| `60fps-animation`, `accessible-animation`, `svg-animation`, `micro-interaction`, `glassmorphism` | Motion work (installed 2026-12-18 from iart-ai/web-animation-skills, audited clear). Ignore their CDN, GSAP and Lottie advice: rule 2 bans CDN and the bundle is near budget. |
-| `motionsites-web-builder` | Reference only for landing hero ideas (audited clear). Its media and fonts come from remote CDNs, so never copy those URLs. |
-| Browser pane (`preview_start`, `resize_window`, `javascript_exec`) | Testing the real flow at 390, 768 and 1280 wide. |
-| `khalena-obsidian-vault`, claude-mem | Notes and memory. Status and decisions go in the vault note `Projects/Insight City/Insight City` (never run code inside the vault). claude-mem keeps session memory across days. |
-| `graphify` | Knowledge graph of the code (graphify-out/, local, gitignored). Query it before grepping: `graphify query`, `path`, `explain`. Kept fresh by hooks in `.claude/settings.local.json` and git hooks (`graphify hook install`). Docs are not in the graph yet (AST only). |
-
-Not used: the `threejs-*` skills (the map is SVG, not WebGL), `gsap-web`, `lottie-animation`, `ascii-animation` (extra dependencies or CDN).
+The agreed set is in `docs/tooling.md`: the superpowers workflow, `code-review`, `skill-safety-auditor`, two UI skills, two motion skills, the `learning-designer` subagent, the browser pane, the vault with claude-mem, and `graphify`. Use only these. Anything else needs an audit and a yes first (rule 1).
 
 ## Rules for working here
 1. Audit before install. Run `skill-safety-auditor` on any new package or skill and show the verdict. Install only after Khalena says yes. `.claude/settings.json` asks before `npm install`.
@@ -83,12 +65,4 @@ Not used: the `threejs-*` skills (the map is SVG, not WebGL), `gsap-web`, `lotti
 The close-out plan in `docs/demo-plan.md` is done except sharing the link with real players. Then pick the next district from what they say.
 
 ## graphify
-
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
-
-Rules:
-- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+A knowledge graph of the code lives in `graphify-out/`. Run `graphify query "<question>"` before grepping, and `graphify update .` after changing code (AST only, no cost). Use `graphify path` and `graphify explain` for relationships and concepts. A large `graph.json` diff in a pull request is expected, so do not flag it. Put these rules in every subagent prompt that explores code.
