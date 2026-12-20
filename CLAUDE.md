@@ -68,14 +68,15 @@ Not used: the `threejs-*` skills (the map is SVG, not WebGL), `gsap-web`, `lotti
 
 ## Known gaps
 - Only the Financial District exists. Other districts log "Not built yet".
-- `README.md` is stale: it still calls the GenAI challenge (Chispa) planned and not built, but it is built. Trust this file and the code.
 - Not built from `01b`: other versions of the check question after a miss, typed reply animation for Chispa.
 - `fin_q5d` (full amount is the right answer) is not written. The 20% loan rule is tagged invented.
-- Reduced motion is covered by one global CSS rule, not tested with the OS setting on. The 1024 wide layout was not audited. No reset progress button.
+- Dana's profile stays `steady` (no placement quiz). Moving it from stage answers is planned, not built.
+- Reduced motion is covered by CSS rules and checked by reading them, not with the OS setting on. Animation speed was not measured on a real phone.
+- The feedback link opens a GitHub issue, which needs a free account. Swap `data/links.ts` for a form link if that blocks players.
 - Open content decisions are listed in `docs/learning/01b-genai-assistant.md` (defaults assumed).
 
 ## Next steps
-Close-out plan for the demo: `docs/demo-plan.md`, section "Close-out plan". Short version: play the live site, whole codebase `/code-review`, lazy load Recharts, reset progress button, a feedback link, then share with real players and pick the next district.
+The close-out plan in `docs/demo-plan.md` is done except sharing the link with real players. Then pick the next district from what they say.
 
 ## graphify
 

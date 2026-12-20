@@ -82,3 +82,6 @@ The demo is live (`main`, 2026-12-19). Goal for tomorrow: checked, safe to share
 11. Share the link with a few players, then choose the next district from what they say.
 
 Cut line: steps 1, 2, 6 and 11 close the demo. The rest can move to the next phase.
+
+### Close-out result (2026-12-20)
+Done: live site played end to end at 390 wide, whole codebase review round, street reflection background, Recharts loaded on demand (first screens 104 kB gzip, chart chunk loads during Mira's intro), Start over button, feedback link, 1024 wide audit (seven screens clean), README refresh. Not done: real phone speed check, `fin_q5d`, the ten Chispa content decisions, sharing with players.

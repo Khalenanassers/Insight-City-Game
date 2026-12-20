@@ -120,3 +120,6 @@ Read by hand: App, engine (dana, finance, genai, room), FinanceScene, ChispaScen
 | Unused `g2IdFor` import in ChispaScene | Removed |
 
 Left for later: the `new` profile branch in `engine/dana.ts` is not reachable in the demo (kept, tested, used when profile movement is built).
+
+## Round log: close-out (2026-12-20)
+Street reflection of the city, rooftop boards spaced so none overlap, Recharts split into its own chunk, Start over and feedback link. 1024 wide audit with `scripts/ui-eval.js` on landing, name, arrival, citizen card, city map, Mira intro and a question: no overflow, no small tap targets, one h1 each. Reduced motion checked by reading the CSS: every entrance animation ends visible (`both` or `forwards` fill), OS setting itself not toggled. JS 236.6 kB gzip total, first load 104 kB.

@@ -20,17 +20,17 @@ It is built for adults who work with numbers but never studied statistics, data 
 
 ## What is in the demo
 
-1. **Landing, name and arrival.** A short skippable intro.
-2. **Placement tutorial (about 90 seconds).** Three bar chart questions. Before each answer you say how sure you are (guess, think so, sure). Dana, the city guide, reacts to what you actually answered. You get a citizen ID card with your level and three skills.
-3. **City map.** An isometric map with six districts. Only the Financial District is built so far.
-4. **Financial District.** Mira, a loan officer, must pick which of two small shops to back. Five skills: read a line chart, percent change, spike versus trend, a truncated axis, and sizing a loan to the noise. A wrong answer serves a fresh variant of the same skill. A slider lets you preview what a loan would cost against a 20% repayment rule. The result card shows what is strong, what is fragile, what to watch, and one skill to train next.
-5. **GenAI mini challenge (planned).** An assistant named Chispa answers the prompts you build. Content is written in `docs/learning/01b-genai-assistant.md`. The game code is not built yet.
+1. **Landing, name and arrival.** The landing page opens on a wall of monitors that disagree. You step off a train and Dana, the city guide, gives a short introduction to data and AI literacy. It is four lines and skippable. You get a citizen ID card.
+2. **City map.** An isometric map with six districts. Only the Financial District is built so far.
+3. **Financial District.** Mira, a loan officer, must pick which of two small shops to back. Five skills: read a line chart, percent change, spike versus trend, a truncated axis, and sizing a loan to the noise. Each question is a small room: the chart is on the wall, you tap an answer on the floor. A wrong answer serves a fresh variant of the same skill. A slider lets you preview what a loan would cost against a 20% repayment rule.
+4. **GenAI challenge.** Chispa, the bank's simulated assistant, answers the prompt you build. You find the one false claim in its answer, then plan a small project with it. Every Chispa reply is fixed text, so there is no live model.
+5. **Result card.** What is strong, what is fragile, what to watch, and one skill to train next. A link lets you tell us what you think.
 
 All shops, people and numbers are invented, and the game says so. The 20% loan rule is a simplified teaching rule, not real banking practice.
 
 ## How the teaching works
 
-Dana is a small rule based tutor. There is no live AI model, no network call and no API key. She tracks, per skill, whether you were right, how sure you were, and whether you used a hint.
+Dana and Mira speak in a calm, encouraging voice. Dana is a small rule based tutor. There is no live AI model, no network call and no API key. She tracks, per skill, whether you were right, how sure you were, and whether you used a hint.
 
 | You were | Dana does |
 |---|---|
@@ -54,7 +54,7 @@ npm run check    # the full quality gate
 
 ## Quality gates
 
-`npm run check` runs types, the tutor and content self checks, a WCAG contrast check of the palette, the build and a bundle size budget. Browser checks and the review loop are described in [docs/quality-gates.md](docs/quality-gates.md).
+`npm run check` runs types, the engine and content self checks, a WCAG contrast check of the palette, the build and a bundle size budget. Browser checks and the review loop are described in [docs/quality-gates.md](docs/quality-gates.md).
 
 ## Stack
 
@@ -66,8 +66,8 @@ React 19, TypeScript, Vite, Recharts, Tailwind CSS v4. Fonts and styles ship thr
 |---|---|
 | `App.tsx`, `types.ts` | Game state and scene switching. State is saved in the browser. |
 | `components/` | One file per scene or UI piece. |
-| `content/` | Question banks (`tutorial.ts`, `finance.ts`) and their types. |
-| `engine/` | Dana (`dana.ts`) and the Finance logic (`finance.ts`), each with a self check. |
+| `content/` | Question banks (`finance.ts`, `genai.ts`) and their types. |
+| `engine/` | Dana (`dana.ts`), the Finance logic (`finance.ts`), the prompt builder (`genai.ts`) and the question room (`room.ts`), each with a self check. |
 | `data/districts.ts` | The six districts and their map plots. |
 | `docs/learning/` | What the player learns at each stage. The source of truth for content. |
 | `docs/art-direction.md` | Palette, isometric rules, motion and accessibility. |
@@ -75,7 +75,7 @@ React 19, TypeScript, Vite, Recharts, Tailwind CSS v4. Fonts and styles ship thr
 
 ## Status
 
-A demo in progress. The tutorial and the Financial District are playable. The other five districts and the GenAI challenge are not built. Learning content for the later stages is drafted in `docs/learning/`.
+A demo you can play from start to finish: the introduction, the Financial District and the Chispa challenge. The other five districts are not built. Learning content for them is drafted in `docs/learning/`, and the next district waits for player feedback.
 
 ## Accessibility
 
@@ -83,4 +83,4 @@ Keyboard friendly controls, visible focus, no information by color alone, `prefe
 
 ## Contributing and license
 
-Released under the [MIT License](LICENSE). Feedback and ideas are welcome as issues.
+Released under the [MIT License](LICENSE). Feedback and ideas are welcome as [issues](https://github.com/Khalenanassers/Insight-City-Game/issues/new).
