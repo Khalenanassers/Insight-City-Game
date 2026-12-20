@@ -7,7 +7,7 @@ import QuestionCard from './QuestionCard';
 import type { QuestionResult } from './QuestionCard';
 import { CHIPS, CHISPA_INTRO, G1, G2_QUESTIONS, G3_QUESTION } from '../content/genai';
 import type { Question } from '../content/types';
-import { g2IdFor, promptRecords } from '../engine/genai';
+import { promptRecords } from '../engine/genai';
 import type { FinanceRecord } from '../engine/finance';
 import type { PlayerModel } from '../engine/dana';
 

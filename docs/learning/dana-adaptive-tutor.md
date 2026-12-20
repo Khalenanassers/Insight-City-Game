@@ -65,7 +65,7 @@ In the Financial District and the Chispa stage, before answering, the player pic
 A player who is often "sure and wrong" gets a gentle note on the result card about checking their assumptions. That is a calibration lesson, and it is a feature, not a penalty.
 
 ## Placement (retired)
-There is no placement quiz. The introduction (`docs/learning/00-tutorial.md`) has no questions, so every player starts as `steady`. Profile can still change later: two stage answers in a row at the opposite level move it one step. Effects of each profile: `strong` hides hints by default, `steady` is the default, `new` offers a hint after the first wrong answer and explains more.
+There is no placement quiz. The introduction (`docs/learning/00-tutorial.md`) has no questions, so every player starts as `steady`. Moving the profile from stage answers is planned and not built: the profile stays `steady` in the demo. Effects of each profile: `strong` hides hints by default, `steady` is the default, `new` offers a hint after the first wrong answer and explains more.
 
 ## Hint ladder
 Each question has two hints in its data (see `question-schema.md`).

@@ -37,10 +37,12 @@ const loadSavedState = (): GameState => {
       saved.answeredQuestions &&
       typeof saved.answeredQuestions === 'object';
     if (!valid) return INITIAL_STATE;
+    // Saves from before the introduction carry tutorial answers. Drop them so the score only counts real questions.
+    const answeredQuestions = Object.fromEntries(Object.entries(saved.answeredQuestions).filter(([id]) => !id.startsWith('tutorial_'))) as Record<string, boolean>;
     return {
       playerName: saved.playerName,
-      answeredQuestions: saved.answeredQuestions,
-      score: countCorrect(saved.answeredQuestions),
+      answeredQuestions,
+      score: countCorrect(answeredQuestions),
       danaModel: saved.danaModel,
       profile: saved.profile,
       finance: Array.isArray(saved.finance) ? saved.finance : undefined,
@@ -68,7 +70,7 @@ const BACK: Partial<Record<GameScene, { to: GameScene; label: string; confirm?: 
   [GameScene.FINANCIAL_DISTRICT]: {
     to: GameScene.DISTRICT_SELECTION,
     label: 'Back to the city',
-    confirm: 'Leave the Financial District? Your answers in this run will not be saved.',
+    confirm: 'Leave the Financial District? You will start this district again from the first question.',
   },
 };
 

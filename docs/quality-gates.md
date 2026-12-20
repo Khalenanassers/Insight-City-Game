@@ -108,3 +108,15 @@ Not yet measured: 768 wide (tablet), keyboard tab order (B9), reduced-motion run
 
 ## Round log: question rooms (2026-12-19)
 Branch `feature/question-rooms`. A1 to A5 pass: JS 238.1 kB gzip, CSS 8.5 kB gzip, 32 contrast pairs, room checks in `engine/room.check.ts`. Browser: full playthrough (tutorial, six Finance questions with the loan desk, Chispa builder, g2, g3) with no console errors. `ui-eval.js` empty at 1440, 1024, 768 and 375 on a room. Keyboard order on a room: Enlarge chart, chart, pads, hint, with Escape leaving wall focus. Not tested with the OS reduced motion setting on (the global rule shortens the push-in to a cut). Fixes found while testing: a fixed horizon crossed the chart (wall and floor now flow with the content), a new question kept the old scroll position, the floor added empty scroll.
+
+## Round log: whole codebase review (2026-12-20)
+Read by hand: App, engine (dana, finance, genai, room), FinanceScene, ChispaScene, QuestionCard. Live site played end to end at 390 wide: intro, city map, nine Finance questions, Chispa builder, check and plan, result card. No overflow, no console errors.
+
+| Found | Fixed |
+|---|---|
+| Leave warning said answers would not be saved, but they are saved as the player goes | Warning now says the district restarts from the first question |
+| Old saves carry `tutorial_` answers that inflate the score | Dropped on load |
+| Dana spec said the profile moves from stage answers, but only `steady` exists in the demo | Spec now says planned, not built |
+| Unused `g2IdFor` import in ChispaScene | Removed |
+
+Left for later: the `new` profile branch in `engine/dana.ts` is not reachable in the demo (kept, tested, used when profile movement is built).
